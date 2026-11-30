@@ -63,6 +63,9 @@ export function findFaqAnswer(message: string, history: ChatHistoryItem[] = []):
   if (/\b(?:ui|ux)\b/i.test(message)) {
     return CHAT_KNOWLEDGE_BASE.find((entry) => entry.id === "website") ?? null;
   }
+  if (/^\s*ai\s*\??\s*$/i.test(message)) {
+    return CHAT_KNOWLEDGE_BASE.find((entry) => entry.id === "ai") ?? null;
+  }
   if (/\bstart\b/i.test(message) && /\bproject\b/i.test(message)) {
     return CHAT_KNOWLEDGE_BASE.find((entry) => entry.id === "intake") ?? null;
   }

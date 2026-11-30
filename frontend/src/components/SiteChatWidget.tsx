@@ -76,6 +76,7 @@ export default function SiteChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>(() => [createMessage("assistant", SITE_CHAT_COPY.greeting)]);
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const requestRef = useRef(0);
 
   useEffect(() => {
     if (!open) return;
@@ -94,26 +95,38 @@ export default function SiteChatWidget() {
     panel.scrollTop = panel.scrollHeight;
   }, [messages, open, loading]);
 
-  async function ask(raw: string) {
+  function clearConversation() {
+    requestRef.current += 1;
+    setLoading(false);
+    setMessages([createMessage("assistant", SITE_CHAT_COPY.greeting)]);
+    setSuggestions(SITE_CHAT_PROMPTS.map((prompt) => ({ ...prompt })));
+  }
+
+  async function ask(raw: string, options?: { replaceLastAnswer?: boolean }) {
     const trimmed = raw.trim();
     if (!trimmed || loading) return;
 
-    const userMessage = createMessage("user", trimmed);
-    const history = [...messages, userMessage].map(({ role, content }) => ({ role, content }));
-    setMessages((current) => [...current, userMessage]);
+    const requestId = requestRef.current + 1;
+    requestRef.current = requestId;
+    const lastUserIndex = messages.reduce((found, message, index) => (message.role === "user" ? index : found), -1);
+    const transcript = options?.replaceLastAnswer && lastUserIndex >= 0 ? messages.slice(0, lastUserIndex + 1) : [...messages, createMessage("user", trimmed)];
+    const history = transcript.map(({ role, content }) => ({ role, content }));
+    setMessages(transcript);
     setInput("");
     setLoading(true);
 
     try {
       const answer = await sendChatMessage(trimmed, history);
+      if (requestId !== requestRef.current) return;
       if (answer.suggestions?.length) {
         setSuggestions(answer.suggestions.slice(0, 4).map((message, index) => ({ id: `s-${index}`, label: message, message })));
       }
       setMessages((current) => [...current, createMessage("assistant", answer.reply)]);
     } catch {
+      if (requestId !== requestRef.current) return;
       setMessages((current) => [...current, createMessage("assistant", SITE_CHAT_COPY.errorLabel)]);
     } finally {
-      setLoading(false);
+      if (requestId === requestRef.current) setLoading(false);
     }
   }
 
@@ -147,14 +160,7 @@ export default function SiteChatWidget() {
               <button type="button" onClick={() => setExpanded((current) => !current)} aria-label={expanded ? SITE_CHAT_COPY.collapseLabel : SITE_CHAT_COPY.expandLabel}>
                 {expanded ? "–" : "⛶"}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMessages([createMessage("assistant", SITE_CHAT_COPY.greeting)]);
-                  setSuggestions(SITE_CHAT_PROMPTS.map((prompt) => ({ ...prompt })));
-                }}
-                aria-label={SITE_CHAT_COPY.clearLabel}
-              >
+              <button type="button" onClick={clearConversation} aria-label={SITE_CHAT_COPY.clearLabel}>
                 ⌫
               </button>
               <button type="button" className="site-chat-close" onClick={() => setOpen(false)} aria-label={SITE_CHAT_COPY.closeLabel}>
@@ -172,17 +178,32 @@ export default function SiteChatWidget() {
               >
                 {message.role === "assistant" ? <ChatRichText text={message.content} /> : <p>{message.content}</p>}
                 {message.role === "assistant" && message.content !== SITE_CHAT_COPY.greeting ? (
-                  <button
-                    type="button"
-                    className="site-chat-copy"
-                    onClick={() => {
-                      void navigator.clipboard?.writeText(message.content).then(() => {
-                        setCopiedId(message.id);
-                      });
-                    }}
-                  >
-                    {copiedId === message.id ? SITE_CHAT_COPY.copiedLabel : SITE_CHAT_COPY.copyLabel}
-                  </button>
+                  <div className="site-chat-message-actions">
+                    <button
+                      type="button"
+                      className="site-chat-copy"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(message.content).then(() => {
+                          setCopiedId(message.id);
+                        });
+                      }}
+                    >
+                      {copiedId === message.id ? SITE_CHAT_COPY.copiedLabel : SITE_CHAT_COPY.copyLabel}
+                    </button>
+                    {message.id === [...messages].reverse().find((item) => item.role === "assistant" && item.content !== SITE_CHAT_COPY.greeting)?.id ? (
+                      <button
+                        type="button"
+                        className="site-chat-copy"
+                        disabled={loading}
+                        onClick={() => {
+                          const last = [...messages].reverse().find((item) => item.role === "user");
+                          if (last) void ask(last.content, { replaceLastAnswer: true });
+                        }}
+                      >
+                        {SITE_CHAT_COPY.regenerateLabel}
+                      </button>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             ))}
@@ -195,16 +216,6 @@ export default function SiteChatWidget() {
                 {prompt.label}
               </button>
             ))}
-            <button
-              type="button"
-              disabled={loading || messages.filter((message) => message.role === "user").length === 0}
-              onClick={() => {
-                const last = [...messages].reverse().find((message) => message.role === "user");
-                if (last) void ask(last.content);
-              }}
-            >
-              {SITE_CHAT_COPY.regenerateLabel}
-            </button>
           </div>
 
           <footer className="site-chat-panel-footer">

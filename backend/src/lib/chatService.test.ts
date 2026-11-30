@@ -45,6 +45,11 @@ describe("chatService knowledge base", () => {
     expect(identity.reply).not.toMatch(/Careers page/i);
   });
 
+  it("treats a short AI question as a company topic", () => {
+    expect(isOutOfScopeUserMessage("AI?")).toBe(false);
+    expect(answerFromKnowledgeBase("AI?").reply).toMatch(/AI Summarizer|governed/i);
+  });
+
   it("keeps a short follow-up on the previous Commiters topic", () => {
     const answer = answerFromKnowledgeBase("Which technologies do you use?", [
       { role: "user", content: "I want to build an e-commerce website." },

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import Reveal from "../motion/Reveal";
 import { resolveTechIconUrl } from "../../lib/homeTechStack";
@@ -94,6 +95,17 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
     setStackId(study.stack.items[0]?.id ?? "");
     setLightbox(false);
   }, [study.id, study.flow.items, study.journey.items, study.problem.items, study.stack.items]);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setLightbox(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
 
   return (
     <article
@@ -252,14 +264,17 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
               </div>
             </div>
           ) : null}
-          {lightbox && activeShot ? (
-            <dialog className="wcs-lightbox" open aria-label="Full screen project view">
-              <button type="button" className="wcs-btn secondary" onClick={() => setLightbox(false)}>
-                Close
-              </button>
-              <img src={activeShot.src} srcSet={activeShot.srcSet} alt={activeShot.alt} />
-            </dialog>
-          ) : null}
+          {lightbox && activeShot
+            ? createPortal(
+                <dialog className="wcs-lightbox" open aria-label="Full screen project view">
+                  <button type="button" className="wcs-btn secondary" onClick={() => setLightbox(false)}>
+                    Close
+                  </button>
+                  <img src={activeShot.src} srcSet={activeShot.srcSet} alt={activeShot.alt} />
+                </dialog>,
+                document.body,
+              )
+            : null}
         </div>
       </section>
       ) : null}
@@ -287,33 +302,37 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
           <div className="wcs-kicker">{study.flow.kicker}</div>
           <h2>{study.flow.title}</h2>
           <p className="wcs-lead">{study.flow.lead}</p>
-          <div
-            className="wcs-flow-meter"
-            role="meter"
-            aria-label="Journey progress"
-            aria-valuemin={1}
-            aria-valuemax={Math.max(study.flow.items.length, 1)}
-            aria-valuenow={flowIndex + 1}
-          >
-            <span style={{ width: `${((flowIndex + 1) / Math.max(study.flow.items.length, 1)) * 100}%` }} />
-          </div>
-          <div className="wcs-steps">
-            {study.flow.items.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`wcs-step${flowId === item.id ? " is-active" : ""}`}
-                aria-pressed={flowId === item.id}
-                onClick={() => setFlowId(item.id)}
+          {study.flow.items.length > 0 ? (
+            <>
+              <div
+                className="wcs-flow-meter"
+                role="meter"
+                aria-label="Journey progress"
+                aria-valuemin={1}
+                aria-valuemax={study.flow.items.length}
+                aria-valuenow={flowIndex + 1}
               >
-                <b>{String(index + 1).padStart(2, "0")}</b>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              </button>
-            ))}
-          </div>
+                <span style={{ width: `${((flowIndex + 1) / study.flow.items.length) * 100}%` }} />
+              </div>
+              <div className="wcs-steps">
+                {study.flow.items.map((item, index) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`wcs-step${flowId === item.id ? " is-active" : ""}`}
+                    aria-pressed={flowId === item.id}
+                    onClick={() => setFlowId(item.id)}
+                  >
+                    <b>{String(index + 1).padStart(2, "0")}</b>
+                    <div>
+                      <h3>{item.title}</h3>
+                      {flowId === item.id ? <p>{item.body}</p> : null}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : null}
         </div>
       </section>
 

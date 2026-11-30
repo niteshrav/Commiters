@@ -187,6 +187,7 @@ const IN_SCOPE_PATTERNS: RegExp[] = [
   /\bhow to contact\b/i,
   /\bhow (?:much|long).{0,40}(?:time|take)\b/i,
   /\b(?:ui|ux|user experience)\b/i,
+  /^\s*ai\s*\??\s*$/i,
   /\b(?:website|app|software|project).{0,40}\b(?:banate|banwana|banana|lagega)\b/i,
   /\b(?:banate|banwana|banana).{0,40}\b(?:website|app|software)\b/i,
 ];

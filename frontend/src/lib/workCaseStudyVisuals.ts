@@ -61,29 +61,6 @@ export type WorkStudyVisual = {
 };
 
 export const WORK_CASE_STUDY_VISUALS: Record<string, WorkStudyVisual> = {
-  "neardrop-mvp": {
-    pipeline: {
-      kicker: "Workflow",
-      title: "The core journey, in one pass.",
-      lead: "A concept presentation of how a visitor should move from discovery to a clear next step.",
-      steps: [
-        { id: "discover", label: "Discover", detail: "Start with a single destination and understand nearby options." },
-        { id: "choose", label: "Choose", detail: "Review relevant details and make an informed selection." },
-        { id: "continue", label: "Continue", detail: "Move forward with status and a usable next action." },
-      ],
-    },
-    table: {
-      kicker: "Journey record",
-      title: "The presentation path, tabulated.",
-      lead: "The same three steps documented in this study — not an unverified operations log.",
-      columns: ["Step", "What the visitor should see"],
-      rows: [
-        { id: "discover", cells: ["Discover", "A single destination and nearby options."] },
-        { id: "choose", cells: ["Choose", "Relevant details before a selection."] },
-        { id: "continue", cells: ["Continue", "Status and a usable next action."] },
-      ],
-    },
-  },
   "browse-my-vacation": {
     pipeline: {
       kicker: "Enquiry path",

@@ -26,12 +26,15 @@ describe("NearDropCaseStudyPage", () => {
     expect(screen.getByRole("link", { name: /Read the study/i })).toHaveAttribute("href", "#wcs-overview");
     expect(screen.getAllByRole("link", { name: /Start a similar brief/i })[0]).toHaveAttribute("href", ROUTES.contact);
     expect(screen.getByRole("heading", { name: WORK_CASE_STUDY_FINAL_CTA.title })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Choose/i }));
-    expect(screen.getByRole("button", { name: /Choose/i })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/confirmed NearDrop workflow is not published/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Choose/i })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Frontend/i }));
     expect(screen.getByRole("button", { name: /Frontend/i })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "View full screen" }));
     expect(screen.getByRole("dialog", { name: "Full screen project view" })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Full screen project view" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "View full screen" }));
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 

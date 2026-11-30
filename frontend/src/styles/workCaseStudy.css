@@ -613,12 +613,12 @@
 }
 
 .work-case-study .wcs-section {
-  scroll-margin-top: calc(var(--site-header-height, 96px) + 64px);
+  scroll-margin-top: 72px;
 }
 
 .work-case-study .wcs-progress {
   position: sticky;
-  top: var(--site-header-height, 96px);
+  top: 0;
   z-index: 30;
   height: 3px;
   background: #e8eef8;
@@ -632,7 +632,7 @@
 
 .work-case-study .wcs-sticky {
   position: sticky;
-  top: calc(var(--site-header-height, 96px) + 3px);
+  top: 3px;
   z-index: 29;
   display: flex;
   gap: 8px;
@@ -714,14 +714,14 @@
   font-size: 0.92rem;
 }
 
-.work-case-study .wcs-lightbox {
+.wcs-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 1200;
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
@@ -730,14 +730,14 @@
   background: rgba(15, 23, 42, 0.88);
 }
 
-.work-case-study .wcs-lightbox img {
-  max-width: min(1100px, 100%);
-  max-height: 78vh;
+.wcs-lightbox img {
+  max-width: min(1100px, calc(100vw - 48px));
+  max-height: 78dvh;
   object-fit: contain;
   background: #fff;
 }
 
-.work-case-study .wcs-lightbox button {
+.wcs-lightbox button {
   position: absolute;
   top: 18px;
   right: 18px;

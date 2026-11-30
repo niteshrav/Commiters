@@ -188,6 +188,7 @@ function isOutOfScope(message: string, history: readonly ChatHistoryItem[] = [])
   if (/\boperating hours?\b/i.test(message) || /\boffice hours?\b/i.test(message) || /\bvisiting hours?\b/i.test(message)) {
     return false;
   }
+  if (/^\s*ai\s*\??\s*$/i.test(message)) return false;
   if (isGeneralCurrentTime(message) || /\bweather\b/i.test(message) || /\bcapital of\b/i.test(message)) return true;
   if (/[\u0900-\u097F]/.test(message)) return false;
   if (hasTopicSignal(message)) return false;
@@ -316,6 +317,10 @@ export function answerFromLocalKnowledge(
   if (/संपर्क|व्हाट्सऐप|ईमेल/.test(message)) {
     const contact = KNOWLEDGE.find((entry) => entry.id === "contact");
     return { reply: contact?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
+  }
+  if (/^\s*ai\s*\??\s*$/i.test(message)) {
+    const ai = KNOWLEDGE.find((entry) => entry.id === "ai");
+    return { reply: ai?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
   }
   if (/\b(?:ui|ux)\b/i.test(message)) {
     const website = KNOWLEDGE.find((entry) => entry.id === "website");

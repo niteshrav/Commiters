@@ -89,7 +89,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     journey: {
       ...WORK_CASE_STUDY_SECTIONS.journey,
-      lead: "Illustrative UI direction for the case-study presentation. Replace these concept screens with approved NearDrop product screenshots before publishing.",
+      lead: "These frames are presentation direction for the case study. Confirmed NearDrop product screenshots are not published here.",
       items: [
         {
           src: NEARDROP_CASE_STUDY_COPY.heroImage.src,
@@ -121,11 +121,14 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     flow: {
       ...WORK_CASE_STUDY_SECTIONS.flow,
-      lead: "Illustrative flow for the visual presentation. Confirm the actual NearDrop workflow before treating these steps as product functionality.",
+      title: "Workflow",
+      lead: "A confirmed NearDrop workflow is not published on this page. Contact the team to walk through the real product flow.",
       items: [
-        { id: "discover", title: "Discover", body: "Start with a clear entry point and understand the available options." },
-        { id: "choose", title: "Choose", body: "Review relevant details and make an informed selection." },
-        { id: "continue", title: "Continue", body: "Move forward with clear next steps and useful status information." },
+        {
+          id: "unpublished",
+          title: "Not published here",
+          body: "This study does not include a confirmed NearDrop step sequence.",
+        },
       ],
     },
     stack: {
