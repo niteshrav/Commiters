@@ -4,12 +4,13 @@ import { answerFromLocalKnowledge, type ChatHistoryItem } from "./chatFallback";
 export type ChatAnswer = {
   reply: string;
   source: "openai" | "faq" | "static";
+  suggestions?: string[];
 };
 
 export async function sendChatMessage(message: string, history: ChatHistoryItem[] = []): Promise<ChatAnswer> {
   const apiBase = getApiBaseUrl();
   if (!apiBase) {
-    return answerFromLocalKnowledge(message);
+    return answerFromLocalKnowledge(message, history);
   }
 
   try {
@@ -20,11 +21,11 @@ export async function sendChatMessage(message: string, history: ChatHistoryItem[
     });
 
     if (!res.ok) {
-      return answerFromLocalKnowledge(message);
+      return answerFromLocalKnowledge(message, history);
     }
 
     return (await res.json()) as ChatAnswer;
   } catch {
-    return answerFromLocalKnowledge(message);
+    return answerFromLocalKnowledge(message, history);
   }
 }

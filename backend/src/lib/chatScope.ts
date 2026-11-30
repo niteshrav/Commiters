@@ -137,6 +137,41 @@ export const CHAT_TOPIC_SIGNALS = [
   "operating",
   "visiting",
   "resume",
+  "saas",
+  "rag",
+  "insurance",
+  "wordpress",
+  "data",
+  "website",
+  "banate",
+  "banwana",
+  "database",
+  "document",
+  "dashboard",
+  "subscription",
+  "authentication",
+  "frontend",
+  "backend",
+  "deployment",
+  "maintenance",
+  "api",
+  "demo",
+  "demos",
+  "prooflyn",
+  "newsora",
+  "synapse",
+  "terminal",
+  "prospectiq",
+  "browsemyvacation",
+  "neardrop",
+  "ecoroute",
+  "cloud",
+  "security",
+  "billing",
+  "onboarding",
+  "support",
+  "governed",
+  "workflow",
 ] as const;
 
 const IN_SCOPE_PATTERNS: RegExp[] = [
@@ -150,6 +185,10 @@ const IN_SCOPE_PATTERNS: RegExp[] = [
   /\bhow to (?:go to|reach|open) (?:the )?contact page\b/i,
   /\bwhatsapp number\b/i,
   /\bhow to contact\b/i,
+  /\bhow (?:much|long).{0,40}(?:time|take)\b/i,
+  /\b(?:ui|ux|user experience)\b/i,
+  /\b(?:website|app|software|project).{0,40}\b(?:banate|banwana|banana|lagega)\b/i,
+  /\b(?:banate|banwana|banana).{0,40}\b(?:website|app|software)\b/i,
 ];
 
 const GENERAL_CURRENT_TIME_PATTERNS: RegExp[] = [
@@ -189,10 +228,18 @@ export function tokenizeForChat(text: string): string[] {
     .filter((token) => token.length > 2 && !CHAT_STOP_WORDS.has(token));
 }
 
+export function tokensShareStem(left: string, right: string): boolean {
+  if (left.length < 6 || right.length < 6) return false;
+  const limit = Math.min(8, left.length, right.length);
+  let index = 0;
+  while (index < limit && left[index] === right[index]) index += 1;
+  return index >= 6;
+}
+
 function tokenMatchesSignal(token: string, signal: string): boolean {
   if (token === signal) return true;
   if (token.length < 5 || signal.length < 5) return false;
-  return token.includes(signal) || signal.includes(token);
+  return token.includes(signal) || signal.includes(token) || tokensShareStem(token, signal);
 }
 
 export function hasCommitersTopicSignal(message: string): boolean {
@@ -217,23 +264,35 @@ export function isGeneralCurrentTimeQuestion(message: string): boolean {
   return GENERAL_CURRENT_TIME_PATTERNS.some((pattern) => pattern.test(message));
 }
 
-export function isOutOfScopeUserMessage(message: string): boolean {
+export function isOutOfScopeUserMessage(
+  message: string,
+  history: readonly { role: string; content: string }[] = [],
+): boolean {
   const trimmed = message.trim();
   if (!trimmed) return false;
   if (isPromptInjection(trimmed) || isIdentityQuestion(trimmed)) return false;
   if (IN_SCOPE_PATTERNS.some((pattern) => pattern.test(trimmed))) return false;
   if (isGeneralCurrentTimeQuestion(trimmed)) return true;
   if (OUT_OF_SCOPE_PATTERNS.some((pattern) => pattern.test(trimmed))) return true;
-  return !hasCommitersTopicSignal(trimmed);
+  if (/[\u0900-\u097F]/.test(trimmed)) return false;
+  if (hasCommitersTopicSignal(trimmed)) return false;
+  const prior = history
+    .filter((item) => item.role === "user")
+    .map((item) => item.content)
+    .join(" ");
+  return !(prior && hasCommitersTopicSignal(prior) && trimmed.length < 180);
 }
 
 export function resolveOutOfScopeReply(_message?: string): string {
   return CHAT_OUT_OF_SCOPE_REPLY;
 }
 
-export function resolveChatGuardReply(message: string): string | null {
+export function resolveChatGuardReply(
+  message: string,
+  history: readonly { role: string; content: string }[] = [],
+): string | null {
   if (isPromptInjection(message)) return CHAT_INJECTION_REFUSAL;
   if (isIdentityQuestion(message)) return CHAT_IDENTITY_REPLY;
-  if (isOutOfScopeUserMessage(message)) return CHAT_OUT_OF_SCOPE_REPLY;
+  if (isOutOfScopeUserMessage(message, history)) return CHAT_OUT_OF_SCOPE_REPLY;
   return null;
 }

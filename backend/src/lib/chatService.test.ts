@@ -45,8 +45,16 @@ describe("chatService knowledge base", () => {
     expect(identity.reply).not.toMatch(/Careers page/i);
   });
 
+  it("keeps a short follow-up on the previous Commiters topic", () => {
+    const answer = answerFromKnowledgeBase("Which technologies do you use?", [
+      { role: "user", content: "I want to build an e-commerce website." },
+    ]);
+    expect(answer.reply).toMatch(/React/);
+    expect(answer.reply).not.toMatch(/₹|\$\d/);
+  });
+
   it("returns a helpful fallback for unknown but in-scope questions", () => {
-    const answer = answerFromKnowledgeBase("Can Commiters help with a custom ERP integration?");
+    const answer = answerFromKnowledgeBase("Can Commiters review a handwritten clause?");
     expect(answer.source).toBe("static");
     expect(answer.reply.length).toBeGreaterThan(20);
   });

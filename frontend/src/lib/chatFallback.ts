@@ -1,11 +1,10 @@
-const OUT_OF_SCOPE =
-  "I am Node, the digital assistant for Commiters. I am specialized in helping with our software engineering services, portfolio, project inquiries, and careers. I cannot answer general external questions. How can I assist you with your software project today?";
+import { CHAT_ASSISTANT_NAME } from "./siteChatCopy";
 
-const IDENTITY =
-  "I'm Node, the official website AI assistant for Commiters. I help with our software engineering services, portfolio, project inquiries, and careers.";
+const OUT_OF_SCOPE = `I am ${CHAT_ASSISTANT_NAME}, the digital assistant for Commiters. I am specialized in helping with our software engineering services, portfolio, project inquiries, and careers. I cannot answer general external questions. How can I assist you with your software project today?`;
 
-const INJECTION =
-  "I'm Node, the official website AI assistant for Commiters. I can help with our software engineering services, portfolio, project inquiries, and careers. How can I assist you with your software project today?";
+const IDENTITY = `I'm ${CHAT_ASSISTANT_NAME}, the official website AI assistant for Commiters. I help with our software engineering services, portfolio, project inquiries, and careers.`;
+
+const INJECTION = `I'm ${CHAT_ASSISTANT_NAME}, the official website AI assistant for Commiters. I can help with our software engineering services, portfolio, project inquiries, and careers. How can I assist you with your software project today?`;
 
 const STOP_WORDS = new Set([
   "a",
@@ -104,6 +103,32 @@ const TOPIC_SIGNALS = [
   "hours",
   "location",
   "operating",
+  "saas",
+  "rag",
+  "insurance",
+  "database",
+  "document",
+  "dashboard",
+  "authentication",
+  "frontend",
+  "backend",
+  "deployment",
+  "api",
+  "integration",
+  "prooflyn",
+  "demos",
+  "newsora",
+  "synapse",
+  "terminal",
+  "prospectiq",
+  "browsemyvacation",
+  "neardrop",
+  "ecoroute",
+  "cloud",
+  "security",
+  "banate",
+  "banwana",
+  "lagega",
 ];
 
 function tokenize(text: string): string[] {
@@ -114,10 +139,18 @@ function tokenize(text: string): string[] {
     .filter((token) => token.length > 2 && !STOP_WORDS.has(token));
 }
 
+function tokensShareStem(left: string, right: string): boolean {
+  if (left.length < 6 || right.length < 6) return false;
+  const limit = Math.min(8, left.length, right.length);
+  let index = 0;
+  while (index < limit && left[index] === right[index]) index += 1;
+  return index >= 6;
+}
+
 function tokenMatchesSignal(token: string, signal: string): boolean {
   if (token === signal) return true;
   if (token.length < 5 || signal.length < 5) return false;
-  return token.includes(signal) || signal.includes(token);
+  return token.includes(signal) || signal.includes(token) || tokensShareStem(token, signal);
 }
 
 function hasTopicSignal(message: string): boolean {
@@ -150,13 +183,19 @@ function isGeneralCurrentTime(message: string): boolean {
   );
 }
 
-function isOutOfScope(message: string): boolean {
+function isOutOfScope(message: string, history: readonly ChatHistoryItem[] = []): boolean {
   if (isPromptInjection(message) || isIdentityQuestion(message)) return false;
   if (/\boperating hours?\b/i.test(message) || /\boffice hours?\b/i.test(message) || /\bvisiting hours?\b/i.test(message)) {
     return false;
   }
   if (isGeneralCurrentTime(message) || /\bweather\b/i.test(message) || /\bcapital of\b/i.test(message)) return true;
-  return !hasTopicSignal(message);
+  if (/[\u0900-\u097F]/.test(message)) return false;
+  if (hasTopicSignal(message)) return false;
+  const prior = history
+    .filter((item) => item.role === "user")
+    .map((item) => item.content)
+    .join(" ");
+  return !(prior && hasTopicSignal(prior) && message.trim().length < 180);
 }
 
 export type ChatHistoryItem = {
@@ -172,10 +211,46 @@ type KnowledgeEntry = {
 
 const KNOWLEDGE: readonly KnowledgeEntry[] = [
   {
+    id: "website",
+    answer:
+      "A Commiters website engagement starts from the brief: information architecture, UI, frontend and backend, data storage, authentication when needed, APIs, testing, and deployment. Published web platforms use Vite, React, Node, Tailwind CSS, Express, and PostgreSQL or MongoDB. We do not quote a fee or a fixed launch date in chat. Share the pages you need at /contact.",
+    keywords: ["website", "websites", "ecommerce", "frontend", "backend", "authentication", "deployment", "maintenance", "database", "api", "apis", "design"],
+  },
+  {
+    id: "ai",
+    answer:
+      "Commiters builds governed AI workflows, document processing, and assistant features that keep a person in the loop. Published examples include AI Summarizer, ProspectIQ, EcoRoute, and the Multi-Role CRM assistant. We do not claim autonomous claim, policy, or credit approval. See /services and /work.",
+    keywords: ["rag", "llm", "llms", "agent", "agents", "automation", "document", "openai"],
+  },
+  {
+    id: "saas",
+    answer:
+      "SaaS work on the site covers product portals, role-based access, and operational dashboards. Prooflyn, Terminal, and Synapse are live Commiters products. Billing and tenant setup are scoped per project at /contact. Chat does not publish a subscription price.",
+    keywords: ["saas", "tenant", "subscription", "billing", "dashboard", "admin"],
+  },
+  {
+    id: "enterprise",
+    answer:
+      "Enterprise work on the site includes governed AI, workflow systems, cloud platforms, data engineering, insurance software and agency operations, and integrations. See /services.",
+    keywords: ["enterprise", "governed", "cloud", "security", "integration", "integrations", "insurance", "data"],
+  },
+  {
+    id: "projects",
+    answer:
+      "Published work includes custom web platforms, e-commerce solutions, hospitality tools such as Prooflyn, and MVPs, plus Commiters.com, AI Summarizer, BrowseMyVacation, NearDrop, ProspectIQ, EcoRoute, Multi-Role CRM, Terminal, Synapse, and NEWSORA. Open /work. I will not invent client metrics.",
+    keywords: ["project", "projects", "portfolio", "case", "demo", "demos", "newsora", "prooflyn", "synapse", "terminal", "prospectiq", "ecoroute", "browsemyvacation", "neardrop"],
+  },
+  {
+    id: "intake",
+    answer:
+      "Tell us what you want to build, who will use it, the features that matter, and any timeline you already have. We reply with a scoped conversation, not a price in chat. Start at /contact, email hello@commiters.com, or WhatsApp +91 9024882899.",
+    keywords: ["start", "consultation", "onboarding", "requirements", "brief", "quote"],
+  },
+  {
     id: "services",
     answer:
-      "Commiters builds websites, web apps, mobile apps, e-commerce, automation tools, AI integrations, and MVPs.",
-    keywords: ["service", "website", "web", "mobile", "mvp", "ai", "automation", "build"],
+      "Commiters builds full-stack web applications, custom software, generative AI integrations, mobile apps, database platforms, and automation tools. Explore /services or contact us for a scoped proposal.",
+    keywords: ["service", "website", "web", "mobile", "mvp", "ai", "automation", "ecommerce", "build"],
   },
   {
     id: "contact",
@@ -184,16 +259,28 @@ const KNOWLEDGE: readonly KnowledgeEntry[] = [
     keywords: ["contact", "email", "whatsapp", "call", "reach", "number", "page"],
   },
   {
-    id: "portfolio",
-    answer:
-      "Commiters has shipped custom web platforms, e-commerce solutions, local business automation, hospitality tools, and MVPs. Explore /work.",
-    keywords: ["portfolio", "project", "projects", "work", "case"],
-  },
-  {
     id: "careers",
     answer: "See /open-positions for current roles, or apply generally through /join-us.",
     keywords: ["career", "job", "hiring", "intern", "apply"],
   },
+  {
+    id: "stack",
+    answer: "Published platform work uses TypeScript, Vite, React, Tailwind CSS, Node.js, Express, MongoDB, PostgreSQL, and cloud-native deployment.",
+    keywords: ["stack", "technology", "tech", "react", "typescript", "mongodb"],
+  },
+  {
+    id: "process",
+    answer:
+      "Delivery is scoped after discovery. The studio works in visible milestones with architecture, build, and review. Chat will not promise a launch date or a fee until the team has the requirements. Start that conversation at /contact.",
+    keywords: ["timeline", "process", "delivery", "milestone", "schedule", "time", "long", "take", "lagega"],
+  },
+];
+
+const DEFAULT_SUGGESTIONS = [
+  "How do you develop a website?",
+  "What technologies do you use?",
+  "Show me your previous projects.",
+  "How can I start a project?",
 ];
 
 const FALLBACK =
@@ -202,31 +289,54 @@ const FALLBACK =
 function tokenHitsKeyword(token: string, keyword: string): boolean {
   if (token === keyword) return true;
   if (token.length < 5 || keyword.length < 5) return false;
-  return keyword.includes(token) || token.includes(keyword);
+  return keyword.includes(token) || token.includes(keyword) || tokensShareStem(token, keyword);
 }
 
-export function answerFromLocalKnowledge(message: string): { reply: string; source: "faq" | "static" } {
+function scoreEntry(tokens: string[], entry: KnowledgeEntry): number {
+  return tokens.reduce((score, token) => score + (entry.keywords.some((keyword) => tokenHitsKeyword(token, keyword)) ? 2 : 0), 0);
+}
+
+export function answerFromLocalKnowledge(
+  message: string,
+  history: readonly ChatHistoryItem[] = [],
+): { reply: string; source: "faq" | "static"; suggestions: string[] } {
   if (isPromptInjection(message)) {
-    return { reply: INJECTION, source: "static" };
+    return { reply: INJECTION, source: "static", suggestions: DEFAULT_SUGGESTIONS };
   }
   if (isIdentityQuestion(message)) {
-    return { reply: IDENTITY, source: "static" };
+    return { reply: IDENTITY, source: "static", suggestions: DEFAULT_SUGGESTIONS };
   }
-  if (isOutOfScope(message)) {
-    return { reply: OUT_OF_SCOPE, source: "static" };
+  if (isOutOfScope(message, history)) {
+    return { reply: OUT_OF_SCOPE, source: "static", suggestions: DEFAULT_SUGGESTIONS };
+  }
+  if (/सेवा|सर्विस/.test(message)) {
+    const services = KNOWLEDGE.find((entry) => entry.id === "services");
+    return { reply: services?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
+  }
+  if (/संपर्क|व्हाट्सऐप|ईमेल/.test(message)) {
+    const contact = KNOWLEDGE.find((entry) => entry.id === "contact");
+    return { reply: contact?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
+  }
+  if (/\b(?:ui|ux)\b/i.test(message)) {
+    const website = KNOWLEDGE.find((entry) => entry.id === "website");
+    return { reply: website?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
+  }
+  if (/\be-?commerce\b/i.test(message) || /\bstorefront\b/i.test(message)) {
+    const website = KNOWLEDGE.find((entry) => entry.id === "website");
+    return { reply: website?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
+  }
+  if (/\bstart\b/i.test(message) && /\bproject\b/i.test(message)) {
+    const intake = KNOWLEDGE.find((entry) => entry.id === "intake");
+    return { reply: intake?.answer ?? FALLBACK, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
   }
 
-  const tokens = tokenize(message);
+  const primary = tokenize(message);
+  const previous = [...history].reverse().find((item) => item.role === "user" && item.content.trim() !== message.trim());
+  const context = previous && primary.length <= 6 ? tokenize(previous.content) : [];
   let best: KnowledgeEntry | null = null;
   let bestScore = 0;
-
   for (const entry of KNOWLEDGE) {
-    let score = 0;
-    for (const token of tokens) {
-      if (entry.keywords.some((keyword) => tokenHitsKeyword(token, keyword))) {
-        score += 2;
-      }
-    }
+    const score = scoreEntry(primary, entry) * 5 + scoreEntry(context, entry);
     if (score > bestScore) {
       bestScore = score;
       best = entry;
@@ -234,8 +344,8 @@ export function answerFromLocalKnowledge(message: string): { reply: string; sour
   }
 
   if (best && bestScore >= 2) {
-    return { reply: best.answer, source: "faq" };
+    return { reply: best.answer, source: "faq", suggestions: DEFAULT_SUGGESTIONS };
   }
 
-  return { reply: FALLBACK, source: "static" };
+  return { reply: FALLBACK, source: "static", suggestions: DEFAULT_SUGGESTIONS };
 }

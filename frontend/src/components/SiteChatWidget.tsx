@@ -4,9 +4,11 @@ import { sendChatMessage } from "../lib/chatApi";
 import type { ChatHistoryItem } from "../lib/chatFallback";
 import { ROUTES } from "../lib/routes";
 import {
+  CHAT_ASSISTANT_NAME,
   SITE_CHAT_COPY,
   SITE_CHAT_LAUNCHER_CLASS,
   SITE_CHAT_PANEL_CLASS,
+  SITE_CHAT_PROMPTS,
   SITE_CHAT_TEST_ID,
 } from "../lib/siteChatCopy";
 
@@ -16,10 +18,61 @@ function createMessage(role: ChatHistoryItem["role"], content: string): ChatMess
   return { id: `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, role, content };
 }
 
+function inlineRich(text: string, keyPrefix: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={`${keyPrefix}-${index}`}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return <code key={`${keyPrefix}-${index}`}>{part.slice(1, -1)}</code>;
+    }
+    return <span key={`${keyPrefix}-${index}`}>{part}</span>;
+  });
+}
+
+function ChatRichText({ text }: { text: string }) {
+  if (!text.includes("\n") && !/[*`|]/.test(text)) return <>{text}</>;
+  const blocks = text.split(/\n{2,}/);
+  return (
+    <>
+      {blocks.map((block, blockIndex) => {
+        const lines = block.split("\n");
+        const table = lines.length > 1 && lines.every((line) => line.trim().startsWith("|"));
+        if (table) {
+          const rows = lines.map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim())).filter((row) => !row.every((cell) => /^:?-+:?$/.test(cell)));
+          return (
+            <table key={blockIndex}>
+              <tbody>
+                {rows.map((row, rowIndex) => (
+                  <tr key={rowIndex}>
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex}>{inlineRich(cell, `${blockIndex}-${rowIndex}-${cellIndex}`)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          );
+        }
+        if (block.startsWith("```")) {
+          return <pre key={blockIndex}><code>{block.replace(/```[a-z]*\n?|```/g, "")}</code></pre>;
+        }
+        return <p key={blockIndex}>{lines.map((line, lineIndex) => <span key={lineIndex}>{inlineRich(line, `${blockIndex}-${lineIndex}`)}{lineIndex < lines.length - 1 ? <br /> : null}</span>)}</p>;
+      })}
+    </>
+  );
+}
+
 export default function SiteChatWidget() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [copiedId, setCopiedId] = useState("");
+  const [suggestions, setSuggestions] = useState<{ id: string; label: string; message: string }[]>(() =>
+    SITE_CHAT_PROMPTS.map((prompt) => ({ ...prompt })),
+  );
   const [messages, setMessages] = useState<ChatMessage[]>(() => [createMessage("assistant", SITE_CHAT_COPY.greeting)]);
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -27,6 +80,11 @@ export default function SiteChatWidget() {
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   useEffect(() => {
@@ -36,9 +94,8 @@ export default function SiteChatWidget() {
     panel.scrollTop = panel.scrollHeight;
   }, [messages, open, loading]);
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    const trimmed = input.trim();
+  async function ask(raw: string) {
+    const trimmed = raw.trim();
     if (!trimmed || loading) return;
 
     const userMessage = createMessage("user", trimmed);
@@ -49,6 +106,9 @@ export default function SiteChatWidget() {
 
     try {
       const answer = await sendChatMessage(trimmed, history);
+      if (answer.suggestions?.length) {
+        setSuggestions(answer.suggestions.slice(0, 4).map((message, index) => ({ id: `s-${index}`, label: message, message })));
+      }
       setMessages((current) => [...current, createMessage("assistant", answer.reply)]);
     } catch {
       setMessages((current) => [...current, createMessage("assistant", SITE_CHAT_COPY.errorLabel)]);
@@ -57,18 +117,50 @@ export default function SiteChatWidget() {
     }
   }
 
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    const trimmed = input.trim();
+    setInput("");
+    void ask(trimmed);
+  }
+
   return (
     <div className="site-chat-widget" data-testid={SITE_CHAT_TEST_ID}>
       {open ? (
-        <section className={SITE_CHAT_PANEL_CLASS} aria-label={SITE_CHAT_COPY.panelTitle}>
+        <section
+          className={`${SITE_CHAT_PANEL_CLASS}${expanded ? " site-chat-panel--expanded" : ""}`}
+          role="dialog"
+          aria-label={SITE_CHAT_COPY.panelTitle}
+        >
           <header className="site-chat-panel-header">
-            <div>
-              <h2 className="site-chat-panel-title">{SITE_CHAT_COPY.panelTitle}</h2>
-              <p className="site-chat-panel-subtitle">{SITE_CHAT_COPY.panelSubtitle}</p>
+            <div className="site-chat-presenter">
+              <span className="site-chat-avatar" aria-hidden="true">
+                {CHAT_ASSISTANT_NAME.slice(0, 1)}
+              </span>
+              <div>
+                <p className="site-chat-presenter-label">{SITE_CHAT_COPY.presenterLabel}</p>
+                <h2 className="site-chat-panel-title">{SITE_CHAT_COPY.panelTitle}</h2>
+                <p className="site-chat-panel-subtitle">{SITE_CHAT_COPY.panelSubtitle}</p>
+              </div>
             </div>
-            <button type="button" className="site-chat-close" onClick={() => setOpen(false)} aria-label={SITE_CHAT_COPY.closeLabel}>
-              ×
-            </button>
+            <div className="site-chat-header-actions">
+              <button type="button" onClick={() => setExpanded((current) => !current)} aria-label={expanded ? SITE_CHAT_COPY.collapseLabel : SITE_CHAT_COPY.expandLabel}>
+                {expanded ? "–" : "⛶"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMessages([createMessage("assistant", SITE_CHAT_COPY.greeting)]);
+                  setSuggestions(SITE_CHAT_PROMPTS.map((prompt) => ({ ...prompt })));
+                }}
+                aria-label={SITE_CHAT_COPY.clearLabel}
+              >
+                ⌫
+              </button>
+              <button type="button" className="site-chat-close" onClick={() => setOpen(false)} aria-label={SITE_CHAT_COPY.closeLabel}>
+                ×
+              </button>
+            </div>
           </header>
 
           <div className="site-chat-panel-body" ref={panelRef}>
@@ -78,10 +170,41 @@ export default function SiteChatWidget() {
                 className={`site-chat-message site-chat-message--${message.role}`}
                 data-testid={`site-chat-message-${message.role}`}
               >
-                {message.content}
+                {message.role === "assistant" ? <ChatRichText text={message.content} /> : <p>{message.content}</p>}
+                {message.role === "assistant" && message.content !== SITE_CHAT_COPY.greeting ? (
+                  <button
+                    type="button"
+                    className="site-chat-copy"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(message.content).then(() => {
+                        setCopiedId(message.id);
+                      });
+                    }}
+                  >
+                    {copiedId === message.id ? SITE_CHAT_COPY.copiedLabel : SITE_CHAT_COPY.copyLabel}
+                  </button>
+                ) : null}
               </div>
             ))}
             {loading ? <p className="site-chat-status">{SITE_CHAT_COPY.thinkingLabel}</p> : null}
+          </div>
+
+          <div className="site-chat-prompts" role="group" aria-label="Suggested questions">
+            {suggestions.map((prompt) => (
+              <button key={prompt.id} type="button" disabled={loading} onClick={() => void ask(prompt.message)}>
+                {prompt.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              disabled={loading || messages.filter((message) => message.role === "user").length === 0}
+              onClick={() => {
+                const last = [...messages].reverse().find((message) => message.role === "user");
+                if (last) void ask(last.content);
+              }}
+            >
+              {SITE_CHAT_COPY.regenerateLabel}
+            </button>
           </div>
 
           <footer className="site-chat-panel-footer">

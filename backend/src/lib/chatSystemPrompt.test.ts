@@ -6,6 +6,7 @@ describe("buildChatSystemPrompt", () => {
   it("defines Node as the official Commiters website assistant", () => {
     const prompt = buildChatSystemPrompt();
     expect(prompt).toContain("Name: Node");
+    expect(prompt).toMatch(/You are Node/);
     expect(prompt).toMatch(/Official website AI assistant for Commiters/);
     expect(prompt).toMatch(/Professional, crisp, welcoming, efficient, and engineering-focused/);
     expect(prompt).not.toMatch(/Commiters Softwares/);

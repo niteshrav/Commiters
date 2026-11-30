@@ -17,6 +17,7 @@ export type ChatKnowledgeEntry = {
   question: string;
   answer: string;
   keywords: string[];
+  suggestions?: string[];
 };
 
 const CONTACT_ANSWER =
@@ -24,6 +25,54 @@ const CONTACT_ANSWER =
 
 /** Site FAQ snippets used for assistant fallback when OpenAI is not configured. */
 export const CHAT_KNOWLEDGE_BASE: readonly ChatKnowledgeEntry[] = [
+  {
+    id: "website",
+    question: "How do you develop a website?",
+    answer:
+      "A Commiters website engagement starts from the brief: information architecture, UI on the existing navy and blue system, then frontend and backend, data storage, authentication when the product needs accounts, APIs, testing, and deployment. The services page publishes web platforms on Vite, React, Node, and Tailwind CSS, with Express APIs and PostgreSQL or MongoDB. E-commerce work on that page covers storefronts, inventory sync, GST invoice pipelines, and payment gateway integrations. Maintenance stays in scope only when the engagement includes it. Share the pages and accounts you need at /contact. We do not quote a fee or a fixed launch date in chat.",
+    keywords: ["website", "websites", "ecommerce", "e-commerce", "storefront", "frontend", "backend", "authentication", "deployment", "maintenance", "design", "database", "api", "apis", "banate", "banwana"],
+    suggestions: ["What technologies do you use?", "How can I start a project?", "Can you integrate third-party APIs?"],
+  },
+  {
+    id: "ai",
+    question: "How do you implement AI automation?",
+    answer:
+      "Commiters builds governed AI workflows, document processing, and assistant features that keep a person in the loop. Published examples include AI Summarizer, ProspectIQ (scoring support, not loan approval), EcoRoute, and the Multi-Role CRM assistant. We do not claim autonomous claim, policy, or credit approval. See /services and /work.",
+    keywords: ["rag", "llm", "llms", "agent", "agents", "automation", "document", "openai", "gemini"],
+    suggestions: ["Show me your previous projects.", "What is governed AI?", "How can I start a project?"],
+  },
+  {
+    id: "saas",
+    question: "Can you build custom SaaS software?",
+    answer:
+      "Yes. SaaS work on the site covers product portals, role-based access, and operational dashboards. Prooflyn, Terminal, and Synapse are live Commiters products. The Rapid SaaS MVP service is published as a 4-week founder-led launch with database, auth, and billing. Other timelines and tenant setup are scoped per project at /contact. Chat does not publish a subscription price.",
+    keywords: ["saas", "tenant", "subscription", "billing", "dashboard", "admin"],
+    suggestions: ["Show me your previous projects.", "What technologies do you use?", "How can I start a project?"],
+  },
+  {
+    id: "enterprise",
+    question: "What enterprise engineering do you offer?",
+    answer:
+      "Enterprise work on the site includes governed AI, workflow systems, cloud platforms, data engineering, insurance software and agency operations, and integrations. Security controls are designed into a build. This chat is not a certification or a regulator approval. See /services.",
+    keywords: ["enterprise", "governed", "cloud", "security", "integration", "integrations", "insurance", "data", "warehouse"],
+    suggestions: ["How do you implement AI automation?", "What services does Commiters offer?", "How can I contact Commiters?"],
+  },
+  {
+    id: "projects",
+    question: "Show me your previous projects.",
+    answer:
+      "Published work includes custom web platforms, e-commerce solutions, hospitality tools such as Prooflyn, and MVPs, plus Commiters.com, AI Summarizer, BrowseMyVacation, NearDrop, ProspectIQ, EcoRoute, Multi-Role CRM, Terminal, Synapse, and NEWSORA. Open /work for the case studies and the live demos linked there. I will not invent client metrics.",
+    keywords: ["project", "projects", "portfolio", "case", "demo", "demos", "newsora", "prooflyn", "synapse", "terminal", "prospectiq", "ecoroute", "browsemyvacation", "neardrop"],
+    suggestions: ["How do you develop a website?", "What technologies do you use?", "How can I start a project?"],
+  },
+  {
+    id: "intake",
+    question: "How can I start a project?",
+    answer:
+      "Tell us what you want to build, who will use it, the features that matter, and any timeline you already have. We reply with a scoped conversation, not a price in chat. Start at /contact, email hello@commiters.com, or WhatsApp +91 9024882899.",
+    keywords: ["start", "consultation", "onboarding", "requirements", "brief", "quote"],
+    suggestions: ["What services does Commiters offer?", "How do you develop a website?", "How can I contact Commiters?"],
+  },
   {
     id: "services",
     question: "What services does Commiters offer?",
@@ -42,8 +91,8 @@ export const CHAT_KNOWLEDGE_BASE: readonly ChatKnowledgeEntry[] = [
     id: "process",
     question: "How do you handle project timelines?",
     answer:
-      "We work in two-week sprint cycles with discovery, architecture, development, and weekly syncs so milestones stay visible and predictable.",
-    keywords: ["timeline", "sprint", "process", "delivery", "milestone", "schedule"],
+      "Delivery is scoped after discovery. The studio works in visible milestones with architecture, build, and review. Chat will not promise a launch date or a fee until the team has the requirements. Start that conversation at /contact.",
+    keywords: ["timeline", "sprint", "process", "delivery", "milestone", "schedule", "lagega", "time", "long", "take"],
   },
   {
     id: "handoff",
@@ -56,7 +105,7 @@ export const CHAT_KNOWLEDGE_BASE: readonly ChatKnowledgeEntry[] = [
     id: "stack",
     question: "What is your technology stack?",
     answer:
-      "Our core stack includes TypeScript, React, Node.js, MongoDB, PostgreSQL, and cloud-native deployment on modern hosting platforms.",
+      "Published platform work uses TypeScript, Vite, React, Tailwind CSS, Node.js, Express, MongoDB, PostgreSQL, and cloud-native deployment.",
     keywords: ["stack", "technology", "tech", "react", "typescript", "mongodb"],
   },
   {
@@ -70,7 +119,7 @@ export const CHAT_KNOWLEDGE_BASE: readonly ChatKnowledgeEntry[] = [
     question: "What projects has Commiters worked on?",
     answer:
       `Commiters has shipped custom web platforms, e-commerce solutions, local business automation, hospitality tools such as Prooflyn, and MVPs. Explore case studies on ${CHAT_PORTFOLIO_PATH}.`,
-    keywords: ["portfolio", "project", "projects", "work", "case", "study", "hospitality", "mvp"],
+    keywords: ["portfolio", "project", "projects", "case", "study", "hospitality", "mvp"],
   },
   {
     id: "careers",
