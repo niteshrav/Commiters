@@ -5,6 +5,8 @@ import {
   SERVICES_OVERVIEW_CAPABILITIES_SUBTEXT,
   SERVICES_OVERVIEW_CAPABILITIES_TITLE,
   SERVICES_OVERVIEW_HERO,
+  SERVICES_OVERVIEW_INDUSTRIES,
+  SERVICES_OVERVIEW_INDUSTRIES_TITLE,
   SERVICES_OVERVIEW_INQUIRY,
   SERVICES_OVERVIEW_OFFERINGS_ANCHOR,
   SERVICES_OVERVIEW_INQUIRY_INTERESTS,
@@ -195,6 +197,29 @@ describe("servicesOverviewPageContent", () => {
       "Spec-Driven Full-Stack Platforms",
       "Custom Cloud Enterprise Software / Utilities",
     ]);
+  });
+
+  it("groups the same services by industry without inventing unpublished studies", () => {
+    expect(SERVICES_OVERVIEW_INDUSTRIES_TITLE).toBe("Industry-Based Solutions");
+    expect(SERVICES_OVERVIEW_INDUSTRIES.map((industry) => industry.title)).toEqual([
+      "Education",
+      "Healthcare",
+      "Retail",
+      "Hospitality",
+      "Travel",
+      "Other industries",
+    ]);
+    expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "education")?.summary).toMatch(
+      /education case study is not published/i,
+    );
+    expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "healthcare")?.summary).toMatch(
+      /clinical product study is not published/i,
+    );
+    expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "travel")?.links[0]).toEqual({
+      label: "BrowseMyVacation",
+      to: ROUTES.browseMyVacationCaseStudy,
+    });
+    expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "hospitality")?.links[0]?.to).toBe(ROUTES.trustTap);
   });
 
   it("does not restore the retired seven-card catalog titles", () => {

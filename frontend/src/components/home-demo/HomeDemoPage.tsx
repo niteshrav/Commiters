@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { HOME_DEMO_COPY, HOME_DEMO_PAGE_CLASS } from "../../lib/homeDemoContent";
+import { ROUTES } from "../../lib/routes";
 import type { PlannerTypeId } from "../../lib/homePlannerData";
 import HomeHeroStage from "./HomeHeroStage";
 import HomeProjectPlanner, { type HomeProjectPlannerHandle } from "./HomeProjectPlanner";
@@ -108,6 +109,28 @@ export default function HomeDemoPage() {
                 <span className="textlink">Explore this solution ↗</span>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section soft" id="project-readiness" data-testid="home-project-readiness">
+        <div className="wrap">
+          <div className="cta">
+            <div>
+              <h2>Is Your Project Ready for Development?</h2>
+              <p>
+                Turn your idea into a development-ready brief. Evaluate your requirements, identify missing information,
+                and discover your next steps before development begins.
+              </p>
+            </div>
+            <div className="cta-actions">
+              <Link className="btn" to={ROUTES.projectReadiness}>
+                Check Project Readiness
+              </Link>
+              <Link className="btn wa" to={ROUTES.contact}>
+                Talk to Our Team
+              </Link>
+            </div>
           </div>
         </div>
       </section>

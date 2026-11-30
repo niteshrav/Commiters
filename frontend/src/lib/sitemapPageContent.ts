@@ -57,6 +57,11 @@ export const SITEMAP_PAGE_COPY = {
         { label: "FAQ", to: ROUTES.faq, description: "Common questions about process, pricing, and delivery." },
         { label: "Testimonials", to: ROUTES.testimonials, description: "Client feedback and delivery outcomes." },
         { label: "Contact", to: ROUTES.contact, description: "Project inquiries and discovery calls." },
+        {
+          label: "Project Readiness Checker",
+          to: ROUTES.projectReadiness,
+          description: "Check whether a brief is ready for development and what is still missing.",
+        },
       ],
     },
     {

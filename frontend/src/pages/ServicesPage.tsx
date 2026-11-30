@@ -1,4 +1,5 @@
 import ServicesCoreCapabilities from "../components/ServicesCoreCapabilities";
+import ServicesIndustrySolutions from "../components/ServicesIndustrySolutions";
 import ServicesGovernanceStandards from "../components/ServicesGovernanceStandards";
 import ServicesOverviewHero from "../components/ServicesOverviewHero";
 import ServicesOverviewInquiry from "../components/ServicesOverviewInquiry";
@@ -20,6 +21,7 @@ export default function ServicesPage() {
       <ServicesStrategicOfferings />
       <ServicesGovernanceStandards />
       <ServicesCoreCapabilities />
+      <ServicesIndustrySolutions />
       <ServicesProductsShowcase />
       <ServicesOverviewInquiry />
     </div>

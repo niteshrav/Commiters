@@ -3,6 +3,7 @@ import { SITE_FOOTER_CONNECT_LINKS } from "./siteFooterCopy";
 import {
   ABOUT_MEGA_CARDS,
   OPSFLOW_MEGA_CARDS,
+  START_PROJECT_MEGA_CARDS,
   SERVICE_MEGA_CARDS,
   SERVICE_NAV_GROUPS,
   TRUSTTAP_MEGA_CARDS,
@@ -80,6 +81,7 @@ function toMobileNavSections(groups: readonly NavDropdownGroup[]): MobileNavDraw
 export const MOBILE_NAV_SERVICE_SECTIONS: readonly MobileNavDrawerSection[] = toMobileNavSections(SERVICE_NAV_GROUPS);
 export const MOBILE_NAV_SERVICE_LINKS: readonly MobileNavDrawerChildLink[] = toMobileNavChildren(SERVICE_MEGA_CARDS);
 export const MOBILE_NAV_ABOUT_LINKS: readonly MobileNavDrawerChildLink[] = toMobileNavChildren(ABOUT_MEGA_CARDS);
+export const MOBILE_NAV_START_LINKS: readonly MobileNavDrawerChildLink[] = toMobileNavChildren(START_PROJECT_MEGA_CARDS);
 export const MOBILE_NAV_WORK_LINKS: readonly MobileNavDrawerChildLink[] = toMobileNavChildren(WORK_MEGA_CARDS);
 export const MOBILE_NAV_TRUSTTAP_LINKS: readonly MobileNavDrawerChildLink[] = toMobileNavChildren(TRUSTTAP_MEGA_CARDS);
 export const MOBILE_NAV_OPSFLOW_LINKS: readonly MobileNavDrawerChildLink[] = toMobileNavChildren(OPSFLOW_MEGA_CARDS);
@@ -94,6 +96,7 @@ export const MOBILE_NAV_DRAWER_ITEMS: readonly MobileNavDrawerItem[] = [
   },
   { id: "work", label: "Work", expandable: true, children: MOBILE_NAV_WORK_LINKS },
   { id: "about", label: "About", expandable: true, children: MOBILE_NAV_ABOUT_LINKS },
+  { id: "start", label: "Start a Project", expandable: true, children: MOBILE_NAV_START_LINKS },
   { id: "trusttap", label: "Prooflyn", expandable: true, children: MOBILE_NAV_TRUSTTAP_LINKS },
   { id: "opsflow", label: "OpsFlow AI", expandable: true, children: MOBILE_NAV_OPSFLOW_LINKS },
   { id: "contact", label: "Contact", to: ROUTES.contact },

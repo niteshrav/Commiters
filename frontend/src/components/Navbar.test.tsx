@@ -97,11 +97,12 @@ describe("Navbar", () => {
     expect(screen.queryByText(/^Commiters$/)).not.toBeInTheDocument();
 
     const primaryNav = screen.getByRole("navigation", { name: /Primary navigation/i });
-    expect(primaryNavLabels(primaryNav)).toEqual(["Services", "Work", "About", "Prooflyn", "OpsFlow AI"]);
+    expect(primaryNavLabels(primaryNav)).toEqual(["Services", "Work", "About", "Start a Project", "Prooflyn", "OpsFlow AI"]);
     expect(desktopNavTriggers(primaryNav).map((link) => link.textContent?.replace(/\s+/g, " ").trim())).toEqual([
       "Services",
       "Work",
       "About",
+      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
     ]);
@@ -140,7 +141,7 @@ describe("Navbar", () => {
 
     const primaryNav = screen.getByRole("navigation", { name: /Primary navigation/i });
     const configs = resolveNavDropdownConfigs();
-    expect(configs).toHaveLength(5);
+    expect(configs).toHaveLength(6);
 
     for (const config of configs) {
       const trigger = within(primaryNav).getByRole("link", { name: new RegExp(`^${config.label}$`, "i") });
@@ -566,6 +567,7 @@ describe("Navbar", () => {
       "services",
       "work",
       "about",
+      "start",
       "trusttap",
       "opsflow",
     ]);

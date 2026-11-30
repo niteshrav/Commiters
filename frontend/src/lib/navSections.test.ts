@@ -44,6 +44,7 @@ describe("navSections", () => {
       "Services",
       "Work",
       "About",
+      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
     ]);
@@ -51,6 +52,7 @@ describe("navSections", () => {
       ROUTES.services,
       ROUTES.caseStudies,
       ROUTES.about,
+      ROUTES.projectReadiness,
       ROUTES.trustTap,
       ROUTES.opsFlow,
     ]);
@@ -81,7 +83,7 @@ describe("navSections", () => {
       {
         id: "operations-growth",
         label: "OPERATIONS & GROWTH",
-        links: ["Insurance Operations", "Digital Marketing", "Automation & Integration Tools"],
+        links: ["Insurance Operations", "Digital Marketing", "Automation & Integration Tools", "Industry solutions"],
       },
     ]);
     expect(SERVICE_MEGA_CARDS.map((card) => ({ label: card.label, description: card.description, to: card.to, icon: card.icon, badge: card.badge }))).toEqual([
@@ -148,10 +150,17 @@ describe("navSections", () => {
         icon: "workflow",
         badge: undefined,
       },
+      {
+        label: "Industry solutions",
+        description: "Education, healthcare, retail, hospitality, travel, and other industries.",
+        to: `${ROUTES.services}#industry-solutions`,
+        icon: "list",
+        badge: undefined,
+      },
     ]);
     expect(SERVICE_MEGA_CARDS).toEqual(SERVICE_NAV_GROUPS.flatMap((group) => group.links));
     expect(SERVICE_MEGA_CARDS.some((card) => /trusttap|opsflow/i.test(card.label) || /trusttap|opsflow/i.test(card.to))).toBe(false);
-    expect(NAV_DROPDOWN_CONFIGS).toHaveLength(5);
+    expect(NAV_DROPDOWN_CONFIGS).toHaveLength(6);
     expect(NAV_DROPDOWN_CONFIGS.find((config) => config.id === "services")?.columns).toBe(3);
     expect(NAV_DROPDOWN_CONFIGS.find((config) => config.id === "services")?.groups).toEqual(SERVICE_NAV_GROUPS);
     expect(NAV_DROPDOWN_CONFIGS.find((config) => config.id === "about")?.columns).toBe(2);
@@ -228,12 +237,15 @@ describe("navSections", () => {
       "Insurance Operations",
       "Digital Marketing",
       "Automation & Integration Tools",
+      "Industry solutions",
       "Client Case Studies",
       "Client Testimonials",
       "The Studio",
       "Vision & Philosophy",
       "What We Stand For",
       "From Idea to Production",
+      "Project Readiness Checker",
+      "Talk to the team",
       "Product Overview",
       "Merchant Intelligence",
       "How It Works",
@@ -249,7 +261,7 @@ describe("navSections", () => {
 
   it("builds desktop dropdown configs from primary nav items", () => {
     const configs = resolveNavDropdownConfigs();
-    expect(configs.map((config) => config.label)).toEqual(["Services", "Work", "About", "Prooflyn", "OpsFlow AI"]);
+    expect(configs.map((config) => config.label)).toEqual(["Services", "Work", "About", "Start a Project", "Prooflyn", "OpsFlow AI"]);
     expect(configs.find((config) => config.id === "about")?.links.map((link) => ({ label: link.label, to: link.to }))).toEqual([
       { label: "The Studio", to: `${ROUTES.about}#the-studio` },
       { label: "Vision & Philosophy", to: `${ROUTES.about}#governed-engineering` },
@@ -326,6 +338,7 @@ describe("navSections", () => {
       { label: "Insurance Operations", to: ROUTES.insurance },
       { label: "Digital Marketing", to: ROUTES.digitalMarketing },
       { label: "Automation & Integration Tools", to: `${ROUTES.services}#engineering-capabilities` },
+      { label: "Industry solutions", to: `${ROUTES.services}#industry-solutions` },
     ]);
     expect(configs.find((config) => config.id === "services")?.groups?.map((group) => group.label)).toEqual([
       "AI & DATA SYSTEMS",
@@ -340,6 +353,7 @@ describe("navSections", () => {
       "Services",
       "Work",
       "About",
+      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
     ]);
@@ -348,6 +362,7 @@ describe("navSections", () => {
       "services",
       "work",
       "about",
+      "start",
       "trusttap",
       "opsflow",
     ]);
@@ -386,7 +401,7 @@ describe("navSections", () => {
   it("partitions desktop header links into the conversion bar", () => {
     const groups = partitionHeaderNavItems(PRIMARY_NAV_ITEMS);
 
-    expect(groups.bar.map((item) => item.label)).toEqual(["Services", "Work", "About", "Prooflyn", "OpsFlow AI"]);
+    expect(groups.bar.map((item) => item.label)).toEqual(["Services", "Work", "About", "Start a Project", "Prooflyn", "OpsFlow AI"]);
     expect(groups.more.map((item) => item.label)).toEqual([]);
     expect(groups.mobile.map((item) => item.label)).toEqual(PRIMARY_NAV_ITEMS.map((item) => item.label));
   });

@@ -29,6 +29,7 @@ export function buildSitemapPublicPaths(): string[] {
     ROUTES.workflowAutomation,
     ROUTES.technicalLedger,
     ROUTES.contact,
+    ROUTES.projectReadiness,
     ROUTES.faq,
     ROUTES.testimonials,
     ROUTES.joinUs,

@@ -500,18 +500,18 @@ export const PLANNER_STEPS = [
 
 export const PLANNER_HINTS = {
   type: 'Select the closest project type, or Custom if none apply.',
-  questions: 'These questions change with the project type.',
+  questions: 'Optional. Leave a question blank if you are not sure, choose an option, or add your own.',
   features: 'Select the relevant capabilities, or add a custom item. This is not a confirmed scope.',
-  tech: 'A preference only. The approach is confirmed during consultation.',
-  theme: 'A visual direction for the blueprint, not a final design.',
+  tech: 'Optional. A preference only, or leave it blank. The approach is confirmed during consultation.',
+  theme: 'Optional. A visual direction for the blueprint, or leave it blank.',
   integrations: 'Optional. Select the relevant integrations, or add a custom one.',
-  timeline: 'An indicative range only. The schedule is confirmed during consultation.',
+  timeline: 'Optional. An indicative range, or leave it blank. The schedule is confirmed during consultation.',
   blueprint: 'Review the blueprint, then download it or send it to Commiters.'
 };
 
 export const PLANNER_ERRORS = {
   type: 'Select a project type to continue.',
-  questions: 'Answer each question to continue.',
+  questions: 'You can leave these blank and continue.',
   tech: 'Select a technology preference to continue.',
   theme: 'Select a visual direction to continue.',
   timeline: 'Select a timeline to continue.'

@@ -23,6 +23,7 @@ describe("mobileNavDrawer", () => {
       "Services",
       "Work",
       "About",
+      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
       "Contact",
@@ -39,7 +40,7 @@ describe("mobileNavDrawer", () => {
       },
       {
         label: "OPERATIONS & GROWTH",
-        links: ["Insurance Operations", "Digital Marketing", "Automation & Integration Tools"],
+        links: ["Insurance Operations", "Digital Marketing", "Automation & Integration Tools", "Industry solutions"],
       },
     ]);
     expect(MOBILE_NAV_SERVICE_LINKS.map((link) => ({ label: link.label, to: link.to, description: link.description }))).toEqual([
@@ -87,6 +88,11 @@ describe("mobileNavDrawer", () => {
         label: "Automation & Integration Tools",
         to: `${ROUTES.services}#engineering-capabilities`,
         description: "API integrations, document processing, and operational workflow tools.",
+      },
+      {
+        label: "Industry solutions",
+        to: `${ROUTES.services}#industry-solutions`,
+        description: "Education, healthcare, retail, hospitality, travel, and other industries.",
       },
     ]);
     expect(MOBILE_NAV_SERVICE_LINKS.some((link) => /trusttap|opsflow/i.test(link.label) || /trusttap|opsflow/i.test(link.to))).toBe(false);

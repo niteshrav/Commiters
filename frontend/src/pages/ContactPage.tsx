@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ContactIntroSection from "../components/ContactIntroSection";
 import ContactSidebarCards from "../components/ContactSidebarCards";
 import { createLead } from "../lib/api";
@@ -91,6 +91,10 @@ export default function ContactPage() {
             data-testid="stitch-contact-form"
           >
             <h2 className="stitch-contact-form-title">{STITCH_COPY.contact.formTitle}</h2>
+            <p>
+              <Link to={ROUTES.projectReadiness}>Check Project Readiness</Link> if the brief is still taking shape. You can
+              still send this enquiry without it.
+            </p>
             <div className="stitch-contact-form-row">
               <div className="form-field">
                 <label htmlFor="name">{STITCH_COPY.contact.nameLabel}</label>

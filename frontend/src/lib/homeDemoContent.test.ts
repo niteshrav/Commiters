@@ -3,7 +3,7 @@ import { HOME_LEAD_MAGNET_FORM_ID } from "./homeLeadMagnetContent";
 import { HOME_DEMO_COPY } from "./homeDemoContent";
 import { ROUTES } from "./routes";
 import { buildServiceDetailPath } from "./services";
-import { EMPTY_PLANNER_STATE, focusText, resetForType, stepValid } from "./homePlanner";
+import { EMPTY_PLANNER_STATE, answerLabels, focusText, resetForType, stepValid } from "./homePlanner";
 
 describe("homeDemoContent", () => {
   it("keeps demo hero CTAs on in-page sections and production service routes", () => {
@@ -51,5 +51,15 @@ describe("homePlanner", () => {
     const withType = resetForType(EMPTY_PLANNER_STATE, "software");
     expect(stepValid(withType, 0)).toBe(true);
     expect(focusText(withType)).toContain("custom application");
+  });
+
+  it("lets project details stay blank and keeps a custom answer", () => {
+    const details = resetForType({ ...EMPTY_PLANNER_STATE, step: 1 }, "ai");
+    expect(stepValid(details, 1)).toBe(true);
+    expect(stepValid({ ...details, step: 3 }, 3)).toBe(true);
+    expect(answerLabels(details)).toEqual([]);
+    expect(answerLabels({ ...details, answers: { a1: "custom:Inbox reviews" } })).toEqual([
+      { question: "Where is the repetitive work?", answer: "Inbox reviews" },
+    ]);
   });
 });

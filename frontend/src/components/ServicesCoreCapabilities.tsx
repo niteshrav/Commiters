@@ -45,6 +45,7 @@ export default function ServicesCoreCapabilities() {
     >
       <div className="services-overview-inner">
         <div>
+          <p className="services-overview-organize-label">By service</p>
           <h2 id="services-capabilities-title">{SERVICES_OVERVIEW_CAPABILITIES_TITLE}</h2>
           <p className="services-overview-capabilities-subtext">{SERVICES_OVERVIEW_CAPABILITIES_SUBTEXT}</p>
         </div>

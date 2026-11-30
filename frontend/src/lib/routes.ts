@@ -62,6 +62,7 @@ export const ROUTES = {
   digitalMarketing: "/services/digital-marketing",
   dataEngineering: "/services/data-engineering",
   contact: "/contact",
+  projectReadiness: "/project-readiness-checker",
   joinUs: "/join-us",
   /** Short URL — redirect to Open Positions */
   jobs: "/jobs",
@@ -127,6 +128,7 @@ export const APP_ROUTE_PATHS: RoutePath[] = [
   ROUTES.webApplications,
   ROUTES.workflowAutomation,
   ROUTES.contact,
+  ROUTES.projectReadiness,
   ROUTES.joinUs,
   ROUTES.openPositions,
   ROUTES.privacyPolicy,

@@ -255,6 +255,29 @@
 }
 
 .services-overview-section-lead,
+.services-overview-organize-label {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.services-industry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-industry-links a {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .services-overview-capabilities-subtext,
 .services-overview-standards-subtext,
 .services-overview-engage-copy p {

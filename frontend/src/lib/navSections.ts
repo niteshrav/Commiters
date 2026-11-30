@@ -23,12 +23,13 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   { id: "services", to: ROUTES.services, label: "Services" },
   { id: "work", to: ROUTES.caseStudies, label: "Work" },
   { id: "about", to: ROUTES.about, label: "About" },
+  { id: "start", to: ROUTES.projectReadiness, label: "Start a Project" },
   { id: "trusttap", to: ROUTES.trustTap, label: "Prooflyn", emphasis: "flagship" },
   { id: "opsflow", to: ROUTES.opsFlow, label: "OpsFlow AI", emphasis: "lead-magnet" },
 ];
 
 /** Desktop bar links shown in the header. */
-export const DESKTOP_HEADER_BAR_IDS = ["services", "work", "about", "trusttap", "opsflow"] as const;
+export const DESKTOP_HEADER_BAR_IDS = ["services", "work", "about", "start", "trusttap", "opsflow"] as const;
 
 /** Header items that navigate directly without a dropdown panel. */
 export const DESKTOP_HEADER_PLAIN_LINK_IDS = [] as const;
@@ -250,6 +251,13 @@ export const SERVICE_NAV_GROUPS: NavDropdownGroup[] = [
         description: "API integrations, document processing, and operational workflow tools.",
         icon: "workflow",
       },
+      {
+        id: "industry-solutions",
+        label: "Industry solutions",
+        to: buildServiceSectionHref("industry-solutions"),
+        description: "Education, healthcare, retail, hospitality, travel, and other industries.",
+        icon: "list",
+      },
     ],
   },
 ];
@@ -444,6 +452,23 @@ export const OPSFLOW_MEGA_CARDS: NavDropdownLink[] = [
 ];
 
 /** Hover dropdown content for every desktop header item. */
+export const START_PROJECT_MEGA_CARDS: NavDropdownLink[] = [
+  {
+    id: "project-readiness",
+    label: "Project Readiness Checker",
+    to: ROUTES.projectReadiness,
+    description: "See whether a brief is ready for development and what is still missing.",
+    icon: "check",
+  },
+  {
+    id: "talk-to-team",
+    label: "Talk to the team",
+    to: ROUTES.contact,
+    description: "Send a project enquiry when you want a conversation.",
+    icon: "document",
+  },
+];
+
 export const NAV_DROPDOWN_CONFIGS: NavDropdownConfig[] = [
   {
     id: "services",
@@ -470,6 +495,14 @@ export const NAV_DROPDOWN_CONFIGS: NavDropdownConfig[] = [
     headline: "COMMITERS — Enterprise AI & Cloud Systems",
     columns: 2,
     links: ABOUT_MEGA_CARDS,
+  },
+  {
+    id: "start",
+    label: "Start a Project",
+    overviewTo: ROUTES.projectReadiness,
+    headline: "COMMITERS — Enterprise AI & Cloud Systems",
+    columns: 1,
+    links: START_PROJECT_MEGA_CARDS,
   },
   {
     id: "trusttap",

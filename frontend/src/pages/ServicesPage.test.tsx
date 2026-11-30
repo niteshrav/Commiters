@@ -9,6 +9,8 @@ import {
   SERVICES_OVERVIEW_CAPABILITIES_SUBTEXT,
   SERVICES_OVERVIEW_CAPABILITIES_TITLE,
   SERVICES_OVERVIEW_HERO,
+  SERVICES_OVERVIEW_INDUSTRIES,
+  SERVICES_OVERVIEW_INDUSTRIES_TITLE,
   SERVICES_OVERVIEW_INQUIRY,
   SERVICES_OVERVIEW_INQUIRY_ANCHOR,
   SERVICES_OVERVIEW_OFFERINGS_ANCHOR,
@@ -156,6 +158,14 @@ describe("ServicesPage", () => {
     expect(capabilitiesAnchor?.tagName).toBe("SECTION");
     expect(capabilitiesAnchor).toHaveClass("pt-16", "pb-16", "w-full");
     expect(capabilitiesAnchor?.className).not.toMatch(/scroll-mt-/);
+    expect(screen.getByText("By service")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: SERVICES_OVERVIEW_INDUSTRIES_TITLE, level: 2 })).toBeInTheDocument();
+    const industryGrid = screen.getByTestId("services-industry-grid");
+    expect(industryGrid.querySelectorAll("[data-testid='services-industry-card']")).toHaveLength(SERVICES_OVERVIEW_INDUSTRIES.length);
+    expect(within(industryGrid).getByRole("link", { name: "BrowseMyVacation" })).toHaveAttribute(
+      "href",
+      ROUTES.browseMyVacationCaseStudy,
+    );
     expect(document.getElementById("web-mobile")).toBeTruthy();
     expect(document.getElementById("automation")).toBeTruthy();
     expect(document.getElementById("rapid-saas-mvp-development")).toBeTruthy();

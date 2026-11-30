@@ -12,7 +12,9 @@ import {
 } from "../../lib/homePlannerData";
 import {
   EMPTY_PLANNER_STATE,
+  PLANNER_CUSTOM_ANSWER_PREFIX,
   blueprintSections,
+  customAnswerText,
   byId,
   downloadPlannerPdf,
   focusText,
@@ -118,6 +120,21 @@ const HomeProjectPlanner = forwardRef<HomeProjectPlannerHandle>(function HomePro
     }));
   }
 
+  function onAddAnswer(questionId: string, options: readonly { id: string; label: string }[], event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = form.querySelector("input");
+    if (!input) return;
+    const clean = input.value.trim().replace(/\s+/g, " ").slice(0, 60);
+    if (!clean) return;
+    const preset = options.find((option) => option.label.toLowerCase() === clean.toLowerCase());
+    setState((current) => ({
+      ...current,
+      answers: { ...current.answers, [questionId]: preset ? preset.id : `${PLANNER_CUSTOM_ANSWER_PREFIX}${clean}` },
+    }));
+    input.value = "";
+  }
+
   function onAddOwn(kind: PlannerListKind, event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -197,23 +214,56 @@ const HomeProjectPlanner = forwardRef<HomeProjectPlannerHandle>(function HomePro
             ) : null}
 
             {stepId === "questions" && type
-              ? type.questions.map((q) => (
-                  <div className="qgroup" key={q.id}>
-                    <p className="qlabel">{q.label}</p>
-                    <div className="choices">
-                      {q.options.map((option) => (
-                        <ChoiceButton
-                          key={option.id}
-                          selected={state.answers[q.id] === option.id}
-                          label={option.label}
-                          onClick={() =>
-                            setState((current) => ({ ...current, answers: { ...current.answers, [q.id]: option.id } }))
-                          }
+              ? type.questions.map((q) => {
+                  const custom = customAnswerText(state.answers[q.id]);
+                  return (
+                    <div className="qgroup" key={q.id}>
+                      <p className="qlabel">{q.label}</p>
+                      <div className="choices">
+                        {q.options.map((option) => (
+                          <ChoiceButton
+                            key={option.id}
+                            selected={state.answers[q.id] === option.id}
+                            label={option.label}
+                            onClick={() =>
+                              setState((current) => ({
+                                ...current,
+                                answers: {
+                                  ...current.answers,
+                                  [q.id]: current.answers[q.id] === option.id ? "" : option.id,
+                                },
+                              }))
+                            }
+                          />
+                        ))}
+                        {custom ? (
+                          <ChoiceButton
+                            selected
+                            label={custom}
+                            note="Your answer. Select to clear."
+                            onClick={() =>
+                              setState((current) => ({
+                                ...current,
+                                answers: { ...current.answers, [q.id]: "" },
+                              }))
+                            }
+                          />
+                        ) : null}
+                      </div>
+                      <form className="add-own" onSubmit={(event) => onAddAnswer(q.id, q.options, event)}>
+                        <input
+                          type="text"
+                          maxLength={60}
+                          placeholder="Add your own answer"
+                          aria-label={`Add your own answer for ${q.label}`}
                         />
-                      ))}
+                        <button className="btn small" type="submit">
+                          Add
+                        </button>
+                      </form>
                     </div>
-                  </div>
-                ))
+                  );
+                })
               : null}
 
             {stepId === "features" && type ? (

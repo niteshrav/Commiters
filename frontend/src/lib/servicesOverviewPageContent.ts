@@ -301,6 +301,83 @@ export const SERVICES_OVERVIEW_INQUIRY = {
   submitLabel: "Request scoping",
 } as const;
 
+export const SERVICES_OVERVIEW_INDUSTRIES_ANCHOR = "industry-solutions" as const;
+export const SERVICES_OVERVIEW_INDUSTRIES_TITLE = "Industry-Based Solutions" as const;
+export const SERVICES_OVERVIEW_INDUSTRIES_SUBTEXT =
+  "By industry. The section above stays organized by service. Published work is linked where it exists. Every other engagement is scoped in conversation." as const;
+
+export type ServicesIndustryLink = {
+  label: string;
+  to: string;
+};
+
+export type ServicesIndustry = {
+  id: string;
+  title: string;
+  summary: string;
+  links: readonly ServicesIndustryLink[];
+};
+
+export const SERVICES_OVERVIEW_INDUSTRIES: readonly ServicesIndustry[] = [
+  {
+    id: "education",
+    title: "Education",
+    summary:
+      "Campus sites, learner portals, and workflow tools are scoped from the existing web and platform services. A confirmed education case study is not published on this page.",
+    links: [
+      { label: "Web platforms", to: buildServiceDetailPath("website-development") },
+      { label: "Full-stack platforms", to: ROUTES.webApplicationsShort },
+    ],
+  },
+  {
+    id: "healthcare",
+    title: "Healthcare",
+    summary:
+      "Service pages, appointment forms, and tracked enquiries, as described for healthcare on the digital marketing page. A confirmed clinical product study is not published here.",
+    links: [
+      { label: "Digital marketing", to: ROUTES.digitalMarketing },
+      { label: "Web platforms", to: buildServiceDetailPath("website-development") },
+    ],
+  },
+  {
+    id: "retail",
+    title: "Retail",
+    summary: "Storefronts, inventory sync, GST invoice pipelines, and campaigns that connect product pages to an enquiry or a purchase.",
+    links: [
+      { label: "E-commerce", to: buildServiceDetailPath("e-commerce-development") },
+      { label: "Digital marketing", to: ROUTES.digitalMarketing },
+    ],
+  },
+  {
+    id: "hospitality",
+    title: "Hospitality",
+    summary: "Guest-review touchpoints such as Prooflyn, plus pages that turn hotel search into a direct booking enquiry.",
+    links: [
+      { label: "Prooflyn", to: ROUTES.trustTap },
+      { label: "Digital marketing", to: ROUTES.digitalMarketing },
+    ],
+  },
+  {
+    id: "travel",
+    title: "Travel",
+    summary: "Published travel work includes BrowseMyVacation, a curated B2C/B2B platform for packages and quote requests.",
+    links: [
+      { label: "BrowseMyVacation", to: ROUTES.browseMyVacationCaseStudy },
+      { label: "Web platforms", to: buildServiceDetailPath("website-development") },
+    ],
+  },
+  {
+    id: "other-industries",
+    title: "Other industries",
+    summary:
+      "Insurance operations, data engineering, WordPress, and custom workflow systems stay available when the industry is not listed above.",
+    links: [
+      { label: "All services", to: `${ROUTES.services}#${SERVICES_OVERVIEW_CAPABILITIES_ANCHOR}` },
+      { label: "Contact", to: ROUTES.contact },
+    ],
+  },
+] as const;
+
 export const SERVICES_OVERVIEW_LEGACY_TITLES = [
   "Website Development",
   "Mobile Applications",

@@ -21,6 +21,7 @@ import JoinUsPage from "./pages/JoinUsPage";
 import OpenPositionsPage from "./pages/OpenPositionsPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import ContactPage from "./pages/ContactPage";
+import ProjectReadinessPage from "./pages/ProjectReadinessPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import CookiePolicyPage from "./pages/CookiePolicyPage";
 import TermsPage from "./pages/TermsPage";
@@ -108,6 +109,7 @@ export default function App() {
         <Route path={ROUTES.openPositionsLegacy} element={<Navigate to={ROUTES.openPositions} replace />} />
         <Route path={ROUTES.jobPositionsLegacy} element={<Navigate to={ROUTES.openPositions} replace />} />
         <Route path={ROUTES.contact} element={<ContactPage />} />
+        <Route path={ROUTES.projectReadiness} element={<ProjectReadinessPage />} />
         <Route path={ROUTES.privacyPolicy} element={<PrivacyPolicyPage />} />
         <Route path={ROUTES.privacy} element={<RedirectPreserveHash to={ROUTES.privacyPolicy} />} />
         <Route path={ROUTES.cookiePolicy} element={<CookiePolicyPage />} />

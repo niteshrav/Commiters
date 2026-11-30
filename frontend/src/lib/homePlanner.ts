@@ -61,15 +61,23 @@ export function stepName(state: PlannerState, index: number): string {
   return PLANNER_STEPS[index]?.label ?? "";
 }
 
+export const PLANNER_CUSTOM_ANSWER_PREFIX = "custom:";
+
+export function customAnswerText(value: string | undefined): string | null {
+  if (!value?.startsWith(PLANNER_CUSTOM_ANSWER_PREFIX)) return null;
+  const label = value.slice(PLANNER_CUSTOM_ANSWER_PREFIX.length).trim();
+  return label || null;
+}
+
 export function answerLabels(state: PlannerState): { question: string; answer: string }[] {
   const type = plannerType(state.type);
   if (!type) return [];
-  return type.questions
-    .map((q) => {
-      const opt = byId(q.options, state.answers[q.id] ?? "");
-      return opt ? { question: q.label, answer: opt.label } : null;
-    })
-    .filter((item): item is { question: string; answer: string } => Boolean(item));
+  return type.questions.flatMap((q) => {
+    const value = state.answers[q.id] ?? "";
+    const opt = byId(q.options, value);
+    const answer = opt?.label ?? customAnswerText(value);
+    return answer ? [{ question: q.label, answer }] : [];
+  });
 }
 
 export function projectLabel(state: PlannerState): string {
@@ -164,12 +172,7 @@ export function plannerContactTo(): string {
 
 export function stepValid(state: PlannerState, index: number): boolean {
   const id = PLANNER_STEPS[index]?.id;
-  const type = plannerType(state.type);
   if (id === "type") return Boolean(state.type) && (state.type !== "custom" || Boolean(state.customName.trim()));
-  if (id === "questions") return type != null && type.questions.every((q) => state.answers[q.id]);
-  if (id === "tech") return Boolean(state.tech);
-  if (id === "theme") return Boolean(state.theme);
-  if (id === "timeline") return Boolean(state.timeline);
   return true;
 }
 
