@@ -325,6 +325,39 @@ html[data-theme="dark"] .site-chat-input::placeholder {
   color: var(--silver-muted);
 }
 
+html[data-theme="dark"] .site-chat-panel .site-chat-prompts button {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .site-chat-panel .site-chat-prompts button:hover:not(:disabled),
+html[data-theme="dark"] .site-chat-panel .site-chat-prompts button:focus-visible {
+  background: var(--surface);
+  border-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .site-chat-panel .site-chat-copy {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .site-chat-panel .site-chat-status {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .site-chat-panel .site-chat-message--user {
+  background: #1b3554;
+  border: 1px solid #35577d;
+}
+
+html[data-theme="dark"] .site-chat-panel .site-chat-message td {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .site-chat-panel .site-chat-send {
+  color: var(--navy-950);
+}
+
 html[data-theme="dark"] :is(.cookie-policy-page, .cookie-policy-content, .cookie-policy-document, .cookie-policy-main),
 html[data-theme="dark"] :is(.privacy-policy-page, .privacy-policy-content, .terms-page, .terms-content) {
   color: var(--text);
@@ -485,6 +518,8 @@ html[data-theme="dark"] .service-detail-page .svc-detail-section--muted {
 html[data-theme="dark"] .work-case-study {
   --wcs-ink: var(--text);
   --wcs-muted: var(--body-text);
+  --wcs-blue: var(--stitch-blue);
+  --wcs-navy: var(--text);
   --wcs-line: var(--border);
   --wcs-soft: var(--surface-container-low);
   --wcs-card: var(--surface);
@@ -495,6 +530,69 @@ html[data-theme="dark"] .work-case-study {
 
 html[data-theme="dark"] .work-case-study :is(.wcs-section h2, .wcs-final h2, .wcs-table td:first-child) {
   color: var(--text);
+}
+
+html[data-theme="dark"] .work-case-study :is(
+  .wcs-browser,
+  .wcs-step,
+  .wcs-chip,
+  .wcs-btn.secondary,
+  .wcs-arch-detail,
+  .wcs-stack-item,
+  .wcs-related a,
+  .wcs-tile,
+  .wcs-lane,
+  .wcs-table-wrap,
+  .wcs-explorer-nav button
+) {
+  color: var(--wcs-ink);
+  background: var(--wcs-card);
+  border-color: var(--wcs-line);
+}
+
+html[data-theme="dark"] .work-case-study :is(
+  .wcs-browser-bar,
+  .wcs-flow-meter,
+  .wcs-bar-track,
+  .wcs-progress,
+  .wcs-step b,
+  .wcs-table th
+) {
+  background: var(--wcs-soft);
+  border-color: var(--wcs-line);
+}
+
+html[data-theme="dark"] .work-case-study :is(.wcs-flow-meter span, .wcs-progress span) {
+  background: var(--wcs-blue);
+}
+
+html[data-theme="dark"] .work-case-study .wcs-sticky {
+  color: var(--wcs-ink);
+  background: var(--page-background);
+  border-color: var(--wcs-line);
+}
+
+html[data-theme="dark"] .work-case-study .wcs-sticky a {
+  color: var(--wcs-muted);
+}
+
+html[data-theme="dark"] .work-case-study .wcs-step b,
+html[data-theme="dark"] .work-case-study .wcs-pipeline-index,
+html[data-theme="dark"] .work-case-study .wcs-table th {
+  color: var(--wcs-blue);
+}
+
+html[data-theme="dark"] .work-case-study .wcs-arch-detail {
+  border-left-color: var(--wcs-blue);
+}
+
+html[data-theme="dark"] .work-case-study .wcs-tile strong {
+  color: var(--wcs-ink);
+}
+
+html[data-theme="dark"] .work-case-study :is(.wcs-toggle.is-active, .wcs-step.is-active, .wcs-stack-item.is-active, .wcs-explorer-nav button[aria-pressed="true"]) {
+  border-color: var(--wcs-blue);
+  box-shadow: 0 0 0 1px var(--wcs-blue);
 }
 
 html[data-theme="dark"] .home-demo-page {
@@ -688,6 +786,70 @@ html[data-theme="dark"] .work-hero-chip--1 {
 
 html[data-theme="dark"] .work-hero-chip--2 {
   color: #ffd08a;
+}
+
+html[data-theme="dark"] .case-studies-page :is(
+  .work-featured-card,
+  .work-metrics,
+  .work-project-card,
+  .work-grid-empty,
+  .work-featured-nav
+) {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .case-studies-page :is(
+  .work-hero-tagline,
+  .work-category-title,
+  .work-section-heading,
+  .work-metric-value
+) {
+  color: var(--text);
+}
+
+html[data-theme="dark"] .case-studies-page :is(
+  .work-hero-count,
+  .work-section-subtext,
+  .work-category-copy,
+  .work-card-blurb,
+  .work-card-live-link,
+  .work-metric-label
+) {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .case-studies-page :is(
+  .work-hero-count strong,
+  .work-category-tagline,
+  .work-metric,
+  .work-project-card .case-study-card-copy::before,
+  .case-study-category-badge,
+  .work-final-cta-kicker
+) {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .case-studies-page .work-filter--active {
+  color: var(--stitch-blue);
+  background: var(--surface-soft);
+  border-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .case-studies-page .work-final-cta-inner {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .case-studies-page .work-metric + .work-metric {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .case-studies-page .work-hero-dots {
+  background-image: radial-gradient(circle, var(--border) 1.35px, transparent 1.45px);
 }
 
 html[data-theme="dark"][data-a11y-high-contrast="true"],

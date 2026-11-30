@@ -54,4 +54,19 @@ describe("theme CSS tokens", () => {
     expect(darkCss).toContain(".work-case-study");
     expect(darkCss).toContain(".cookie-consent-banner");
   });
+
+  it("covers dark surfaces and controls on the recent chat and work features", () => {
+    for (const selector of [
+      ".site-chat-panel .site-chat-prompts button",
+      ".site-chat-panel .site-chat-send",
+      ".work-case-study .wcs-sticky",
+      ".wcs-stack-item",
+      ".work-featured-card",
+      ".work-project-card",
+      ".work-final-cta-inner",
+    ]) {
+      expect(darkCss).toContain(selector);
+    }
+    expect(darkCss).toContain("--wcs-navy: var(--text);");
+  });
 });
