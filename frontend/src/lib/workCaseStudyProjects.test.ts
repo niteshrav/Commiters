@@ -48,7 +48,7 @@ describe("workCaseStudyProjects", () => {
     }
 
     expect(getWorkCaseStudy("neardrop-mvp").headline).toBe("A field product, presented with intent.");
-    expect(WORK_CASE_STUDY_FINAL_CTA.title).toBe("Commission the next system.");
+    expect(WORK_CASE_STUDY_FINAL_CTA.title).toBe("Ready to build what's next?");
   });
 
   it("keeps only verified public demo URLs", () => {

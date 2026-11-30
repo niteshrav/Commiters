@@ -74,20 +74,20 @@ export type WorkCaseStudy = {
 
 export const WORK_CASE_STUDY_SECTIONS = {
   overview: { kicker: "01 / Overview", title: "Project overview" },
-  problem: { kicker: "02 / Problem", title: "Problem" },
+  problem: { kicker: "02 / Challenge", title: "The problem worth solving" },
   solution: { kicker: "03 / Solution", title: "Solution" },
   usp: { kicker: "04 / USP", title: "USP of the project" },
   journey: { kicker: "05 / Product", title: "Product in view" },
   details: { kicker: "06 / Capabilities", title: "What we built" },
-  flow: { kicker: "07 / How it works", title: "How it works" },
-  stack: { kicker: "08 / Tech stack", title: "Tech stack used" },
-  outcome: { kicker: "09 / Outcome", title: "Outcome" },
+  flow: { kicker: "07 / Journey", title: "How it works" },
+  stack: { kicker: "08 / Engineering", title: "Engineering behind the experience" },
+  outcome: { kicker: "09 / Impact", title: "The impact we created" },
   live: { kicker: "Live demo", title: "Live demo" },
 } as const;
 
 export const WORK_CASE_STUDY_FINAL_CTA = {
-  title: "Commission the next system.",
-  body: "From first MVP to a durable platform, Commiters turns complex requirements into production software.",
-  primaryLabel: "Start a brief",
+  title: "Ready to build what's next?",
+  body: "Let's turn your next big idea into a meaningful digital experience.",
+  primaryLabel: "Start a project",
   secondaryLabel: "View the portfolio",
 } as const;

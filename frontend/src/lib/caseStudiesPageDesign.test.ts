@@ -13,8 +13,8 @@ import { TRUSTTAP_LIVE_URL } from "./trustTapPageContent";
 
 describe("caseStudiesPageDesign", () => {
   it("keeps Work page display copy short and outcome-focused", () => {
-    expect(CASE_STUDIES_PAGE_DESIGN.hero.kicker).toBe("OUR WORK");
-    expect(CASE_STUDIES_PAGE_DESIGN.hero.titleAccent).toBe("in production.");
+    expect(CASE_STUDIES_PAGE_DESIGN.hero.kicker).toBe("BEYOND THE BUILD");
+    expect(CASE_STUDIES_PAGE_DESIGN.hero.titleAccent).toBe("WE ENGINEER WHAT'S NEXT.");
     expect(CASE_STUDIES_PAGE_DESIGN.detailsCta).toBe("View Case Study");
     expect(CASE_STUDIES_PAGE_DESIGN.cta.primaryTo).toBe(ROUTES.contact);
     expect(CASE_STUDIES_PAGE_DESIGN.filters.map((item) => item.id)).toEqual([

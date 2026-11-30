@@ -19,11 +19,11 @@ describe("MultiRoleCrmCaseStudyPage", () => {
     expect(screen.getAllByRole("link", { name: /Start a similar brief/i })[0]).toHaveAttribute("href", ROUTES.contact);
     expect(screen.getAllByRole("link", { name: /View live product/i })[0]).toHaveAttribute("href", MULTI_ROLE_CRM_LIVE_URL);
     expect(screen.getAllByRole("link", { name: /Live Demo/i })[0]).toHaveAttribute("href", MULTI_ROLE_CRM_LIVE_URL);
-    expect(screen.getByRole("heading", { name: "Problem" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The problem worth solving" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { name: "Solution" })[0]).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "USP of the project" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Tech stack used" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Outcome" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Engineering behind the experience" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The impact we created" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Live demo" })).toBeInTheDocument();
   });
 });

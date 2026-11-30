@@ -15,15 +15,61 @@
 }
 
 .work-hero-copy .case-studies-intro-title {
-  max-width: 9ch;
-  font-size: clamp(2.5rem, 4.6vw, 3.4rem);
+  max-width: 16ch;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.work-hero-tagline {
+  margin: 14px 0 0;
+  max-width: 34rem;
+  color: #0f172a;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.work-hero-count {
+  margin: 16px 0 0;
+  color: #5b6780;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.work-hero-count strong {
+  color: #0866ff;
+  font-size: 1.35rem;
   letter-spacing: -0.04em;
 }
 
-.work-hero-title-lead {
+.work-hero-title-lead,
+.work-hero-copy .case-studies-intro-title-accent {
   display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-hero-title-lead,
+  .work-hero-copy .case-studies-intro-title-accent {
+    animation: work-title-in 0.7s ease both;
+  }
+
+  .work-hero-copy .case-studies-intro-title-accent {
+    animation-delay: 0.12s;
+  }
+}
+
+@keyframes work-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .work-hero-copy .case-studies-intro-subtext {
@@ -357,6 +403,22 @@
 .work-card-live-link:focus-visible {
   outline: 2px solid #0066ff;
   outline-offset: 2px;
+}
+
+.case-studies-page .case-studies-grid {
+  counter-reset: work-index;
+}
+
+.case-studies-page .work-project-card {
+  counter-increment: work-index;
+}
+
+.case-studies-page .work-project-card .case-study-card-copy::before {
+  content: counter(work-index, decimal-leading-zero);
+  color: #0866ff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
 .case-studies-page .work-project-card {

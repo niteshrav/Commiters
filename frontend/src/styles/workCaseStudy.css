@@ -312,8 +312,38 @@
 .work-case-study .wcs-stack {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 14px 28px;
   margin-top: 28px;
+}
+
+.work-case-study .wcs-flow-meter {
+  height: 4px;
+  margin-top: 22px;
+  border-radius: 999px;
+  background: #e8eef8;
+  overflow: hidden;
+}
+
+.work-case-study .wcs-flow-meter span {
+  display: block;
+  height: 100%;
+  background: #0866ff;
+}
+
+.work-case-study .wcs-arch-detail {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border-left: 3px solid #b8860b;
+  background: #fff;
+  border-radius: 0 16px 16px 0;
+}
+
+.work-case-study .wcs-arch-detail p {
+  margin: 0;
+}
+
+.work-case-study .wcs-arch-detail p + p {
+  margin-top: 8px;
 }
 
 .work-case-study .wcs-stack-item {
@@ -582,6 +612,144 @@
   }
 }
 
+.work-case-study .wcs-section {
+  scroll-margin-top: calc(var(--site-header-height, 96px) + 64px);
+}
+
+.work-case-study .wcs-progress {
+  position: sticky;
+  top: var(--site-header-height, 96px);
+  z-index: 30;
+  height: 3px;
+  background: #e8eef8;
+}
+
+.work-case-study .wcs-progress span {
+  display: block;
+  height: 100%;
+  background: #0866ff;
+}
+
+.work-case-study .wcs-sticky {
+  position: sticky;
+  top: calc(var(--site-header-height, 96px) + 3px);
+  z-index: 29;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--wcs-line);
+}
+
+.work-case-study .wcs-sticky a {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.work-case-study .wcs-sticky a:focus-visible,
+.work-case-study .wcs-toggle:focus-visible,
+.work-case-study .wcs-step:focus-visible,
+.work-case-study .wcs-stack-item:focus-visible,
+.work-case-study .wcs-explorer-nav button:focus-visible {
+  outline: 2px solid #0866ff;
+  outline-offset: 2px;
+}
+
+.work-case-study button.wcs-card,
+.work-case-study button.wcs-step,
+.work-case-study button.wcs-stack-item {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.work-case-study .wcs-toggle.is-active,
+.work-case-study .wcs-step.is-active,
+.work-case-study .wcs-stack-item.is-active,
+.work-case-study .wcs-explorer-nav button[aria-pressed="true"] {
+  border-color: #0866ff;
+  box-shadow: 0 0 0 1px #0866ff;
+}
+
+.work-case-study .wcs-explorer {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.7fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.work-case-study .wcs-explorer-nav {
+  display: grid;
+  gap: 10px;
+}
+
+.work-case-study .wcs-explorer-nav button {
+  padding: 14px 16px;
+  border: 1px solid var(--wcs-line);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.work-case-study .wcs-explorer-nav strong,
+.work-case-study .wcs-explorer-nav span {
+  display: block;
+}
+
+.work-case-study .wcs-explorer-nav span {
+  margin-top: 4px;
+  color: var(--wcs-muted);
+  font-size: 0.92rem;
+}
+
+.work-case-study .wcs-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.work-case-study .wcs-lightbox img {
+  max-width: min(1100px, 100%);
+  max-height: 78vh;
+  object-fit: contain;
+  background: #fff;
+}
+
+.work-case-study .wcs-lightbox button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-case-study .wcs-progress span,
+  .work-case-study .wcs-bar-fill {
+    animation: none;
+  }
+}
+
 @media (max-width: 680px) {
   .work-case-study .wcs-pipeline-step::after {
     display: none;
@@ -615,7 +783,8 @@
   .work-case-study .wcs-stack,
   .work-case-study .wcs-related,
   .work-case-study .wcs-hero-facts,
-  .work-case-study .wcs-split {
+  .work-case-study .wcs-split,
+  .work-case-study .wcs-explorer {
     grid-template-columns: 1fr;
   }
   .work-case-study .wcs-step {

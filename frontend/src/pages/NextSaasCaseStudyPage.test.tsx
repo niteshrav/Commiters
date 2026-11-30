@@ -18,11 +18,11 @@ describe("NextSaasCaseStudyPage", () => {
     );
     const images = screen.getAllByRole("img");
     expect(images.map((image) => image.getAttribute("src"))).not.toContain("/assets/case-studies/browse-my-vacation-hero.png");
-    expect(screen.getByRole("heading", { name: "Problem" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The problem worth solving" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Solution" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "USP of the project" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Tech stack used" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Outcome" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Engineering behind the experience" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The impact we created" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Live demo" })).toBeInTheDocument();
   });
 });

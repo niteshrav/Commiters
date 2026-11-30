@@ -24,7 +24,9 @@ describe("CaseStudiesPage", () => {
 
     expect(screen.getByTestId("case-studies-page")).toBeInTheDocument();
     expect(screen.getByText(CASE_STUDIES_PAGE_DESIGN.hero.kicker)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Work, in production." })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "WE DON'T JUST BUILD DIGITAL PRODUCTS. WE ENGINEER WHAT'S NEXT." }),
+    ).toBeInTheDocument();
     expect(screen.getByText(CASE_STUDIES_PAGE_DESIGN.hero.subtext)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /View case studies/i })).toHaveAttribute("href", "#featured-case-studies");
     expect(screen.getByRole("link", { name: CASE_STUDIES_PAGE_DESIGN.hero.secondaryLabel })).toHaveAttribute(
@@ -174,7 +176,7 @@ describe("CaseStudiesPage", () => {
     expect(within(screen.getByTestId("case-studies-compact-grid")).getByText("Prooflyn")).toBeInTheDocument();
     expect(within(screen.getByTestId("case-studies-compact-grid")).queryByText("BrowseMyVacation")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Enterprise & Workforce Solutions" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enterprise Solutions" }));
     expect(screen.getByTestId("work-enterprise-category")).toHaveTextContent(
       "Hiring, onboarding, and the company operating record",
     );

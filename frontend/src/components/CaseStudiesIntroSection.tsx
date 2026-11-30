@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { allStaticWorkPageProjects } from "../lib/caseStudiesPageContent";
 import { CASE_STUDIES_PAGE_DESIGN } from "../lib/caseStudiesPageDesign";
 import { caseStudyHasImage, caseStudyImageSrc } from "../lib/caseStudiesPageAssets";
 import {
@@ -15,6 +16,7 @@ const HERO_ICONS = [IconWorkflow, IconCloud, IconLayers, IconRocket] as const;
 
 export default function CaseStudiesIntroSection() {
   const { hero } = CASE_STUDIES_PAGE_DESIGN;
+  const projectCount = allStaticWorkPageProjects().length;
 
   return (
     <section
@@ -29,7 +31,11 @@ export default function CaseStudiesIntroSection() {
             <span className="work-hero-title-lead">{hero.titleLead}</span>{" "}
             <span className={CASE_STUDIES_INTRO_TITLE_ACCENT_CLASS}>{hero.titleAccent}</span>
           </h1>
+          <p className="work-hero-tagline">{hero.tagline}</p>
           <p className={CASE_STUDIES_INTRO_SUBTEXT_CLASS}>{hero.subtext}</p>
+          <p className="work-hero-count">
+            <strong>{projectCount}</strong> documented projects
+          </p>
           <div className="work-hero-actions">
             <a className="btn btn-primary work-hero-cta" href={hero.ctaHref}>
               {hero.ctaLabel}

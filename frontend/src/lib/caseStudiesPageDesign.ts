@@ -23,10 +23,11 @@ export type WorkPageFilterId =
 
 export const CASE_STUDIES_PAGE_DESIGN = {
   hero: {
-    kicker: "OUR WORK",
-    titleLead: "Work,",
-    titleAccent: "in production.",
-    subtext: "Selected platforms and operational systems, engineered with the same discipline we apply to client delivery.",
+    kicker: "BEYOND THE BUILD",
+    titleLead: "WE DON'T JUST BUILD DIGITAL PRODUCTS.",
+    titleAccent: "WE ENGINEER WHAT'S NEXT.",
+    tagline: "Every Challenge Has a Story. Every Solution Creates an Impact.",
+    subtext: "Explore how we transform complex business challenges into intelligent digital experiences.",
     ctaLabel: "View case studies",
     ctaHref: "#featured-case-studies",
     secondaryLabel: "Our Approach",
@@ -53,11 +54,11 @@ export const CASE_STUDIES_PAGE_DESIGN = {
     { id: "ai", label: "AI & Automation" },
     { id: "cloud", label: "Cloud Platforms" },
     { id: "saas", label: "SaaS Products" },
-    { id: "web", label: "Web Applications" },
+    { id: "web", label: "Web Development" },
     { id: "wordpress", label: "WordPress Development" },
     { id: "business", label: "Business Software" },
     { id: "travel", label: "Travel & Booking" },
-    { id: "enterprise", label: "Enterprise & Workforce Solutions" },
+    { id: "enterprise", label: "Enterprise Solutions" },
   ] as const satisfies readonly { id: WorkPageFilterId; label: string }[],
   enterprise: {
     title: "Enterprise & Workforce Solutions",
