@@ -9,7 +9,6 @@ import {
   SITE_FOOTER_COMPANY_NAV_LINK_LABELS,
   SITE_FOOTER_ENGINEERING_NAV_LINK_LABELS,
   SITE_FOOTER_FLAGSHIP_NAV_LINK_LABELS,
-  SITE_FOOTER_SOCIAL_LINK_LABELS,
   type FooterLinkCell,
   type FooterNavColumn,
 } from "../siteFooterCopy";
@@ -153,7 +152,34 @@ function mapFooterLink(link: Record<string, unknown>): FooterLinkCell | null {
   return { kind: "internal", label, to: normalizeInternalPath(url) };
 }
 
-const SOCIAL_LINK_ORDER = SITE_FOOTER_SOCIAL_LINK_LABELS;
+const SOCIAL_LABEL_CANONICAL: Readonly<Record<string, string>> = {
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  github: "GitHub",
+  medium: "Medium",
+  youtube: "YouTube",
+  whatsapp: "WhatsApp",
+  facebook: "Facebook",
+  twitter: "Twitter",
+  x: "X",
+};
+
+const SOCIAL_DISPLAY_ORDER = [
+  "LinkedIn",
+  "WhatsApp",
+  "Instagram",
+  "Medium",
+  "YouTube",
+  "GitHub",
+  "Facebook",
+  "X",
+  "Twitter",
+] as const;
+
+function canonicalSocialLabel(label: string): string {
+  const trimmed = label.trim();
+  return SOCIAL_LABEL_CANONICAL[trimmed.toLowerCase()] ?? trimmed;
+}
 
 function footerLinkTarget(link: FooterLinkCell): string {
   return link.kind === "internal" ? link.to : link.href;
@@ -240,20 +266,26 @@ function stripAdminColumns(columns: readonly FooterNavColumn[]): FooterNavColumn
 
 function mergeSocialLinks(cmsLinks: FooterLinkCell[] | null): FooterLinkCell[] {
   const fallbackLinks = [...SITE_FOOTER_COPY.socialLinks];
-  const merged = cmsLinks?.length ? [...cmsLinks] : [...fallbackLinks];
+  const source = cmsLinks?.length ? cmsLinks : fallbackLinks;
+  const merged: FooterLinkCell[] = [];
+
+  for (const link of source) {
+    const label = canonicalSocialLabel(link.label);
+    if (!label) continue;
+    if (merged.some((existing) => existing.label.toLowerCase() === label.toLowerCase())) continue;
+    merged.push({ ...link, label });
+  }
 
   for (const defaultLink of fallbackLinks) {
     const exists = merged.some((link) => link.label.toLowerCase() === defaultLink.label.toLowerCase());
     if (!exists) merged.push(defaultLink);
   }
 
-  return merged
-    .filter((link) => SOCIAL_LINK_ORDER.includes(link.label as (typeof SOCIAL_LINK_ORDER)[number]))
-    .sort((a, b) => {
-      const aIndex = SOCIAL_LINK_ORDER.indexOf(a.label as (typeof SOCIAL_LINK_ORDER)[number]);
-      const bIndex = SOCIAL_LINK_ORDER.indexOf(b.label as (typeof SOCIAL_LINK_ORDER)[number]);
-      return (aIndex === -1 ? 99 : aIndex) - (bIndex === -1 ? 99 : bIndex);
-    });
+  return merged.sort((a, b) => {
+    const aIndex = SOCIAL_DISPLAY_ORDER.indexOf(a.label as (typeof SOCIAL_DISPLAY_ORDER)[number]);
+    const bIndex = SOCIAL_DISPLAY_ORDER.indexOf(b.label as (typeof SOCIAL_DISPLAY_ORDER)[number]);
+    return (aIndex === -1 ? SOCIAL_DISPLAY_ORDER.length : aIndex) - (bIndex === -1 ? SOCIAL_DISPLAY_ORDER.length : bIndex);
+  });
 }
 
 function footerBrandLinesMatch(a: string, b: string): boolean {

@@ -39,7 +39,7 @@ import {
   MOBILE_NAV_DRAWER_TESTID,
   MOBILE_NAV_OVERLAY_CLASS,
 } from "../lib/mobileNavDrawer";
-import { SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL } from "../lib/siteLinks";
+import { SITE_FACEBOOK_URL, SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_YOUTUBE_URL } from "../lib/siteLinks";
 
 function render(ui: ReactNode) {
   return renderTestingLibrary(<ThemeProvider>{ui}</ThemeProvider>);
@@ -442,8 +442,9 @@ describe("Navbar", () => {
     expect(within(drawer).getByTestId("nav-start-project-cta-mobile")).toHaveClass("nav-mobile-cta", "btn-primary");
     expect(within(drawer).getByRole("link", { name: /^LinkedIn$/i })).toHaveAttribute("href", SITE_LINKEDIN_URL);
     expect(within(drawer).getByRole("link", { name: /^Instagram$/i })).toHaveAttribute("href", SITE_INSTAGRAM_URL);
-    expect(within(drawer).queryByRole("link", { name: /^YouTube$/i })).not.toBeInTheDocument();
+    expect(within(drawer).getByRole("link", { name: /^YouTube$/i })).toHaveAttribute("href", SITE_YOUTUBE_URL);
     expect(within(drawer).getByRole("link", { name: /^GitHub$/i })).toHaveAttribute("href", SITE_GITHUB_URL);
+    expect(within(drawer).getByRole("link", { name: /^Facebook$/i })).toHaveAttribute("href", SITE_FACEBOOK_URL);
     expect(within(drawer).queryByRole("link", { name: /^Twitter$/i })).not.toBeInTheDocument();
     expect(within(drawer).getByText(MOBILE_NAV_DRAWER_COPYRIGHT)).toBeInTheDocument();
   });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ROUTES } from "./routes";
 import { SITE_FOOTER_CONNECT_LINKS } from "./siteFooterCopy";
-import { SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL } from "./siteLinks";
+import { SITE_FACEBOOK_URL, SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_YOUTUBE_URL } from "./siteLinks";
 import {
   HEADER_MENU_CLOSE_LABEL,
   HEADER_MENU_OPEN_LABEL,
@@ -150,10 +150,14 @@ describe("mobileNavDrawer", () => {
       "LinkedIn",
       "Instagram",
       "GitHub",
+      "YouTube",
+      "Facebook",
     ]);
     expect(MOBILE_NAV_DRAWER_SOCIAL_LINKS[0].href).toBe(SITE_LINKEDIN_URL);
     expect(MOBILE_NAV_DRAWER_SOCIAL_LINKS[1].href).toBe(SITE_INSTAGRAM_URL);
     expect(MOBILE_NAV_DRAWER_SOCIAL_LINKS[2].href).toBe(SITE_GITHUB_URL);
+    expect(MOBILE_NAV_DRAWER_SOCIAL_LINKS[3].href).toBe(SITE_YOUTUBE_URL);
+    expect(MOBILE_NAV_DRAWER_SOCIAL_LINKS[4].href).toBe(SITE_FACEBOOK_URL);
   });
 
   it("uses the short legal copyright line in the drawer footer", () => {

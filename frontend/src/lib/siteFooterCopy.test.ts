@@ -13,7 +13,7 @@ import {
   SITE_FOOTER_TAGLINE,
   resolveSiteFooterNavColumns,
 } from "./siteFooterCopy";
-import { SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL } from "./siteLinks";
+import { SITE_FACEBOOK_URL, SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_YOUTUBE_URL } from "./siteLinks";
 
 describe("siteFooterCopy", () => {
   it("matches the brand tagline and legal copyright line", () => {
@@ -167,14 +167,17 @@ describe("siteFooterCopy", () => {
       "LinkedIn",
       "Instagram",
       "GitHub",
+      "YouTube",
+      "Facebook",
     ]);
-    expect(SITE_FOOTER_SOCIAL_LINK_LABELS).toEqual(["LinkedIn", "Instagram", "GitHub"]);
-    expect(SITE_FOOTER_SOCIAL_LINK_LABELS).not.toContain("YouTube");
+    expect(SITE_FOOTER_SOCIAL_LINK_LABELS).toEqual(["LinkedIn", "Instagram", "GitHub", "YouTube", "Facebook"]);
     expect(SITE_FOOTER_SOCIAL_LINK_LABELS).not.toContain("Twitter");
     expect(SITE_FOOTER_SOCIAL_LINK_LABELS).not.toContain("Medium");
     expect(SITE_FOOTER_CONNECT_LINKS[0].href).toBe(SITE_LINKEDIN_URL);
     expect(SITE_FOOTER_CONNECT_LINKS[1].href).toBe(SITE_INSTAGRAM_URL);
     expect(SITE_FOOTER_CONNECT_LINKS[2].href).toBe(SITE_GITHUB_URL);
+    expect(SITE_FOOTER_CONNECT_LINKS[3].href).toBe(SITE_YOUTUBE_URL);
+    expect(SITE_FOOTER_CONNECT_LINKS[4].href).toBe(SITE_FACEBOOK_URL);
   });
 
   it("uses the same footer links on every route", () => {
@@ -217,6 +220,37 @@ describe("siteFooterCopy", () => {
     expect(links.find((link) => link.label === label)).toMatchObject({
       kind: "internal",
       to: `${destination}?source=cms#section`,
+    });
+  });
+
+  it("shows every social platform saved in the footer CMS", () => {
+    const footer = resolveFooter({
+      socialLinks: [
+        { platform: "LinkedIn", url: "https://www.linkedin.com/company/commiters-softwares/" },
+        { platform: "WhatsApp", url: "https://wa.me/919024882899" },
+        { platform: "Instagram", url: "https://www.instagram.com/commitersconnect/" },
+        { platform: "Medium", url: "https://medium.com/@erniteshrav" },
+        { platform: "Youtube", url: "http://youtube.com/@commitersconnect" },
+        { platform: "Facebook", url: "http://facebook.com/commitersconnect" },
+      ],
+    });
+
+    expect(footer.socialLinks.map((link) => link.label)).toEqual([
+      "LinkedIn",
+      "WhatsApp",
+      "Instagram",
+      "Medium",
+      "YouTube",
+      "GitHub",
+      "Facebook",
+    ]);
+    expect(footer.socialLinks.find((link) => link.label === "YouTube")).toMatchObject({
+      kind: "external",
+      href: "http://youtube.com/@commitersconnect",
+    });
+    expect(footer.socialLinks.find((link) => link.label === "Facebook")).toMatchObject({
+      kind: "external",
+      href: "http://facebook.com/commitersconnect",
     });
   });
 

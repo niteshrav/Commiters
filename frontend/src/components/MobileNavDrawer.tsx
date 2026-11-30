@@ -3,13 +3,14 @@ import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { handleInPageProductHashClick } from "../lib/inPageProductHashNav";
 import { SocialBrandIcon } from "./icons";
+import { useFooterContent } from "../lib/cms/hooks";
+import type { FooterExternalLink } from "../lib/siteFooterCopy";
 import ThemeToggle from "./ThemeToggle";
 import {
   MOBILE_NAV_BODY_LOCK_CLASS,
   MOBILE_NAV_DRAWER_CLASS,
   MOBILE_NAV_DRAWER_COPYRIGHT,
   MOBILE_NAV_DRAWER_ITEMS,
-  MOBILE_NAV_DRAWER_SOCIAL_LINKS,
   MOBILE_NAV_DRAWER_TESTID,
   MOBILE_NAV_OVERLAY_CLASS,
 } from "../lib/mobileNavDrawer";
@@ -36,6 +37,8 @@ export default function MobileNavDrawer({ ctaLabel, ctaUrl, onNavigate }: Props)
   const location = useLocation();
   const navigate = useNavigate();
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const { socialLinks } = useFooterContent();
+  const drawerSocialLinks = socialLinks.filter((link): link is FooterExternalLink => link.kind === "external");
 
   useEffect(() => {
     document.body.classList.add(MOBILE_NAV_BODY_LOCK_CLASS);
@@ -203,7 +206,7 @@ export default function MobileNavDrawer({ ctaLabel, ctaUrl, onNavigate }: Props)
             {ctaLabel}
           </Link>
           <div className="nav-mobile-socials" data-testid="nav-mobile-socials">
-            {MOBILE_NAV_DRAWER_SOCIAL_LINKS.map((link) => (
+            {drawerSocialLinks.map((link) => (
               <a
                 key={link.label}
                 className="nav-mobile-social-link"

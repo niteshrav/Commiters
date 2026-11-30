@@ -1,6 +1,6 @@
 import { buildServiceDetailMenuHref } from "./navSections";
 import { ROUTES } from "./routes";
-import { SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL } from "./siteLinks";
+import { SITE_FACEBOOK_URL, SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_YOUTUBE_URL } from "./siteLinks";
 
 export type FooterInternalLink = {
   kind: "internal";
@@ -127,13 +127,15 @@ const SITE_FOOTER_BOTTOM_LEGAL_LINKS = [
   { kind: "internal", label: "Sitemap", to: ROUTES.sitemap },
 ] as const satisfies readonly FooterLinkCell[];
 
-export const SITE_FOOTER_SOCIAL_LINK_LABELS = ["LinkedIn", "Instagram", "GitHub"] as const;
+export const SITE_FOOTER_SOCIAL_LINK_LABELS = ["LinkedIn", "Instagram", "GitHub", "YouTube", "Facebook"] as const;
 export const SITE_FOOTER_CONNECT_LINK_LABELS = SITE_FOOTER_SOCIAL_LINK_LABELS;
 
 export const SITE_FOOTER_CONNECT_LINKS = [
   { kind: "external", label: "LinkedIn", href: SITE_LINKEDIN_URL, external: true },
   { kind: "external", label: "Instagram", href: SITE_INSTAGRAM_URL, external: true },
   { kind: "external", label: "GitHub", href: SITE_GITHUB_URL, external: true },
+  { kind: "external", label: "YouTube", href: SITE_YOUTUBE_URL, external: true },
+  { kind: "external", label: "Facebook", href: SITE_FACEBOOK_URL, external: true },
 ] as const satisfies readonly FooterLinkCell[];
 
 /** @deprecated Use SITE_FOOTER_PRIMARY_NAV_LINK_LABELS */
