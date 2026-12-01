@@ -23,15 +23,15 @@ describe("siteSeo", () => {
     expect(org.email).toBe("hello@commiters.com");
     expect(org.address.addressLocality).toBe("Udaipur");
     expect(org.sameAs.join(" ")).not.toMatch(/viewAsMember/);
-    expect(org.description).toMatch(/Enterprise AI & Cloud Systems/);
+    expect(org.description).toMatch(/websites, business software, and AI tools/);
   });
 
   it("sets home page meta with keywords and canonical path", () => {
     const seo = homePageSeo();
     expect(seo.path).toBe("/");
     expect(seo.keywords).toBe(SITE_SEO_KEYWORDS);
-    expect(seo.description).toMatch(/Enterprise AI & Cloud Systems/);
-    expect(seo.description).toMatch(/Spec-driven engineering/);
+    expect(seo.description).toMatch(/websites, business software, and AI tools/);
+    expect(seo.description).toMatch(/The plan is agreed first/);
   });
 
   it("exposes FAQ and Udaipur local business JSON-LD", () => {

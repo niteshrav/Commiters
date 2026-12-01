@@ -80,6 +80,8 @@ function expectedTitle(path: string): string {
       return openPositionsPageSeo().title;
     case ROUTES.contact:
       return contactPageSeo().title;
+    case ROUTES.projectReadiness:
+      return "Project Readiness Checker";
     case ROUTES.faq:
       return pageTitle("Frequently Asked Questions");
     case ROUTES.testimonials:

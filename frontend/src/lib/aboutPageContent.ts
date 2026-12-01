@@ -38,14 +38,14 @@ export const ABOUT_OPERATING_PRINCIPLES: AboutOperatingPrinciple[] = [
   {
     id: "ai-with-guardrails",
     title: "AI With Guardrails",
-    body: "Governed AI integrations",
+    body: "AI that follows your rules",
     icon: "mcp",
     tone: "blue",
   },
   {
     id: "security-by-default",
     title: "Security by Default",
-    body: "RLS and least-privilege access",
+    body: "Each person only sees what they are allowed to see",
     icon: "authority",
     tone: "green",
   },
@@ -77,7 +77,7 @@ export const ABOUT_DELIVERY_JOURNEY = {
   kicker: "DELIVERY JOURNEY",
   titleLead: "From Idea to ",
   titleAccent: "Production",
-  subtext: "Four connected stages from discovery to a governed launch.",
+  subtext: "Four connected stages from the first conversation to a launch the team can run.",
   stages: [
     {
       id: "discover",
@@ -90,19 +90,19 @@ export const ABOUT_DELIVERY_JOURNEY = {
       id: "architect",
       index: "02",
       title: "Architect",
-      body: "Define the system shape, policies, and delivery plan.",
+      body: "Agree the shape of the system, the rules, and the plan.",
     },
     {
       id: "build",
       index: "03",
       title: "Build",
-      body: "Ship in spec-driven sprints with continuous checks.",
+      body: "Build in short cycles, with checks along the way.",
     },
     {
       id: "launch",
       index: "04",
       title: "Launch",
-      body: "Deploy, verify, and hand off a production-ready system.",
+      body: "Launch, check it, and hand over a system the team can run.",
     },
   ] as const satisfies readonly AboutJourneyStage[],
 } as const;
@@ -112,11 +112,11 @@ export const ABOUT_PAGE_COPY = {
     kicker: "OUR VALUES",
     titleLead: "What We ",
     titleAccent: "Stand For",
-    subtext: "The standards that govern how we engineer high-stakes systems.",
+    subtext: "The standards we use when the work has to be right.",
   },
   bottomCta: {
-    title: "Ready to commission a governed system?",
-    subtext: "Bring the technical roadmap. We will pressure-test it.",
+    title: "Ready to talk about the system you need?",
+    subtext: "Bring what you already know. We will test whether the plan holds.",
     primaryLabel: "Book Operational Audit",
     primaryTo: AI_OPERATIONAL_AUDIT_BOOKING_HREF,
     secondaryLabel: "Try OpsFlow AI",

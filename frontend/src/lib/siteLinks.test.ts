@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_MEDIUM_URL, SITE_YOUTUBE_URL } from "./siteLinks";
+import { FOUNDER_LINKEDIN_URL, SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_MEDIUM_URL, SITE_YOUTUBE_URL } from "./siteLinks";
 
 describe("siteLinks", () => {
   it("uses the canonical LinkedIn company page URL", () => {
     expect(SITE_LINKEDIN_URL).toBe("https://www.linkedin.com/company/commiters-softwares/");
+  });
+
+  it("uses Nitesh Rav's public LinkedIn profile", () => {
+    expect(FOUNDER_LINKEDIN_URL).toBe("https://www.linkedin.com/in/nitesh-rav-75377a5");
   });
 
   it("keeps GitHub profile URL stable", () => {

@@ -30,7 +30,9 @@ import {
 import { ABOUT_SECTION_SCROLL_SHELL_CLASS, ABOUT_VISION_ID } from "../lib/aboutPageContent";
 import { useAboutContent } from "../lib/cms/hooks";
 import { HOME_CLOUD_LEAD_CLASS, HOME_CLOUD_TITLE_CLASS } from "../lib/homeCloudTheme";
+import { IconLinkedIn } from "./icons";
 import { NAV_SECTION_ALIAS_CLASS } from "../lib/navSections";
+import { FOUNDER_LINKEDIN_URL } from "../lib/siteLinks";
 
 function FounderPhotoPlaceholder({ photoSrc }: { photoSrc?: string }) {
   const [useFallback, setUseFallback] = useState(false);
@@ -110,6 +112,15 @@ export default function AboutCraftsmanshipSection() {
             <aside className={ABOUT_FOUNDER_QUOTE_CLASS} data-testid="about-founder-quote" aria-label="Founder quote">
               <p className={ABOUT_FOUNDER_QUOTE_TEXT_CLASS}>{ABOUT_FOUNDER_QUOTE.text}</p>
               <p className={ABOUT_FOUNDER_QUOTE_ATTRIBUTION_CLASS}>{ABOUT_FOUNDER_QUOTE.attribution}</p>
+              <a
+                className="about-founder-linkedin"
+                href={FOUNDER_LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <IconLinkedIn />
+              </a>
             </aside>
           </div>
         </div>

@@ -144,7 +144,7 @@ export default function ProjectReadinessPage() {
   const progress = onReport ? 100 : Math.round((step / READINESS_STEPS.length) * 100);
 
   return (
-    <main className="prc" data-testid="project-readiness-page">
+    <div className="prc" data-testid="project-readiness-page">
       <section className="prc-hero section">
         <p className="prc-kicker">Start a project</p>
         <h1>Is Your Project Ready for Development?</h1>
@@ -378,6 +378,6 @@ export default function ProjectReadinessPage() {
           </div>
         ) : null}
       </section>
-    </main>
+    </div>
   );
 }

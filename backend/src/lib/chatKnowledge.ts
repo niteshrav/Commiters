@@ -29,7 +29,7 @@ export const CHAT_KNOWLEDGE_BASE: readonly ChatKnowledgeEntry[] = [
     id: "website",
     question: "How do you develop a website?",
     answer:
-      "A Commiters website engagement starts from the brief: information architecture, UI on the existing navy and blue system, then frontend and backend, data storage, authentication when the product needs accounts, APIs, testing, and deployment. The services page publishes web platforms on Vite, React, Node, and Tailwind CSS, with Express APIs and PostgreSQL or MongoDB. E-commerce work on that page covers storefronts, inventory sync, GST invoice pipelines, and payment gateway integrations. Maintenance stays in scope only when the engagement includes it. Share the pages and accounts you need at /contact. We do not quote a fee or a fixed launch date in chat.",
+      "A Commiters website starts from what the business needs it to do: the pages, the look on the existing navy and blue system, the forms, who can sign in, and where an enquiry is stored. Published sites use Vite, React, Node, and Tailwind CSS, with Express and PostgreSQL or MongoDB. Store work covers the shop, stock updates, GST invoices, and payment. Upkeep is included only when the work says so. Share the pages and accounts you need at /contact. We do not quote a fee or a fixed launch date in chat.",
     keywords: ["website", "websites", "ecommerce", "e-commerce", "storefront", "frontend", "backend", "authentication", "deployment", "maintenance", "design", "database", "api", "apis", "banate", "banwana"],
     suggestions: ["What technologies do you use?", "How can I start a project?", "Can you integrate third-party APIs?"],
   },
@@ -37,7 +37,7 @@ export const CHAT_KNOWLEDGE_BASE: readonly ChatKnowledgeEntry[] = [
     id: "ai",
     question: "How do you implement AI automation?",
     answer:
-      "Commiters builds governed AI workflows, document processing, and assistant features that keep a person in the loop. Published examples include AI Summarizer, ProspectIQ (scoring support, not loan approval), EcoRoute, and the Multi-Role CRM assistant. We do not claim autonomous claim, policy, or credit approval. See /services and /work.",
+      "Commiters builds AI for repeated work, document reading, and assistants that keep a person in the loop. Published examples include AI Summarizer, ProspectIQ (scoring support, not loan approval), EcoRoute, and the Multi-Role CRM assistant. We do not claim the system approves a claim, a policy, or credit on its own. See /services and /work.",
     keywords: ["rag", "llm", "llms", "agent", "agents", "automation", "document", "openai", "gemini"],
     suggestions: ["Show me your previous projects.", "What is governed AI?", "How can I start a project?"],
   },

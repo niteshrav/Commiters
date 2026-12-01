@@ -1,6 +1,6 @@
 export const SERVICES_OVERVIEW_DISPLAY = {
-  headlineLead: "Enterprise AI Products &",
-  headlineAccent: "Cloud-Native Web Systems",
+  headlineLead: "Websites, software, and AI",
+  headlineAccent: "for your business",
   offeringsLead: "Ready-to-use tools and services to streamline your business operations.",
   capabilitiesLead: "From idea to production — end-to-end engineering support.",
   formKicker: "Start a brief",
@@ -9,18 +9,18 @@ export const SERVICES_OVERVIEW_DISPLAY = {
   privacyNote: "We respect your privacy. No spam, ever.",
   ctaArrow: "",
   chips: [
-    { id: "scale", title: "Scalable", body: "Architecture" },
-    { id: "zero", title: "Zero-Code", body: "Operations" },
-    { id: "built", title: "Built for", body: "Enterprise" },
+    { id: "scale", title: "Room to", body: "grow" },
+    { id: "zero", title: "Your team", body: "can run it" },
+    { id: "built", title: "Built for", body: "real work" },
   ] as const,
   checks: ["Free consultation", "Custom recommendations", "No obligation"] as const,
   floats: [
     { id: "ai", title: "AI Products" },
     { id: "web", title: "Web Applications" },
     { id: "saas", title: "SaaS Platforms" },
-    { id: "cloud", title: "Cloud-Native" },
-    { id: "secure", title: "Secure & Compliant" },
-    { id: "note", title: "From specs to scale — together." },
+    { id: "cloud", title: "Cloud hosting" },
+    { id: "secure", title: "Safe and clear" },
+    { id: "note", title: "From a written plan to daily use." },
   ] as const,
   layers: ["Build", "Integrate", "Scale"] as const,
 } as const;

@@ -371,7 +371,7 @@ describe("API", () => {
       .send({
         name: "Nitesh Rav",
         email: "ops@commiters.com",
-        serviceNeeded: "Spec-Driven Full-Stack Platforms",
+        serviceNeeded: "Custom Business Platforms",
         message: "Company: Commiters\n\nProject:\nNeed a portal",
       });
 
@@ -379,7 +379,7 @@ describe("API", () => {
     expect(mocks.notifyMock).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: "project_inquiry",
-        serviceOrPosition: "Spec-Driven Full-Stack Platforms",
+        serviceOrPosition: "Custom Business Platforms",
         email: "ops@commiters.com",
       }),
     );
@@ -390,7 +390,7 @@ describe("API", () => {
       .send({
         name: "Nitesh Rav",
         email: "ops@commiters.com",
-        serviceNeeded: "Governed AI & Workflow Systems",
+        serviceNeeded: "AI & Workflow Systems",
         timeline: "To be scoped",
         message: "Company: Commiters\n\nScope:\nGST invoices",
       });
@@ -399,7 +399,7 @@ describe("API", () => {
     expect(mocks.notifyMock).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: "project_inquiry",
-        serviceOrPosition: "Governed AI & Workflow Systems",
+        serviceOrPosition: "AI & Workflow Systems",
         timeline: "To be scoped",
       }),
     );

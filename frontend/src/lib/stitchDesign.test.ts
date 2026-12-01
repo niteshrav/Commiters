@@ -71,7 +71,7 @@ describe("stitchDesign", () => {
     expect(STITCH_COPY.privacy.lastUpdatedDate).toBe("April 15, 2026");
     expect(STITCH_COPY.privacy.introBold).toBe("Commiters");
     expect(STITCH_COPY.privacy.dpoCta.buttonLabel).toBe("Contact DPO / Security Team");
-    expect(STITCH_COPY.privacy.subtitle).toMatch(/zero ambient authority/);
+    expect(STITCH_COPY.privacy.subtitle).toMatch(/only use the access a person is given/);
   });
 
   it("exposes terms hero copy from the Stitch legal screenshot", () => {
@@ -89,9 +89,9 @@ describe("stitchDesign", () => {
   });
 
   it("exposes contact intro copy from the Stitch screenshot", () => {
-    expect(STITCH_COPY.contact.title).toBe("Let's build with engineering precision.");
+    expect(STITCH_COPY.contact.title).toBe("Tell us what you want to build.");
     expect(STITCH_COPY.contact.subtext).toBe(
-      "We specialize in turning complex architectural challenges into clean, scalable software. Reach out to start a technical consultation.",
+      "We turn a messy process into software your team can run. Write to us and we will start with a plain conversation about the work.",
     );
     expect(STITCH_COPY.contact.messageLabel).toBe("Brief Project Summary");
     expect(STITCH_COPY.contact.submitButton).toBe("Submit Inquiry");
@@ -117,12 +117,12 @@ describe("stitchDesign", () => {
   });
 
   it("exposes about intro copy for the enterprise AI positioning", () => {
-    expect(STITCH_COPY.about.kicker).toBe("ENTERPRISE AI & CLOUD ENGINEERING");
-    expect(STITCH_COPY.about.title).toBe("Engineering High-Trust AI Products & Cloud-Native Web Systems");
+    expect(STITCH_COPY.about.kicker).toBe("WEBSITES, SOFTWARE, AND AI");
+    expect(STITCH_COPY.about.title).toBe("Software your business can trust");
     expect(STITCH_COPY.about.subtext).toBe(
-      "Commiters is an enterprise AI product and cloud software firm built on the principle that high-stakes automation requires strict architectural governance, zero ambient authority, and spec-driven engineering.",
+      "Commiters builds AI tools and business software on a simple rule: important work stays under control. People and software only do what they are allowed to do, and the plan is written down before we build.",
     );
-    expect(STITCH_COPY.about.visionTitle).toBe("Governed Engineering for High-Stakes Operations");
+    expect(STITCH_COPY.about.visionTitle).toBe("Built for work that cannot go wrong");
     expect(STITCH_COPY.about.visionBody).toContain("Founded by Nitesh Rav");
   });
 });

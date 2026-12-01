@@ -29,7 +29,7 @@ export const AI_OPERATIONAL_AUDIT_PRICING = {
   badge: "100% DEDUCTIBLE — Credited directly toward your full build",
   features: [
     "48-Hour Operational & Data Bottleneck Audit",
-    "Custom Spec-Driven Architecture Blueprint",
+    "A written plan of how the software should work",
     "Tool selection, security gap assessment, and ROI roadmap",
     "100% Credit Guarantee: ₹4,999 / $499 credited toward implementation when you build with us.",
   ],
@@ -70,8 +70,8 @@ export const AI_OPERATIONAL_AUDIT_PROCESS = [
   {
     id: "days-3-5",
     week: "Days 3–5",
-    title: "Prototype & Spec-Driven Blueprint",
-    body: "Architecture breakdown, tool selection, and fixed-scope build roadmap.",
+    title: "A working sample and a written plan",
+    body: "How it should work, which tools fit, and a clear list of what the build includes.",
   },
   {
     id: "days-6-plus",
@@ -83,7 +83,7 @@ export const AI_OPERATIONAL_AUDIT_PROCESS = [
 
 export const AI_OPERATIONAL_AUDIT_GOVERNANCE = {
   title: "The Commiters Way",
-  body: 'All audit recommendations follow "The Commiters Way": Zero ambient authority, two-tier policy gateways, and human-in-the-loop validation.',
+  body: 'Every recommendation follows the Commiters way: people and software only reach what they are allowed to reach, two checks before an important action, and a person confirms the change before it is saved.',
 } as const;
 
 export const AI_OPERATIONAL_AUDIT_FORM = {

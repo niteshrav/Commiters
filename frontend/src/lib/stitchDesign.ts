@@ -44,13 +44,13 @@ export const STITCH_COPY = {
     button: "Start Your Project Cycle",
   },
   about: {
-    kicker: "ENTERPRISE AI & CLOUD ENGINEERING",
-    title: "Engineering High-Trust AI Products & Cloud-Native Web Systems",
+    kicker: "WEBSITES, SOFTWARE, AND AI",
+    title: "Software your business can trust",
     subtext:
-      "Commiters is an enterprise AI product and cloud software firm built on the principle that high-stakes automation requires strict architectural governance, zero ambient authority, and spec-driven engineering.",
-    visionTitle: "Governed Engineering for High-Stakes Operations",
+      "Commiters builds AI tools and business software on a simple rule: important work stays under control. People and software only do what they are allowed to do, and the plan is written down before we build.",
+    visionTitle: "Built for work that cannot go wrong",
     visionBody:
-      "Founded by Nitesh Rav, Commiters emerged from over a decade of high-stakes software engineering in global technology hubs. We bridge the gap between cutting-edge LLM capabilities and strict enterprise security.",
+      "Founded by Nitesh Rav, Commiters comes from more than a decade of software work in global technology teams. We use current AI, and we keep it inside the rules your business already needs.",
   },
   services: {
     kicker: "OUR EXPERTISE",
@@ -81,9 +81,9 @@ export const STITCH_COPY = {
     },
   },
   contact: {
-    title: "Let's build with engineering precision.",
+    title: "Tell us what you want to build.",
     subtext:
-      "We specialize in turning complex architectural challenges into clean, scalable software. Reach out to start a technical consultation.",
+      "We turn a messy process into software your team can run. Write to us and we will start with a plain conversation about the work.",
     formTitle: "Direct Inquiry",
     nameLabel: "Full Name",
     namePlaceholder: "Your full name",
@@ -91,7 +91,7 @@ export const STITCH_COPY = {
     emailPlaceholder: "name@company.com",
     projectTypeLabel: "Project Type",
     messageLabel: "Brief Project Summary",
-    messagePlaceholder: "How can we help you solve your engineering challenges?",
+    messagePlaceholder: "What should this website, software, or AI help your team do?",
     submitButton: "Submit Inquiry",
   },
   thankYou: {
@@ -202,7 +202,7 @@ export const STITCH_COPY = {
     introBeforeBold: "At ",
     introBold: "Commiters",
     subtitle:
-      "Data protection, zero ambient authority, and transparency are the core pillars of our engineering philosophy.",
+      "We protect the information we hold, we only use the access a person is given, and we say clearly what we collect.",
     introAfterBold:
       " outlines how we collect, use, and protect information across our products and client engagements.",
     dpoCta: {

@@ -709,6 +709,14 @@ html[data-theme="dark"] .about-journey-stage:hover .about-journey-dot {
   box-shadow: 0 0 0 4px var(--page-background), 0 0 0 8px rgb(52 146 255 / 18%);
 }
 
+html[data-theme="dark"] .about-founder-linkedin {
+  color: #7eb6ff;
+}
+
+html[data-theme="dark"] .about-founder-linkedin:hover {
+  color: #d6e6ff;
+}
+
 html[data-theme="dark"] .trusttap-page :is(
   .trusttap-feature-card,
   .trusttap-benefit-card,

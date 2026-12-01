@@ -17,7 +17,7 @@ export const CMS_CASE_STUDY_PROJECTS: readonly CmsCaseStudyProjectSeed[] = [
   {
     name: "Commiters.com",
     category: "Web Platform",
-    description: "Built a zero-latency React ecosystem with a custom minimalist design system.",
+    description: "A fast React site with a simple design system the team can keep using.",
     images: [],
     technologies: ["React", "Node.js", "Express"],
     projectUrl: "/work/commiters",

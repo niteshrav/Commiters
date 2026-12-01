@@ -24,7 +24,7 @@ describe("siteBrandChrome", () => {
   it("defines the enterprise brand title, meta description, and hero eyebrow", () => {
     expect(DEFAULT_DOCUMENT_TITLE).toBe("Commiters — Enterprise AI & Cloud Systems");
     expect(DEFAULT_META_DESCRIPTION).toBe(
-      "Commiters — Enterprise AI & Cloud Systems. Spec-driven engineering, custom AI pipelines, and production software architecture.",
+      "Commiters builds websites, business software, and AI tools. The plan is agreed first, then the team can run what we deliver.",
     );
     expect(BRAND_HERO_EYEBROW_TEXT).toBe("ENTERPRISE AI & CLOUD SYSTEMS");
     expect(BRAND_HERO_EYEBROW_WRAP_CLASS).toBe("flex justify-start items-start text-left mb-4");

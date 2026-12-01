@@ -14,7 +14,7 @@ const CARDS = [
     to: ROUTES.webApplications,
     kicker: "Infrastructure",
     title: "Cloud Systems",
-    body: "Spec-driven platforms",
+    body: "Platforms your team runs",
   },
   {
     id: "terminal",

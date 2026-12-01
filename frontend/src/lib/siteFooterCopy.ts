@@ -26,9 +26,9 @@ export type FooterNavColumn = {
 
 export const SITE_FOOTER_MAX_LINKS_PER_COLUMN = 10 as const;
 
-export const SITE_FOOTER_BRAND_TAGLINE = "Enterprise AI & Cloud Systems" as const;
+export const SITE_FOOTER_BRAND_TAGLINE = "Websites, software, and AI" as const;
 export const SITE_FOOTER_BRAND_SUBTEXT =
-  "Spec-driven AI, governed pipelines, and cloud systems built for production." as const;
+  "Planned with you in plain language, then built so the team can run it." as const;
 
 /** @deprecated Use SITE_FOOTER_BRAND_TAGLINE */
 export const SITE_FOOTER_TAGLINE = SITE_FOOTER_BRAND_TAGLINE;
@@ -52,8 +52,8 @@ export const SITE_FOOTER_PRIMARY_NAV_LINK_LABELS = SITE_FOOTER_FLAGSHIP_NAV_LINK
 export const SITE_FOOTER_SERVICES_NAV_LINK_LABELS = SITE_FOOTER_FLAGSHIP_NAV_LINK_LABELS;
 
 export const SITE_FOOTER_ENGINEERING_NAV_LINK_LABELS = [
-  "Governed AI & Workflow Systems",
-  "Spec-Driven Full-Stack Platforms",
+  "AI & Workflow Systems",
+  "Custom Business Platforms",
   "B2B Web Applications",
   "Automated E-commerce Systems",
   "Rapid SaaS MVP Development",
@@ -99,8 +99,8 @@ const SITE_FOOTER_FLAGSHIP_NAV_LINKS = [
 ] as const satisfies readonly FooterLinkCell[];
 
 const SITE_FOOTER_ENGINEERING_NAV_LINKS = [
-  { kind: "internal", label: "Governed AI & Workflow Systems", to: ROUTES.aiSolutions },
-  { kind: "internal", label: "Spec-Driven Full-Stack Platforms", to: ROUTES.webApplications },
+  { kind: "internal", label: "AI & Workflow Systems", to: ROUTES.aiSolutions },
+  { kind: "internal", label: "Custom Business Platforms", to: ROUTES.webApplications },
   { kind: "internal", label: "B2B Web Applications", to: buildServiceDetailMenuHref("web-applications") },
   { kind: "internal", label: "Automated E-commerce Systems", to: buildServiceDetailMenuHref("e-commerce-development") },
   { kind: "internal", label: "Rapid SaaS MVP Development", to: buildServiceDetailMenuHref("mvp-development") },
@@ -198,7 +198,7 @@ export const SITE_FOOTER_COPY = {
     },
     {
       id: "engineering",
-      heading: "Full-Lifecycle Engineering Services",
+      heading: "Services we build",
       links: SITE_FOOTER_ENGINEERING_NAV_LINKS,
     },
     {

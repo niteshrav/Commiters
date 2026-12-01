@@ -48,14 +48,14 @@ export const MULTI_ROLE_CRM_CASE_STUDY_COPY = {
   },
   vision: {
     heading: "The Vision",
-    body: "A policy-gated, multi-role CRM powered by LLM and RAG, with Row-Level Security (RLS) for secure, intelligent customer interactions.",
+    body: "A CRM where each role sees only their own records, and the AI answers from those records.",
     challenge: {
       label: "Challenge",
       text: "Fragmented data and slow support queries.",
     },
     solution: {
       label: "Solution",
-      text: "RAG-powered answers with RLS and policy gateways.",
+      text: "Answers drawn from your own records, and only the records that person is allowed to see.",
     },
   },
   techStack: {
@@ -63,11 +63,11 @@ export const MULTI_ROLE_CRM_CASE_STUDY_COPY = {
     caption: "FRONTEND + BACKEND + AI",
     items: [
       { slug: "react", alt: "React", role: "Frontend", icon: "code", layout: "wide" },
-      { slug: "postgresql", alt: "PostgreSQL (RLS)", role: "Storage", icon: "database", layout: "compact" },
+      { slug: "postgresql", alt: "PostgreSQL", role: "Storage", icon: "database", layout: "compact" },
       { slug: "nodedotjs", alt: "Node.js", role: "Runtime", icon: "cloud", layout: "compact" },
       {
         slug: "openai",
-        alt: "MCP Sockets",
+        alt: "Checked AI connection",
         role: "Generative AI",
         icon: "ai",
         layout: "wide",
@@ -77,7 +77,7 @@ export const MULTI_ROLE_CRM_CASE_STUDY_COPY = {
   },
   architecture: {
     heading: "Architectural Excellence",
-    description: "Modular, scalable, and secure. Designed for enterprise environments with zero ambient authority.",
+    description: "Built in parts that can grow, and secure. Each person and the AI only reach what they are allowed to reach.",
     indicators: [
       { id: "security", label: "Enterprise Security", icon: "shield" },
       { id: "scale", label: "Cloud-Native Scale", icon: "gauge" },
@@ -85,29 +85,29 @@ export const MULTI_ROLE_CRM_CASE_STUDY_COPY = {
     features: [
       {
         id: "rbac",
-        title: "Multi-Role RBAC & RLS",
-        body: "Session-scoped permissions enforcing Row-Level Security at the database tier for Admins, Managers, and Field Agents.",
+        title: "Each role sees only their records",
+        body: "Admins, managers, and field agents each only open the records their role allows.",
         icon: "rbac",
         iconTone: "blue",
       },
       {
         id: "rag",
-        title: "Policy-Gated RAG Engine",
-        body: "Grounded AI queries restricted strictly to authorized user context through two-tier API policy gateways.",
+        title: "Answers from your own records",
+        body: "The AI answers from the records that person is already allowed to see, after two checks.",
         icon: "rag",
         iconTone: "gold",
       },
       {
         id: "sync",
-        title: "Real-Time WebSockets",
-        body: "Zero-latency sync across Admin, Manager, and Field Agent dashboards with JIT permission scoping.",
+        title: "Updates show up as they happen",
+        body: "Admin, manager, and field screens stay in step, and each person only sees their own update.",
         icon: "sync",
         iconTone: "purple",
       },
       {
         id: "analytics",
         title: "Smart Analytics",
-        body: "Automated reporting on user sentiment and query frequency to optimize support flows without ambient data access.",
+        body: "Reports on how people feel and which questions come up most, without opening records outside that person's access.",
         icon: "analytics",
         iconTone: "green",
       },
@@ -115,7 +115,7 @@ export const MULTI_ROLE_CRM_CASE_STUDY_COPY = {
   },
   impact: {
     heading: "Delivered Impact",
-    body: "Governed access, live updates, and role-aware AI across every CRM surface.",
+    body: "Each role only sees their own records, updates show up as they happen, and the AI answers from those records.",
     items: [
       { id: "access", label: "Secure Access", icon: "lock" },
       { id: "realtime", label: "Real-Time", icon: "clock" },
@@ -126,7 +126,7 @@ export const MULTI_ROLE_CRM_CASE_STUDY_COPY = {
   bottomCta: {
     kicker: "MULTI-ROLE CRM",
     title: "Smarter Support. Stronger Security.",
-    subtext: "Empowering teams with AI-driven insights and governed access.",
+    subtext: "Teams get answers from their own records, and only the access they were given.",
     primaryLabel: "View Full Case Study",
     primaryTo: ROUTES.webApplications,
   },

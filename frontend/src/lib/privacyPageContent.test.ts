@@ -13,7 +13,7 @@ describe("privacyPageContent", () => {
     expect(STITCH_COPY.privacy.lastUpdatedLabel).toBe("LAST UPDATED:");
     expect(STITCH_COPY.privacy.lastUpdatedDate).toBe("April 15, 2026");
     expect(PRIVACY_PAGE_COPY.introBold).toBe("Commiters");
-    expect(PRIVACY_PAGE_COPY.subtitle).toContain("zero ambient authority");
+    expect(PRIVACY_PAGE_COPY.subtitle).toContain("only use the access a person is given");
     expect(PRIVACY_PAGE_COPY.intro).toContain("outlines how we collect, use, and protect information");
     expect(PRIVACY_PAGE_COPY.intro).not.toContain("data protection, zero ambient authority, and transparency");
   });

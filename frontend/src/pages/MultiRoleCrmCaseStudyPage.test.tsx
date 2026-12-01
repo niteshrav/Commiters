@@ -15,7 +15,7 @@ describe("MultiRoleCrmCaseStudyPage", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Customer work, gated by role." })).toBeInTheDocument();
     expect(screen.getByText(MULTI_ROLE_CRM_CASE_STUDY_COPY.subheadline)).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { name: "Policy-Gated RAG Engine" })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { name: "Answers from your own records" })[0]).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Start a similar brief/i })[0]).toHaveAttribute("href", ROUTES.contact);
     expect(screen.getAllByRole("link", { name: /View live product/i })[0]).toHaveAttribute("href", MULTI_ROLE_CRM_LIVE_URL);
     expect(screen.getAllByRole("link", { name: /Live Demo/i })[0]).toHaveAttribute("href", MULTI_ROLE_CRM_LIVE_URL);

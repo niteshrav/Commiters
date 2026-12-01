@@ -24,17 +24,17 @@ import {
 
 describe("servicesOverviewPageContent", () => {
   it("positions the services hero around enterprise AI products and cloud-native systems", () => {
-    expect(SERVICES_OVERVIEW_HERO.kicker).toBe("ENTERPRISE AI & CLOUD SYSTEMS");
-    expect(SERVICES_OVERVIEW_HERO.title).toBe("Enterprise AI Products & Cloud-Native Web Systems");
+    expect(SERVICES_OVERVIEW_HERO.kicker).toBe("WEBSITES, SOFTWARE, AND AI");
+    expect(SERVICES_OVERVIEW_HERO.title).toBe("Websites, software, and AI for your business");
     expect(SERVICES_OVERVIEW_HERO.subtitle).toBe(
-      "Enterprise AI products and cloud platforms—governed MCP integrations, zero ambient authority, and spec-driven software development.",
+      "We build the website, the software, and the AI your team uses. The plan is agreed first. People only see what they are allowed to see.",
     );
     expect(SERVICES_OVERVIEW_HERO.productsCtaLabel).toBe("Explore AI Products");
     expect(SERVICES_OVERVIEW_HERO.productsCtaTo).toBe(`${ROUTES.services}#${SERVICES_OVERVIEW_OFFERINGS_ANCHOR}`);
     expect(SERVICES_OVERVIEW_HERO.auditCtaLabel).toBe("Book Operational Audit");
     expect(SERVICES_OVERVIEW_HERO.auditCtaTo).toBe(ROUTES.audit);
     expect(SERVICES_OVERVIEW_SEO.path).toBe(ROUTES.services);
-    expect(SERVICES_OVERVIEW_SEO.description).toMatch(/enterprise AI products/i);
+    expect(SERVICES_OVERVIEW_SEO.description).toMatch(/plan is agreed first/i);
   });
 
   it("lists the three flagship operational solutions with canonical routes", () => {
@@ -44,19 +44,19 @@ describe("servicesOverviewPageContent", () => {
       {
         title: "AI Operational Audits",
         description:
-          "48-hour workflow diagnostics, spreadsheet bottleneck elimination, and live working cloud automation blueprints.",
+          "In 48 hours we look at where the team loses time, and leave you with a practical plan for what to automate.",
         ctaLabel: "View Audit Details",
       },
       {
-        title: "Governed AI & Workflow Systems",
+        title: "AI & Workflow Systems",
         description:
-          "Enterprise-grade document parsing, GST/PAN bills, LLM integrations, and zero-vendor-lockin automated workflows.",
+          "We read invoices and business documents, including GST bills, and turn repeated work into steps a person can still approve. You are not locked to one AI vendor.",
         ctaLabel: "View System Services",
       },
       {
-        title: "Spec-Driven Full-Stack Platforms",
+        title: "Custom Business Platforms",
         description:
-          "Scalable operational portals, SaaS systems, and custom web apps built on Vite, Express, React, and PostgreSQL/MongoDB.",
+          "Portals, online products, and web apps your team uses every day, built with Vite, React, and a database your records can live in.",
         ctaLabel: "View Platform Services",
       },
     ]);
@@ -70,30 +70,30 @@ describe("servicesOverviewPageContent", () => {
   });
 
   it("defines the Commiters Way engineering and governance standards grid", () => {
-    expect(SERVICES_OVERVIEW_STANDARDS_TITLE).toBe("THE COMMITERS WAY: ENGINEERING & GOVERNANCE STANDARDS");
+    expect(SERVICES_OVERVIEW_STANDARDS_TITLE).toBe("How we keep the work safe");
     expect(SERVICES_OVERVIEW_STANDARDS_SUBTITLE).toBe(
-      "Every application and AI pipeline we deliver is built on a secure, policy-gated architecture.",
+      "Every system we deliver checks an important action before it is allowed to go through.",
     );
     expect(SERVICES_OVERVIEW_STANDARDS).toEqual([
       {
         id: "governed-mcp-integration",
-        title: "Governed MCP Integration",
-        body: "Models connect to data via Model Context Protocol (MCP) sockets rather than direct DB access.",
+        title: "A checked link between AI and your data",
+        body: "The AI reaches your records through a controlled connection. It does not open the database on its own.",
       },
       {
         id: "two-tier-policy-gateways",
-        title: "Two-Tier Policy Gateways",
-        body: "API calls pass deterministic RBAC checks and semantic input validation before execution.",
+        title: "Two checks before anything important runs",
+        body: "We check who is asking, and whether the request makes sense, before it is allowed.",
       },
       {
         id: "zero-ambient-authority-rls",
-        title: "Zero Ambient Authority & RLS",
-        body: "AI actions inherit user session permissions, enforcing Row-Level Security (RLS) at the DB level.",
+        title: "People only see their own records",
+        body: "The AI can only do what that signed-in person is already allowed to do.",
       },
       {
         id: "human-in-the-loop-vibe-diff",
-        title: "Human-in-the-Loop ('Vibe Diff')",
-        body: "High-stakes operations require explicit user confirmation before database commit.",
+        title: "A person still approves the important step",
+        body: "When the action matters, someone on your team confirms it before it is saved.",
       },
     ]);
     expect(SERVICES_OVERVIEW_STANDARDS).toHaveLength(4);
@@ -101,32 +101,32 @@ describe("servicesOverviewPageContent", () => {
   });
 
   it("adds core engineering capability cards with badges, subtext, and live routes", () => {
-    expect(SERVICES_OVERVIEW_CAPABILITIES_TITLE).toBe("Full-Lifecycle Software Engineering Capabilities");
+    expect(SERVICES_OVERVIEW_CAPABILITIES_TITLE).toBe("What we can build with you");
     expect(SERVICES_OVERVIEW_CAPABILITIES_SUBTEXT).toBe(
-      "Comprehensive software development backed by automated workflows and cloud-native architecture.",
+      "Websites, software, and AI, from the first plan through to something the team can run.",
     );
     expect(SERVICES_OVERVIEW_CAPABILITIES.map((card) => ({ title: card.title, badge: card.badge, to: card.to, id: card.id }))).toEqual([
       {
-        title: "High-Performance Web Platforms",
-        badge: "Web Engineering",
+        title: "Business websites and portals",
+        badge: "Websites",
         to: "/services/website-development",
         id: "web-engineering",
       },
       {
-        title: "Automated E-commerce Systems",
-        badge: "E-Commerce & Portals",
+        title: "Online stores",
+        badge: "Stores",
         to: "/services/e-commerce-development",
         id: "ecommerce",
       },
       {
-        title: "Rapid SaaS MVP Development",
-        badge: "SaaS & MVPs",
+        title: "A first version of your product",
+        badge: "First version",
         to: "/services/mvp-development",
         id: "saas-mvp",
       },
       {
-        title: "Cross-Platform Mobile Applications",
-        badge: "Mobile Engineering",
+        title: "Mobile apps",
+        badge: "Mobile",
         to: "/services/mobile-app-development",
         id: "mobile",
       },
@@ -144,19 +144,19 @@ describe("servicesOverviewPageContent", () => {
       },
       {
         title: "Digital Marketing",
-        badge: "Pipeline Growth",
+        badge: "Growth",
         to: "/services/digital-marketing",
         id: "digital-marketing",
       },
       {
         title: "Data Engineering",
-        badge: "Pipelines & Warehouses",
+        badge: "Reports",
         to: "/services/data-engineering",
         id: "data-engineering",
       },
     ]);
     expect(SERVICES_OVERVIEW_CAPABILITIES[0]?.subtext).toMatch(/Tailwind CSS/);
-    expect(SERVICES_OVERVIEW_CAPABILITIES[1]?.subtext).toMatch(/GST invoice pipelines/);
+    expect(SERVICES_OVERVIEW_CAPABILITIES[1]?.subtext).toMatch(/GST invoices/);
     expect(SERVICES_OVERVIEW_CAPABILITIES.some((card) => /trusttap|opsflow/i.test(card.title))).toBe(false);
   });
 
@@ -189,12 +189,12 @@ describe("servicesOverviewPageContent", () => {
 
   it("offers a four-track inquiry defaulting to the 48-hour AI operational audit", () => {
     expect(SERVICES_OVERVIEW_INQUIRY.title).toMatch(/scoping/i);
-    expect(SERVICES_OVERVIEW_INQUIRY.subtext).toMatch(/48-hour AI Operational Audit/);
+    expect(SERVICES_OVERVIEW_INQUIRY.subtext).toMatch(/48-hour look at the work/);
     expect(SERVICES_OVERVIEW_INQUIRY.interestLabel).toBe("What should we scope?");
     expect([...SERVICES_OVERVIEW_INQUIRY_INTERESTS]).toEqual([
       "AI Operational Audit (48-Hour Blueprint)",
-      "Governed AI & Workflow Systems",
-      "Spec-Driven Full-Stack Platforms",
+      "AI & Workflow Systems",
+      "Custom Business Platforms",
       "Custom Cloud Enterprise Software / Utilities",
     ]);
   });
@@ -210,11 +210,12 @@ describe("servicesOverviewPageContent", () => {
       "Other industries",
     ]);
     expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "education")?.summary).toMatch(
-      /education case study is not published/i,
+      /Campus sites, learner portals/i,
     );
     expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "healthcare")?.summary).toMatch(
-      /clinical product study is not published/i,
+      /appointment forms/i,
     );
+    expect(SERVICES_OVERVIEW_INDUSTRIES.map((industry) => industry.summary).join(" ")).not.toMatch(/not published/i);
     expect(SERVICES_OVERVIEW_INDUSTRIES.find((industry) => industry.id === "travel")?.links[0]).toEqual({
       label: "BrowseMyVacation",
       to: ROUTES.browseMyVacationCaseStudy,

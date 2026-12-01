@@ -1,7 +1,7 @@
 export const AI_SOLUTIONS_DISPLAY = {
-  headlineLead: "Governed AI &",
-  headlineAccent: "Operational Workflow Systems",
-  architectureHeading: "Built on a Secure, Modular Foundation",
+  headlineLead: "AI &",
+  headlineAccent: "Workflow Systems",
+  architectureHeading: "How we keep the AI in bounds",
   stackNote: "Works with your stack",
   formKicker: "Start a brief",
   formLead: "Tell us a bit about your needs and we'll help you design the right solution.",

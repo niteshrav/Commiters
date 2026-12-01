@@ -1,5 +1,5 @@
 export const DEFAULT_META_DESCRIPTION =
-  "Commiters — Enterprise AI & Cloud Systems. Spec-driven engineering, custom AI pipelines, and production software architecture." as const;
+  "Commiters builds websites, business software, and AI tools. The plan is agreed first, then the team can run what we deliver." as const;
 
 export const BRAND_HERO_EYEBROW_TEXT = "ENTERPRISE AI & CLOUD SYSTEMS" as const;
 export const BRAND_HERO_EYEBROW_TESTID = "brand-hero-eyebrow" as const;

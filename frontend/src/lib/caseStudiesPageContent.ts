@@ -52,7 +52,7 @@ export function isHiddenFromWorkPage(project: Pick<CaseStudyProject, "id" | "det
 export const CASE_STUDY_PROJECTS: CaseStudyProject[] = [
   {
     id: "governed-ai",
-    title: "Governed Enterprise AI & Automated Ingestion",
+    title: "AI that reads documents and follows the rules",
     tags: ["Model Context Protocol (MCP)", "Row-Level Security (RLS)", "Express", "MongoDB"],
     tagVariant: "cyan",
     problem: "Enterprise client required LLM automation without prompt injection risks.",
@@ -66,11 +66,11 @@ export const CASE_STUDY_PROJECTS: CaseStudyProject[] = [
   },
   {
     id: "commiters",
-    title: "Commiters.com — Spec-Driven Cloud Platform",
+    title: "Commiters.com — the public website",
     tags: ["React", "Vite", "Tailwind CSS", "Cloud-Native"],
     tagVariant: "cyan",
     problem: "Required zero-latency, high-security web presence reflecting engineering precision.",
-    solution: "Spec-driven cloud web platform built for high performance and clean UI execution.",
+    solution: "A fast public website, agreed in a written plan, with a clean layout the team can keep.",
     impact: ["100/100 Lighthouse Speed", "<150ms TTFB"],
     gridSpan: "narrow",
     layout: "stacked",

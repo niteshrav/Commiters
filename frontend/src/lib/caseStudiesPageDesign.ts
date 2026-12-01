@@ -69,7 +69,7 @@ export const CASE_STUDIES_PAGE_DESIGN = {
   cta: {
     kicker: "NEXT BUILD",
     title: "Brief the next system.",
-    subtext: "From first architecture to a governed launch, we treat every product as a production surface.",
+    subtext: "From the first conversation to a launch the team can run.",
     primaryLabel: "Start a brief",
     primaryTo: ROUTES.contact,
     secondaryLabel: "Book Operational Audit",
@@ -90,20 +90,20 @@ export const WORK_PAGE_PROJECT_PRESENTATION: Record<
   }
 > = {
   commiters: {
-    blurb: "A spec-driven public platform, engineered for speed, isolation, and a precise user experience.",
+    blurb: "A public site agreed in a written plan, built to be fast and easy to use.",
     badge: "Cloud Platforms",
     filters: ["cloud", "web"],
     tags: ["React", "Vite", "Tailwind CSS", "Cloud"],
     liveHref: `${SITE_ORIGIN}/`,
   },
   "ai-summarizer": {
-    blurb: "Long operational packets, reduced to governed briefs with enterprise-grade control.",
+    blurb: "Long documents, turned into a short brief that stays inside the rules.",
     badge: "AI & Automation",
     filters: ["ai"],
     tags: ["Python", "OpenAI", "Document AI"],
   },
   "multi-role-crm": {
-    blurb: "Role-aware CRM assistance, with live updates and policy-gated answers.",
+    blurb: "A CRM where each role sees their own records, with live updates and checked answers.",
     badge: "SaaS Products",
     filters: ["saas", "ai", "business"],
     tags: ["React", "RAG", "WebSockets"],
@@ -137,10 +137,10 @@ export const WORK_PAGE_PROJECT_PRESENTATION: Record<
     liveHref: ECOROUTE_LIVE_URL,
   },
   "governed-ai": {
-    blurb: "Policy-gated AI workflows, with access held at the data layer.",
+    blurb: "AI workflows that follow the rules, and each person only sees the records they are allowed to see.",
     badge: "AI & Automation",
     filters: ["ai", "cloud"],
-    tags: ["MCP", "RLS", "Express"],
+    tags: ["Checked connection", "Record access", "Express"],
   },
   terminal: {
     blurb:

@@ -103,12 +103,11 @@ describe("Navbar", () => {
     expect(screen.queryByText(/^Commiters$/)).not.toBeInTheDocument();
 
     const primaryNav = screen.getByRole("navigation", { name: /Primary navigation/i });
-    expect(primaryNavLabels(primaryNav)).toEqual(["Services", "Work", "About", "Start a Project", "Prooflyn", "OpsFlow AI"]);
+    expect(primaryNavLabels(primaryNav)).toEqual(["Services", "Work", "About", "Prooflyn", "OpsFlow AI"]);
     expect(desktopNavTriggers(primaryNav).map((link) => link.textContent?.replace(/\s+/g, " ").trim())).toEqual([
       "Services",
       "Work",
       "About",
-      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
     ]);
@@ -161,7 +160,7 @@ describe("Navbar", () => {
 
     const primaryNav = screen.getByRole("navigation", { name: /Primary navigation/i });
     const configs = resolveNavDropdownConfigs();
-    expect(configs).toHaveLength(6);
+    expect(configs).toHaveLength(5);
 
     for (const config of configs) {
       const trigger = within(primaryNav).getByRole("link", { name: new RegExp(`^${config.label}$`, "i") });
@@ -450,13 +449,13 @@ describe("Navbar", () => {
     await user.click(within(drawer).getByRole("button", { name: /^Services$/i }));
     const auditCard = within(drawer).getByRole("link", { name: /AI Operational Audits/i });
     expect(auditCard).toHaveAttribute("href", ROUTES.audit);
-    expect(auditCard).toHaveTextContent("48-hour workflow diagnostics, bottleneck elimination, and live automation blueprints.");
-    const governedCard = within(drawer).getByRole("link", { name: /Governed AI & Workflow Systems/i });
+    expect(auditCard).toHaveTextContent("A 48-hour look at where the team loses time, and a practical plan for what to automate.");
+    const governedCard = within(drawer).getByRole("link", { name: /AI & Workflow Systems/i });
     expect(governedCard).toHaveAttribute("href", ROUTES.aiSolutionsShort);
-    expect(governedCard).toHaveTextContent("Custom pipelines, policy gateways, and enterprise AI workflows.");
+    expect(governedCard).toHaveTextContent("AI for repeated document and office work, with a person still able to approve.");
     const automationCard = within(drawer).getByRole("link", { name: /Automation & Integration Tools/i });
     expect(automationCard).toHaveAttribute("href", `${ROUTES.services}#engineering-capabilities`);
-    expect(automationCard).toHaveTextContent("API integrations, document processing, and operational workflow tools.");
+    expect(automationCard).toHaveTextContent("Connections to your other tools, document handling, and everyday workflows.");
 
     expect(within(drawer).getByTestId("nav-start-project-cta-mobile")).toHaveAttribute("href", NAV_CTA_TO);
     expect(within(drawer).getByTestId("nav-start-project-cta-mobile")).toHaveTextContent(NAV_CTA_LABEL);
@@ -587,7 +586,6 @@ describe("Navbar", () => {
       "services",
       "work",
       "about",
-      "start",
       "trusttap",
       "opsflow",
     ]);

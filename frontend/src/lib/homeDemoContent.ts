@@ -28,17 +28,17 @@ const HOME_STUDIO_PRODUCT_ART = {
 
 export const HOME_DEMO_COPY = {
   hero: {
-    eyebrow: "ENTERPRISE AI · CLOUD · SOFTWARE",
-    titleBefore: "Engineered systems for ",
-    titleAccent: "serious operations.",
+    eyebrow: "WEBSITES · SOFTWARE · AI",
+    titleBefore: "Software for ",
+    titleAccent: "the work you run.",
     titleAfter: "",
-    title: "Engineered systems for serious operations.",
-    lead: "Commiters designs and ships enterprise AI, cloud platforms, and operational software—spec-driven, policy-aware, and built to hold in production.",
-    primaryCta: "Find your system",
-    primaryHref: `#${HOME_DEMO_SOLUTIONS_ID}`,
+    title: "Software for the work you run.",
+    lead: "Commiters builds websites, business software, and AI tools. We agree the plan with you first, keep a person in charge of important steps, and deliver something your team can use.",
+    primaryCta: "Start a Project",
+    primaryHref: ROUTES.projectReadiness,
     secondaryCta: "View selected work",
     secondaryHref: `#${HOME_DEMO_WORK_ID}`,
-    checks: ["Spec-driven delivery", "Governed AI by default", "From brief to launch"],
+    checks: ["A written plan before we build", "AI that follows your rules", "From the first brief to launch"],
   },
   servicesCarousel: {
     id: "home-services",
@@ -68,7 +68,7 @@ export const HOME_DEMO_COPY = {
         title: "Custom Software & SaaS",
         description:
           "Web applications, dashboards, portals, and software tailored to the way your team already works.",
-        capabilities: ["Role-based platforms", "Dashboards & APIs", "SaaS product delivery"],
+        capabilities: ["A different view for each role", "Dashboards and links to your other tools", "Software your team uses in the browser"],
         alt: "Business software dashboard with charts and records",
         image: "/assets/services/web-applications.jpg",
         to: ROUTES.webApplications,
@@ -80,7 +80,7 @@ export const HOME_DEMO_COPY = {
         title: "AI & Automation",
         description:
           "Practical AI integrations and workflow automation that reduce repetitive work while keeping human review in place.",
-        capabilities: ["Document processing", "Workflow automation", "Governed AI assistants"],
+        capabilities: ["Document processing", "Workflow automation", "AI assistants that follow your rules"],
         alt: "Abstract visualisation of connected AI workflows",
         image: "/assets/services/ai-integration.jpg",
         to: ROUTES.workflowAutomation,
@@ -91,8 +91,8 @@ export const HOME_DEMO_COPY = {
         kicker: "RELIABLE SYSTEMS",
         title: "Cloud & DevOps",
         description:
-          "Deployment, cloud architecture, monitoring, and infrastructure support so applications stay reliable as they grow.",
-        capabilities: ["Cloud architecture", "CI/CD & monitoring", "Performance & access"],
+          "Launch, hosting, and day-to-day monitoring so the system stays reliable as more people use it.",
+        capabilities: ["Hosting that can grow", "Safer updates and clear alerts", "Speed and access"],
         alt: "Server infrastructure for cloud deployment",
         image: "/assets/home/server-racks.png",
         to: ROUTES.webApplications,
@@ -103,7 +103,7 @@ export const HOME_DEMO_COPY = {
         kicker: "ON THE GO",
         title: "Mobile Applications",
         description:
-          "iOS and Android applications that feel fluid, stay connected to your backend, and support day-to-day field or customer use.",
+          "iOS and Android apps that feel easy to use, stay connected to the system your team already runs, and support day-to-day field or customer work.",
         capabilities: ["iOS & Android", "Cross-platform delivery", "Backend integration"],
         alt: "Mobile application screens on a device",
         image: "/assets/services/mobile-applications.jpg",
@@ -148,11 +148,11 @@ export const HOME_DEMO_COPY = {
       {
         id: "digital-marketing",
         num: "09",
-        kicker: "PIPELINE GROWTH",
+        kicker: "GROWTH",
         title: "Digital Marketing",
         description:
-          "SEO, conversion funnels, paid acquisition, and CRM automation focused on qualified leads—not vanity metrics.",
-        capabilities: ["SEO & local visibility", "CRO & paid ads", "CRM follow-up"],
+          "Search, ads, and follow-up that bring people who are ready to enquire, not just more page views.",
+        capabilities: ["Search and local visibility", "Pages that convert, and paid ads", "Follow-up with new enquiries"],
         alt: "Digital marketing workspace with a conversion funnel and analytics",
         image: "/assets/services/digital-marketing.jpg",
         to: buildServiceDetailPath("digital-marketing"),
@@ -163,8 +163,8 @@ export const HOME_DEMO_COPY = {
         kicker: "DATA SYSTEMS",
         title: "Data Engineering",
         description:
-          "Scalable pipelines, warehouses, and analytics-ready infrastructure that turn source data into decisions.",
-        capabilities: ["Data pipelines", "Warehousing", "Analytics and AI-ready data"],
+          "A clear path from the records you already have to reports the team can trust.",
+        capabilities: ["Moving data into one place", "One place to keep it", "Reports, and data AI can use"],
         alt: "Data engineering workspace with a pipeline and analytics dashboard",
         image: "/assets/services/data-engineering.jpg",
         to: buildServiceDetailPath("data-engineering"),
@@ -174,7 +174,7 @@ export const HOME_DEMO_COPY = {
   problems: {
     eyebrow: "OPERATIONAL GAPS",
     title: "The problems we design against.",
-    lead: "Name the constraint. We will shape the system, the scope, and the first move.",
+    lead: "Tell us what is getting in the way. We will shape the system, the scope, and the first step.",
     cta: "Brief a challenge",
     ctaTo: ROUTES.contact,
     items: [
@@ -219,7 +219,7 @@ export const HOME_DEMO_COPY = {
     id: HOME_DEMO_SOLUTIONS_ID,
     eyebrow: "BEGIN WITH THE OUTCOME",
     title: "What should the system do?",
-    lead: "You do not need the technical vocabulary. Start with the result; we will recommend the architecture.",
+    lead: "You do not need the technical vocabulary. Start with the result; we will recommend the right kind of system.",
     items: [
       {
         id: "web",
@@ -276,7 +276,7 @@ export const HOME_DEMO_COPY = {
     id: HOME_DEMO_WORK_ID,
     eyebrow: "SELECTED WORK",
     title: "Systems already in the world.",
-    lead: "Live platforms from the studio: travel, document automation, merchant reviews, and governed product surfaces.",
+    lead: "Live work from the studio: travel, document automation, merchant reviews, and products we run ourselves.",
     note: "The full Work portfolio holds the remaining studies.",
     allWorkCta: "View the portfolio",
     allWorkTo: ROUTES.caseStudies,
@@ -342,12 +342,12 @@ export const HOME_DEMO_COPY = {
       {
         question: "What services can Commiters help with?",
         answer:
-          "Commiters delivers enterprise AI and cloud systems, full-stack platforms, B2B web applications, e-commerce automation, software MVPs, and workflow integrations. The final scope is confirmed during discovery.",
+          "Commiters builds websites, online stores, business software, mobile apps, and AI that takes repeated work off the team. The final scope is confirmed once we understand the work.",
       },
       {
         question: "Can you build something around my specific business process?",
         answer:
-          "Yes, where the engagement matches our capabilities. Discovery defines the workflow, users, integrations, requirements, and the recommended approach.",
+          "Yes, when the work matches what we build. We start by mapping the process, the people who use it, the other tools it must connect to, and the approach we recommend.",
       },
       {
         question: "How is a project scoped?",
@@ -362,7 +362,7 @@ export const HOME_DEMO_COPY = {
       {
         question: "Can you improve or integrate with an existing application?",
         answer:
-          "Depending on the stack and requirements, the team can assess integrations, performance, modernization, and planned enhancements. A technical review may be needed first.",
+          "Yes, when we can see how the current system is built. We look at what to connect, what is slow, and what should wait for a later release. A short review may be needed first.",
       },
       {
         question: "What happens after I submit an enquiry?",
@@ -373,8 +373,8 @@ export const HOME_DEMO_COPY = {
   },
   cta: {
     id: HOME_DEMO_CTA_ID,
-    title: "Tell us the system you need.",
-    body: "Share a concise brief. We will use it to prepare a precise first conversation.",
+    title: "Tell us what you need.",
+    body: "Share a short brief. We will use it to prepare a clear first conversation.",
     button: "Start a project brief",
     to: ROUTES.contact,
     whatsapp: "Share on WhatsApp",

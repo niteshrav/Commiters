@@ -5,8 +5,8 @@ import { AI_OPERATIONAL_AUDIT_BOOKING_HREF, OPSFLOW_HERO_PAGE_HREF } from "./rou
 describe("commitersCaseStudyContent", () => {
   it("matches the spec-driven cloud platform case study copy", () => {
     expect(COMMITERS_CASE_STUDY_COPY.kicker).toBe("TECHNICAL CASE STUDY");
-    expect(COMMITERS_CASE_STUDY_COPY.title).toBe("Commiters.com — Spec-Driven Cloud Platform");
-    expect(COMMITERS_CASE_STUDY_COPY.subtitle).toMatch(/zero-latency cloud web platform/i);
+    expect(COMMITERS_CASE_STUDY_COPY.title).toBe("Commiters.com — the public website");
+    expect(COMMITERS_CASE_STUDY_COPY.subtitle).toMatch(/fast public website/i);
     expect(COMMITERS_CASE_STUDY_COPY.overview.heading).toBe("Project Overview");
     expect(COMMITERS_CASE_STUDY_COPY.coreStack.heading).toBe("CORE STACK");
     expect(COMMITERS_CASE_STUDY_COPY.coreStack.items.map((item) => item.title)).toEqual([
@@ -24,13 +24,13 @@ describe("commitersCaseStudyContent", () => {
       "Security & Governance",
     ]);
     expect(COMMITERS_CASE_STUDY_COPY.architecture.sections[0].body).toBe(
-      "Atomic components with Tailwind CSS, powered by Vite and Next.js.",
+      "Reusable pieces of the interface, styled with Tailwind CSS and delivered with Vite and Next.js.",
     );
     expect(COMMITERS_CASE_STUDY_COPY.architecture.sections[1].body).toBe(
-      "Type-safe persistence with PostgreSQL (RLS) on edge nodes.",
+      "Records are checked as they are saved in PostgreSQL, and each person only sees what they are allowed to see.",
     );
     expect(COMMITERS_CASE_STUDY_COPY.architecture.sections[2].body).toBe(
-      "Compliant with Commiters standards, with zero ambient authority.",
+      "It follows the Commiters standard: people and software only reach what they are allowed to reach.",
     );
     expect("heroImage" in COMMITERS_CASE_STUDY_COPY).toBe(false);
     expect(COMMITERS_CASE_STUDY_COPY.features).toHaveLength(3);

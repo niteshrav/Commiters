@@ -19,14 +19,14 @@ describe("caseStudiesPageContent", () => {
       "prospectiq-ai",
       "ecoroute-intelligence",
     ]);
-    expect(CASE_STUDY_PROJECTS[0].title).toBe("Governed Enterprise AI & Automated Ingestion");
+    expect(CASE_STUDY_PROJECTS[0].title).toBe("AI that reads documents and follows the rules");
     expect(CASE_STUDY_PROJECTS[0].tags).toEqual([
       "Model Context Protocol (MCP)",
       "Row-Level Security (RLS)",
       "Express",
       "MongoDB",
     ]);
-    expect(CASE_STUDY_PROJECTS[1].title).toBe("Commiters.com — Spec-Driven Cloud Platform");
+    expect(CASE_STUDY_PROJECTS[1].title).toBe("Commiters.com — the public website");
     expect(CASE_STUDY_PROJECTS[1].impact).toEqual(["100/100 Lighthouse Speed", "<150ms TTFB"]);
     expect(CASE_STUDY_PROJECTS[2].title).toBe("NearDrop — Field & Logistics Coordination System");
     expect(CASE_STUDY_PROJECTS[2].tags).toEqual(["Node.js", "React", "Geo-Fencing", "Real-time WebSockets"]);
@@ -64,7 +64,7 @@ describe("caseStudiesPageContent", () => {
       isHiddenFromWorkPage({
         id: "governed-ai",
         detailsHref: ROUTES.aiSolutions,
-        title: "Governed Enterprise AI & Automated Ingestion",
+        title: "AI that reads documents and follows the rules",
       }),
     ).toBe(false);
   });

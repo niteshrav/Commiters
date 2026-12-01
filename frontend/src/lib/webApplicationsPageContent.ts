@@ -1,21 +1,21 @@
 import { ROUTES } from "./routes";
 
-export const WEB_APPLICATIONS_DOCUMENT_TITLE = "Spec-Driven Full-Stack Cloud Platforms | Commiters" as const;
+export const WEB_APPLICATIONS_DOCUMENT_TITLE = "Custom Business Platforms | Commiters" as const;
 
 export const WEB_APPLICATIONS_SEO = {
   title: WEB_APPLICATIONS_DOCUMENT_TITLE,
   description:
-    "Scalable B2B portals, SaaS applications, and operational cloud systems built on Vite, React, Express, and MongoDB—engineered with rigid specifications and zero technical debt.",
+    "Portals and business software your team uses every day, built with Vite, React, Express, and MongoDB from a plan we agree first.",
   keywords:
     "spec-driven platforms, full-stack web, B2B portals, Vite, React, Express, MongoDB, RLS, A2UI, Commiters",
   path: ROUTES.webApplications,
 } as const;
 
 export const WEB_APPLICATIONS_HERO = {
-  eyebrow: "CLOUD PLATFORM ENGINEERING",
-  headline: "Spec-Driven Full-Stack Cloud Platforms",
+  eyebrow: "BUSINESS PLATFORMS",
+  headline: "Custom Business Platforms",
   subheadline:
-    "Scalable B2B portals, SaaS applications, and operational cloud systems built on Vite, React, Express, and MongoDB—engineered with rigid specifications and zero technical debt.",
+    "Portals and business software your team uses every day, built with Vite, React, Express, and MongoDB from a plan we agree first.",
 } as const;
 
 export const WEB_APPLICATIONS_CTA_LABEL = "Request Platform Estimate" as const;
@@ -23,23 +23,23 @@ export const WEB_APPLICATIONS_CTA_LABEL = "Request Platform Estimate" as const;
 export const WEB_APPLICATIONS_CAPABILITIES = [
   {
     id: "high-performance-b2b-portals",
-    title: "High-Performance B2B Portals",
-    body: "Operational portals and client systems on Vite, React, Express, and MongoDB.",
+    title: "Portals for your team and your clients",
+    body: "The screens people use every day, built with Vite, React, Express, and MongoDB.",
   },
   {
     id: "declarative-ui-a2ui",
-    title: "Declarative UI (A2UI Pattern)",
-    body: "Interface behavior is specified and tested, not improvised in production.",
+    title: "Screens written down before they are built",
+    body: "How a screen should behave is agreed and tested, not invented after it is already live.",
   },
   {
     id: "database-security-rls",
-    title: "Database Security & RLS",
-    body: "Row-level security and role boundaries are designed into the schema from day one.",
+    title: "Each person sees only their records",
+    body: "Who can see which records is decided in the database from the start, not added later.",
   },
   {
     id: "cicd-policy-enforcement",
-    title: "CI/CD Policy Enforcement",
-    body: "Pipelines block unsafe deploys and keep production aligned with the spec.",
+    title: "Unsafe updates do not go live",
+    body: "A release is checked against the agreed plan before it reaches the live system.",
   },
 ] as const;
 
@@ -50,7 +50,7 @@ export const WEB_APPLICATIONS_STACK = [
   { id: "express", label: "Express", slug: "express" },
   { id: "nodejs", label: "Node.js", slug: "nodedotjs" },
   { id: "mongodb-postgres", label: "MongoDB/PostgreSQL", slug: "mongodb" },
-  { id: "mcp", label: "MCP Sockets" },
+  { id: "mcp", label: "Checked AI connections" },
 ] as const;
 
 export const WEB_APPLICATIONS_FORM = {
@@ -65,6 +65,6 @@ export const WEB_APPLICATIONS_FORM = {
   projectLabel: "Project Description",
   projectPlaceholder: "What operational system or support portal should we estimate?",
   submitLabel: WEB_APPLICATIONS_CTA_LABEL,
-  serviceNeeded: "Spec-Driven Full-Stack Platforms",
+  serviceNeeded: "Custom Business Platforms",
   timeline: "To be scoped",
 } as const;

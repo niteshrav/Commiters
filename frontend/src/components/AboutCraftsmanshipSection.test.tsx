@@ -52,6 +52,10 @@ describe("AboutCraftsmanshipSection", () => {
     expect(quote).toHaveClass(ABOUT_FOUNDER_QUOTE_CLASS);
     expect(within(quote).getByText(ABOUT_FOUNDER_QUOTE.text)).toHaveClass(ABOUT_FOUNDER_QUOTE_TEXT_CLASS);
     expect(within(quote).getByText(ABOUT_FOUNDER_QUOTE.attribution)).toHaveClass(ABOUT_FOUNDER_QUOTE_ATTRIBUTION_CLASS);
+    expect(within(quote).getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/nitesh-rav-75377a5",
+    );
 
     expect(screen.getByTestId("about-founder-photo")).toHaveAttribute("src", ABOUT_FOUNDER_PHOTO_SRC);
     expect(screen.getByTestId("about-founder-photo")).toHaveAttribute("alt", ABOUT_FOUNDER_PHOTO_ALT);

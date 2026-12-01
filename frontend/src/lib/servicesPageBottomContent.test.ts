@@ -52,9 +52,9 @@ describe("servicesPageBottomContent", () => {
       tone: "blue",
       href: ROUTES.aiOperationalAudit,
     });
-    expect(SERVICES_HOW_WE_WORK.steps[1].title).toBe("Architecture & Policy Design");
-    expect(SERVICES_HOW_WE_WORK.steps[2].title).toBe("Spec-Driven Sprints");
-    expect(SERVICES_HOW_WE_WORK.steps[3].title).toBe("Governed Deployment & Handoff");
+    expect(SERVICES_HOW_WE_WORK.steps[1].title).toBe("Plan the rules and the data");
+    expect(SERVICES_HOW_WE_WORK.steps[2].title).toBe("Build in short cycles");
+    expect(SERVICES_HOW_WE_WORK.steps[3].title).toBe("Launch and hand it over");
   });
 });
 

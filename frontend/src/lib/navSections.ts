@@ -23,13 +23,12 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   { id: "services", to: ROUTES.services, label: "Services" },
   { id: "work", to: ROUTES.caseStudies, label: "Work" },
   { id: "about", to: ROUTES.about, label: "About" },
-  { id: "start", to: ROUTES.projectReadiness, label: "Start a Project" },
   { id: "trusttap", to: ROUTES.trustTap, label: "Prooflyn", emphasis: "flagship" },
   { id: "opsflow", to: ROUTES.opsFlow, label: "OpsFlow AI", emphasis: "lead-magnet" },
 ];
 
 /** Desktop bar links shown in the header. */
-export const DESKTOP_HEADER_BAR_IDS = ["services", "work", "about", "start", "trusttap", "opsflow"] as const;
+export const DESKTOP_HEADER_BAR_IDS = ["services", "work", "about", "trusttap", "opsflow"] as const;
 
 /** Header items that navigate directly without a dropdown panel. */
 export const DESKTOP_HEADER_PLAIN_LINK_IDS = [] as const;
@@ -61,10 +60,10 @@ export function partitionHeaderNavItems(items: readonly PrimaryNavItem[]): Heade
 export const SERVICE_NAV_ENTRIES: ServiceNavEntry[] = [
   { id: "flagship-solutions", label: "Flagship Operational Solutions" },
   { id: "ai-operational-audits", label: "AI Operational Audits" },
-  { id: "governed-ai", label: "Governed AI & Workflow Systems" },
-  { id: "governed-ai-workflow-systems", label: "Governed AI & Workflow Systems" },
-  { id: "spec-driven", label: "Spec-Driven Full-Stack Platforms" },
-  { id: "spec-driven-full-stack-platforms", label: "Spec-Driven Full-Stack Platforms" },
+  { id: "governed-ai", label: "AI & Workflow Systems" },
+  { id: "governed-ai-workflow-systems", label: "AI & Workflow Systems" },
+  { id: "spec-driven", label: "Custom Business Platforms" },
+  { id: "spec-driven-full-stack-platforms", label: "Custom Business Platforms" },
   { id: "web-mobile", label: "High-Performance Web & Mobile Apps" },
   { id: "web-engineering", label: "High-Performance Web Platforms" },
   { id: "automation", label: "Automation & Integration Tools" },
@@ -178,23 +177,23 @@ export const SERVICE_NAV_GROUPS: NavDropdownGroup[] = [
         id: "ai-operational-audits",
         label: "AI Operational Audits",
         to: ROUTES.audit,
-        description: "48-hour workflow diagnostics, bottleneck elimination, and live automation blueprints.",
+        description: "A 48-hour look at where the team loses time, and a practical plan for what to automate.",
         icon: "document",
         featured: true,
         badge: "48-HOUR DIAGNOSTIC",
       },
       {
         id: "governed-ai",
-        label: "Governed AI & Workflow Systems",
+        label: "AI & Workflow Systems",
         to: ROUTES.aiSolutionsShort,
-        description: "Custom pipelines, policy gateways, and enterprise AI workflows.",
+        description: "AI for repeated document and office work, with a person still able to approve.",
         icon: "shield",
       },
       {
         id: "data-engineering",
         label: "Data Engineering",
         to: ROUTES.dataEngineering,
-        description: "Pipelines, warehouses, integration, and analytics-ready data infrastructure.",
+        description: "Bring scattered records into one place the team can report on.",
         icon: "database",
       },
     ],
@@ -205,16 +204,16 @@ export const SERVICE_NAV_GROUPS: NavDropdownGroup[] = [
     links: [
       {
         id: "spec-driven",
-        label: "Spec-Driven Full-Stack Platforms",
+        label: "Custom Business Platforms",
         to: ROUTES.webApplicationsShort,
-        description: "Scalable web apps, cloud portals, and spec-driven SaaS architecture.",
+        description: "Web apps and portals your team uses every day, agreed in a written plan first.",
         icon: "layers",
       },
       {
         id: "web-mobile",
         label: "High-Performance Web & Mobile Apps",
         to: buildServiceSectionHref("engineering-capabilities"),
-        description: "Custom B2B web applications, mobile platforms, and SaaS MVPs.",
+        description: "Websites, mobile apps, and a first working version of a product.",
         icon: "rocket",
       },
       {
@@ -241,14 +240,14 @@ export const SERVICE_NAV_GROUPS: NavDropdownGroup[] = [
         id: "digital-marketing",
         label: "Digital Marketing",
         to: ROUTES.digitalMarketing,
-        description: "SEO, CRO, paid acquisition, and CRM systems for qualified pipeline.",
+        description: "Search, ads, and follow-up that bring people ready to enquire.",
         icon: "chart",
       },
       {
         id: "automation",
         label: "Automation & Integration Tools",
         to: buildServiceSectionHref("engineering-capabilities"),
-        description: "API integrations, document processing, and operational workflow tools.",
+        description: "Connections to your other tools, document handling, and everyday workflows.",
         icon: "workflow",
       },
       {
@@ -358,21 +357,21 @@ export const ABOUT_MEGA_CARDS: NavDropdownLink[] = [
     id: "about-studio",
     label: "The Studio",
     to: buildAboutSectionHref(ABOUT_STUDIO_ID),
-    description: "Founder-led engineering studio for high-stakes AI and cloud.",
+    description: "A founder-led studio for AI and software the business can rely on.",
     icon: "target",
   },
   {
     id: "vision",
     label: "Vision & Philosophy",
     to: buildAboutSectionHref("governed-engineering"),
-    description: "Craftsmanship, governance, and production reliability.",
+    description: "Careful work, clear rules, and software that holds up once it is live.",
     icon: "bolt",
   },
   {
     id: "principles",
     label: "What We Stand For",
     to: buildAboutSectionHref("our-values"),
-    description: "Guardrails, security-by-default, specs, and transparent delivery.",
+    description: "Rules for AI, access by default, a written plan, and clear progress.",
     icon: "check",
   },
   {
@@ -495,14 +494,6 @@ export const NAV_DROPDOWN_CONFIGS: NavDropdownConfig[] = [
     headline: "COMMITERS — Enterprise AI & Cloud Systems",
     columns: 2,
     links: ABOUT_MEGA_CARDS,
-  },
-  {
-    id: "start",
-    label: "Start a Project",
-    overviewTo: ROUTES.projectReadiness,
-    headline: "COMMITERS — Enterprise AI & Cloud Systems",
-    columns: 1,
-    links: START_PROJECT_MEGA_CARDS,
   },
   {
     id: "trusttap",

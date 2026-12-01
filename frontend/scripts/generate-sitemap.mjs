@@ -43,6 +43,7 @@ const paths = [
   "/services/workflow-automation",
   "/blog",
   "/contact",
+  "/project-readiness-checker",
   "/faq",
   "/testimonials",
   "/join-us",

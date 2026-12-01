@@ -10438,7 +10438,7 @@ textarea {
 
 .site-chat-panel {
   width: min(380px, calc(100vw - 32px));
-  max-height: min(560px, calc(100dvh - 120px));
+  max-height: min(560px, calc(100dvh - 180px));
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(15, 23, 42, 0.08);
@@ -10446,12 +10446,13 @@ textarea {
   background: #ffffff;
   box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
   overflow: hidden;
+  min-height: 0;
 }
 
 .site-chat-panel.site-chat-panel--expanded {
   width: min(720px, calc(100vw - 32px));
-  height: min(760px, calc(100dvh - 120px));
-  max-height: min(760px, calc(100dvh - 120px));
+  height: min(760px, calc(100dvh - 180px));
+  max-height: min(760px, calc(100dvh - 180px));
 }
 
 .site-chat-panel-header {
@@ -10572,8 +10573,18 @@ textarea {
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   padding: 8px 16px;
+  scrollbar-width: none;
+}
+
+.site-chat-prompts::-webkit-scrollbar {
+  display: none;
+  height: 0;
 }
 
 .site-chat-message-actions {
@@ -10583,6 +10594,8 @@ textarea {
 }
 
 .site-chat-prompts button {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: 1px solid rgba(15, 23, 42, 0.12);
   border-radius: 999px;
   background: #ffffff;
@@ -11772,6 +11785,26 @@ html[data-a11y-reduce-motion="true"] *::after {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #64748b;
+}
+
+.about-founder-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 10px;
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+.about-founder-linkedin svg {
+  width: 18px;
+  height: 18px;
+}
+
+.about-founder-linkedin:hover {
+  color: #004182;
 }
 
 @media (max-width: 767px) {

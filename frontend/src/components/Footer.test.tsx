@@ -119,8 +119,8 @@ describe("Footer", () => {
       "href",
       ROUTES.audit,
     );
-    expect(within(flagshipNav).queryByRole("link", { name: /^Governed AI & Workflow Systems$/i })).not.toBeInTheDocument();
-    expect(within(flagshipNav).queryByRole("link", { name: /^Spec-Driven Full-Stack Platforms$/i })).not.toBeInTheDocument();
+    expect(within(flagshipNav).queryByRole("link", { name: /^AI & Workflow Systems$/i })).not.toBeInTheDocument();
+    expect(within(flagshipNav).queryByRole("link", { name: /^Custom Business Platforms$/i })).not.toBeInTheDocument();
     expect(within(flagshipNav).getByRole("link", { name: /^OpsFlow AI$/i })).toHaveAttribute(
       "href",
       ROUTES.opsFlow,
@@ -133,11 +133,11 @@ describe("Footer", () => {
     expect(within(flagshipNav).getByRole("link", { name: /^Synapse$/i })).toHaveAttribute("href", ROUTES.synapse);
     expect(within(flagshipNav).getByRole("link", { name: /^Terminal$/i })).toHaveAttribute("href", ROUTES.terminal);
     expect(within(flagshipNav).queryByRole("link", { name: /^Custom AI Pipelines$/i })).not.toBeInTheDocument();
-    expect(within(engineeringNav).getByRole("link", { name: /^Governed AI & Workflow Systems$/i })).toHaveAttribute(
+    expect(within(engineeringNav).getByRole("link", { name: /^AI & Workflow Systems$/i })).toHaveAttribute(
       "href",
       ROUTES.aiSolutions,
     );
-    expect(within(engineeringNav).getByRole("link", { name: /^Spec-Driven Full-Stack Platforms$/i })).toHaveAttribute(
+    expect(within(engineeringNav).getByRole("link", { name: /^Custom Business Platforms$/i })).toHaveAttribute(
       "href",
       ROUTES.webApplications,
     );

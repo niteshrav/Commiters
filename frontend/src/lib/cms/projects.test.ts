@@ -29,7 +29,7 @@ describe("cms projects", () => {
       {
         name: "Commiters.com",
         slug: "commiters",
-        description: "Built a zero-latency React ecosystem with a custom minimalist design system.",
+        description: "A fast React site with a simple design system the team can keep using.",
         projectUrl: "/work/commiters",
         isFeatured: true,
         isActive: true,
@@ -55,7 +55,7 @@ describe("cms projects", () => {
         name: "Commiters.com",
         slug: "commiters",
         category: "Web Platform",
-        description: "Built a zero-latency React ecosystem with a custom minimalist design system.",
+        description: "A fast React site with a simple design system the team can keep using.",
         projectUrl: "/work/commiters",
         isFeatured: true,
         isActive: true,
@@ -65,14 +65,14 @@ describe("cms projects", () => {
 
     expect(projects.filter((project) => project.detailsHref === ROUTES.commitersCaseStudy)).toHaveLength(1);
     expect(projects.find((project) => project.id === "commiters")?.title).toBe(
-      "Commiters.com — Spec-Driven Cloud Platform",
+      "Commiters.com — the public website",
     );
     expect(projects.find((project) => project.id === "commiters")?.impact).toEqual([
       "100/100 Lighthouse Speed",
       "<150ms TTFB",
     ]);
     expect(projects.find((project) => project.id === "commiters")?.solution).toBe(
-      "Spec-driven cloud web platform built for high performance and clean UI execution.",
+      "A fast public website, agreed in a written plan, with a clean layout the team can keep.",
     );
   });
 

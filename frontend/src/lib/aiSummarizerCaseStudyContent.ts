@@ -30,8 +30,8 @@ export type AiSummarizerExecutionItem = {
 export const AI_SUMMARIZER_CASE_STUDY_COPY = {
   documentTitle: "AI Summarizer Case Study",
   kicker: "CASE STUDY",
-  title: "Enterprise Document Ingestion & Governed LLM Pipeline",
-  description: "High-speed document parsing with MCP sockets and zero ambient authority.",
+  title: "Long documents, turned into a short brief",
+  description: "Documents are read quickly, through a checked connection, and the AI only reaches what it is allowed to reach.",
   tags: ["Document AI", "MCP", "Google Cloud"] as const,
   metadata: {
     timeline: { label: "DURATION", value: "4 Weeks" },
@@ -44,35 +44,35 @@ export const AI_SUMMARIZER_CASE_STUDY_COPY = {
     alt: "Document invoices flowing into a governed AI summarizer dashboard",
   },
   architecture: {
-    heading: "Core Architecture",
+    heading: "How the work is done",
     cards: [
       {
         id: "multi-page",
-        title: "Ingestion & Processing",
-        body: "Streaming multi-page invoices, receipts, and GST records without losing context.",
+        title: "Reading the documents",
+        body: "Invoices, receipts, and GST records are read page by page without losing the thread.",
         icon: "layers",
         badge: { text: "OPTIMIZED", variant: "dark" },
       },
       {
         id: "synthesis",
-        title: "Governance & Security",
-        body: "Policy-gated MCP sockets with two-tier gateways and zero ambient authority.",
+        title: "Kept inside the rules",
+        body: "The AI only reaches data through a checked connection, after two checks, and only what it is allowed to reach.",
         icon: "shield",
         badge: { text: "LOGIC ENGINE", variant: "light" },
       },
       {
         id: "latency",
-        title: "Optimization",
-        body: "Parallel execution with deterministic Pydantic schemas and low-latency JSON output.",
+        title: "Fast, and the same shape every time",
+        body: "The answer comes back quickly, in a fixed format the next system can trust.",
         icon: "gauge",
         badge: { text: "HIGH-SPEED", variant: "dark" },
       },
     ] satisfies AiSummarizerArchitectureCard[],
   },
   techStack: {
-    heading: "Tech Stack",
+    heading: "Tools behind it",
     description:
-      "Our selection of tools prioritized governed Model Context Protocol (MCP) sockets, schema validation, and scalable LLM pipelines.",
+      "A checked connection for the AI (MCP), a fixed format for the answer, and room for the work to grow.",
     items: [
       {
         id: "language",
@@ -83,7 +83,7 @@ export const AI_SUMMARIZER_CASE_STUDY_COPY = {
       {
         id: "ai-framework",
         label: "GOVERNANCE",
-        title: "MCP Protocol",
+        title: "Checked connection (MCP)",
         body: "",
       },
       {
@@ -101,28 +101,28 @@ export const AI_SUMMARIZER_CASE_STUDY_COPY = {
     ] satisfies AiSummarizerStackItem[],
   },
   execution: {
-    heading: "Execution Strategy",
+    heading: "How a document moves through",
     items: [
       {
         id: "tokenization",
-        title: "Streaming Ingestion",
-        body: "Breaking multi-page PDFs into semantic chunks without losing context between headers and tables.",
+        title: "Read the file in order",
+        body: "A long PDF is split into pieces without losing the link between headings and tables.",
       },
       {
         id: "chaining",
-        title: "Policy-Gated Invocation",
-        body: "Two-tier API gateways and JIT permissions keep every LLM call inside authorized MCP sockets.",
+        title: "Ask only through the allowed connection",
+        body: "Two checks, and permission for that moment only, keep every AI request inside the connection it was given.",
       },
       {
         id: "validation",
-        title: "Schema Validation",
-        body: "An automated feedback loop that cross-references structured JSON against the source text for factual grounding.",
+        title: "Check the answer against the document",
+        body: "The structured answer is compared with the original text so it stays tied to what the document actually says.",
       },
     ] satisfies AiSummarizerExecutionItem[],
   },
   bottomCta: {
     title: "Turning documents into trusted intelligence",
-    subtext: "We design MCP-socketed LLM systems with two-tier policy gateways and zero ambient authority.",
+    subtext: "We design AI that reads documents through a checked connection, with two checks, and only the access it was given.",
     primaryLabel: "View Full Case Study",
     primaryTo: ROUTES.aiSolutions,
   },

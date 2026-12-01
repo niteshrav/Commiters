@@ -18,9 +18,9 @@ import { SITE_FACEBOOK_URL, SITE_GITHUB_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_U
 describe("siteFooterCopy", () => {
   it("matches the brand tagline and legal copyright line", () => {
     expect(SITE_FOOTER_COPY.brandTagline).toBe(SITE_FOOTER_TAGLINE);
-    expect(SITE_FOOTER_COPY.brandTagline).toBe("Enterprise AI & Cloud Systems");
+    expect(SITE_FOOTER_COPY.brandTagline).toBe("Websites, software, and AI");
     expect(SITE_FOOTER_COPY.brandSubtext).toBe(
-      "Spec-driven AI, governed pipelines, and cloud systems built for production.",
+      "Planned with you in plain language, then built so the team can run it.",
     );
     expect(SITE_FOOTER_COPY.copyrightLine1).toBe("© 2026 Commiters Softwares. All rights reserved.");
   });
@@ -28,7 +28,7 @@ describe("siteFooterCopy", () => {
   it("lists three footer navigation columns for flagship AI, engineering, and company", () => {
     expect(SITE_FOOTER_COPY.navColumns.map((column) => column.heading)).toEqual([
       "Flagship Solutions & Products",
-      "Full-Lifecycle Engineering Services",
+      "Services we build",
       "Company",
     ]);
     expect(SITE_FOOTER_COPY.navColumns.map((column) => column.id)).toEqual(["flagship", "engineering", "company"]);
@@ -41,8 +41,8 @@ describe("siteFooterCopy", () => {
       "Free Business Utilities",
     ]);
     expect(SITE_FOOTER_ENGINEERING_NAV_LINK_LABELS).toEqual([
-      "Governed AI & Workflow Systems",
-      "Spec-Driven Full-Stack Platforms",
+      "AI & Workflow Systems",
+      "Custom Business Platforms",
       "B2B Web Applications",
       "Automated E-commerce Systems",
       "Rapid SaaS MVP Development",
@@ -77,10 +77,10 @@ describe("siteFooterCopy", () => {
     const audits = SITE_FOOTER_COPY.navColumns[0].links.find((link) => link.label === "AI Operational Audits");
     expect(audits?.kind === "internal" ? audits.to : undefined).toBe(ROUTES.audit);
     expect(SITE_FOOTER_COPY.navColumns[0].links.map((link) => link.label)).not.toContain(
-      "Governed AI & Workflow Systems",
+      "AI & Workflow Systems",
     );
     expect(SITE_FOOTER_COPY.navColumns[0].links.map((link) => link.label)).not.toContain(
-      "Spec-Driven Full-Stack Platforms",
+      "Custom Business Platforms",
     );
     const opsFlow = SITE_FOOTER_COPY.navColumns[0].links.find((link) => link.label === "OpsFlow AI");
     expect(opsFlow?.kind === "internal" ? opsFlow.to : undefined).toBe(ROUTES.opsFlow);
@@ -91,10 +91,10 @@ describe("siteFooterCopy", () => {
     expect(SITE_FOOTER_COPY.navColumns[0].links.map((link) => link.label)).toContain("Prooflyn");
     expect(SITE_FOOTER_COPY.navColumns[0].links.map((link) => link.label)).not.toContain("Custom AI Pipelines");
 
-    const governed = SITE_FOOTER_COPY.navColumns[1].links.find((link) => link.label === "Governed AI & Workflow Systems");
+    const governed = SITE_FOOTER_COPY.navColumns[1].links.find((link) => link.label === "AI & Workflow Systems");
     expect(governed?.kind === "internal" ? governed.to : undefined).toBe(ROUTES.aiSolutions);
     const platforms = SITE_FOOTER_COPY.navColumns[1].links.find(
-      (link) => link.label === "Spec-Driven Full-Stack Platforms",
+      (link) => link.label === "Custom Business Platforms",
     );
     expect(platforms?.kind === "internal" ? platforms.to : undefined).toBe(ROUTES.webApplications);
     const ecommerce = SITE_FOOTER_COPY.navColumns[1].links.find((link) => link.label === "Automated E-commerce Systems");

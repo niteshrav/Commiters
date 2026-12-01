@@ -76,14 +76,14 @@ export const SITEMAP_PAGE_COPY = {
           description: "48-hour diagnostic that maps bottlenecks and ships a working AI prototype.",
         },
         {
-          label: "Governed AI & Workflow Systems",
+          label: "AI & Workflow Systems",
           to: ROUTES.aiSolutions,
-          description: "GST/PAN document parsing, MCP sockets, and portable LLM backends with zero vendor lock-in.",
+          description: "GST and PAN documents turned into records, through a checked AI connection you are not locked into.",
         },
         {
-          label: "Spec-Driven Full-Stack Platforms",
+          label: "Custom Business Platforms",
           to: ROUTES.webApplications,
-          description: "Operational web systems and SaaS portals on Vite, React, Express, and MongoDB.",
+          description: "Business websites and portals on Vite, React, Express, and MongoDB.",
         },
         {
           label: "Workflow & Process Automation",
@@ -98,10 +98,10 @@ export const SITEMAP_PAGE_COPY = {
       description: "Selected builds across web, mobile, AI, and SaaS.",
       icon: "work",
       links: [
-        { label: "Commiters.com", to: ROUTES.commitersCaseStudy, description: "Spec-driven cloud platform architecture." },
-        { label: "AI Summarizer", to: ROUTES.aiSummarizerCaseStudy, description: "Governed document ingestion and LLM pipeline." },
-        { label: "NearDrop MVP", to: ROUTES.neardropCaseStudy, description: "Cloud logistics and real-time field coordination." },
-        { label: "Multi-Role CRM", to: ROUTES.multiRoleCrmCaseStudy, description: "Governed AI CRM with RLS and MCP sockets." },
+        { label: "Commiters.com", to: ROUTES.commitersCaseStudy, description: "The public site, planned in writing and built to stay fast." },
+        { label: "AI Summarizer", to: ROUTES.aiSummarizerCaseStudy, description: "Long documents turned into a short brief, with the AI kept in bounds." },
+        { label: "NearDrop MVP", to: ROUTES.neardropCaseStudy, description: "A first version for field and delivery coordination." },
+        { label: "Multi-Role CRM", to: ROUTES.multiRoleCrmCaseStudy, description: "A CRM where each role only sees what they should, and the AI stays in bounds." },
         { label: "Browse My Vacation", to: ROUTES.browseMyVacationCaseStudy, description: "B2B/B2C travel marketplace on the edge." },
         { label: "ProspectIQ AI", to: ROUTES.prospectIqCaseStudy, description: "Loan prospect intelligence with Google ADK and Gemini." },
         { label: "EcoRoute Intelligence", to: ROUTES.ecoRouteCaseStudy, description: "AI transportation decision intelligence with Google ADK and Gemini." },

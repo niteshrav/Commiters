@@ -2,11 +2,20 @@ import { describe, expect, it } from "vitest";
 import { WORK_CASE_STUDIES } from "./workCaseStudyProjects";
 import { WORK_CASE_STUDY_VISUALS } from "./workCaseStudyVisuals";
 
+function publishesVerifiedWorkflow(study: (typeof WORK_CASE_STUDIES)[number]): boolean {
+  return study.flow.items.some((item) => item.id !== "unpublished");
+}
+
 describe("workCaseStudyVisuals", () => {
-  it("adds a workflow diagram for every published case study", () => {
+  it("adds a workflow diagram only for case studies with a verified workflow", () => {
     for (const study of WORK_CASE_STUDIES) {
-      expect(WORK_CASE_STUDY_VISUALS[study.id]?.pipeline.steps.length, study.id).toBeGreaterThan(1);
-      expect(WORK_CASE_STUDY_VISUALS[study.id]?.table?.rows.length, study.id).toBeGreaterThan(1);
+      const visual = WORK_CASE_STUDY_VISUALS[study.id];
+      if (!publishesVerifiedWorkflow(study)) {
+        expect(visual, study.id).toBeUndefined();
+        continue;
+      }
+      expect(visual?.pipeline.steps.length, study.id).toBeGreaterThan(1);
+      expect(visual?.table?.rows.length, study.id).toBeGreaterThan(1);
     }
     expect(WORK_CASE_STUDY_VISUALS["ecoroute-intelligence"]?.bars?.items.map((item) => item.value)).toEqual([
       "15",

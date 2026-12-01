@@ -273,7 +273,7 @@ export function webApplicationsPageSeo(): PageSeoInput {
     structuredData: {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Spec-Driven Full-Stack Platforms",
+      name: "Custom Business Platforms",
       description: WEB_APPLICATIONS_SEO.description,
       provider: {
         "@type": "Organization",
@@ -294,7 +294,7 @@ export function aiSolutionsPageSeo(): PageSeoInput {
     structuredData: {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Governed AI & Workflow Systems",
+      name: "AI & Workflow Systems",
       description: AI_SOLUTIONS_SEO.description,
       provider: {
         "@type": "Organization",

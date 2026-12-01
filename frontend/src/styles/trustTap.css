@@ -486,10 +486,18 @@
 
 .trusttap-portal-banner {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  text-align: left;
 }
 
 .trusttap-portal-banner-copy {
-  max-width: 36rem;
+  max-width: none;
+  min-width: 0;
+  flex: 1;
 }
 
 .trusttap-portal-banner-title {
@@ -590,6 +598,12 @@
 }
 
 @media (min-width: 768px) {
+  .trusttap-portal-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .trusttap-features-grid,
   .trusttap-benefits-grid,
   .trusttap-preview-grid,

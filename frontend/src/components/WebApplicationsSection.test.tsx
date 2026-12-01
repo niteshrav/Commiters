@@ -50,7 +50,7 @@ describe("WebApplicationsSection", () => {
     expect(screen.getByRole("link", { name: WEB_APPLICATIONS_CTA_LABEL })).toHaveAttribute("href", "#webapp-project");
     expect(screen.getByText(WEB_APPLICATIONS_DISPLAY.floats[0].title)).toBeInTheDocument();
     expect(screen.getByText(WEB_APPLICATIONS_DISPLAY.floats[1].title)).toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: /Spec-Driven Full-Stack Cloud Platforms/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /Custom Business Platforms/i })).not.toBeInTheDocument();
 
     const capabilities = screen.getByTestId("web-applications-capabilities");
     expect(capabilities).toHaveClass("webapp-cards");
@@ -115,7 +115,7 @@ describe("WebApplicationsSection", () => {
     expect(createLead).toHaveBeenCalledWith({
       name: "Nitesh Rav",
       email: "hello@commiters.com",
-      serviceNeeded: "Spec-Driven Full-Stack Platforms",
+      serviceNeeded: "Custom Business Platforms",
       timeline: WEB_APPLICATIONS_FORM.timeline,
       message: expect.stringContaining("Role-based operations platform for field teams."),
     });

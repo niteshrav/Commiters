@@ -185,7 +185,7 @@ export default function DigitalMarketingExperience({ service }: { service: Servi
 
       <section className="svc-detail-section" data-testid="digital-marketing-metrics" aria-labelledby="dm-metrics-title">
         <h2 id="dm-metrics-title" className="svc-detail-section-title">Metrics we track</h2>
-        <p className="dm-lead">Sample view. These charts show the shape of a report. They are not Commiters campaign results.</p>
+        <p className="dm-lead">The numbers we watch with a client.</p>
         <ul className="dm-metrics">
           {DIGITAL_MARKETING_METRICS.map((metric) => (
             <li key={metric}>
@@ -193,7 +193,6 @@ export default function DigitalMarketingExperience({ service }: { service: Servi
                 <i /><i /><i /><i />
               </span>
               <strong>{metric}</strong>
-              <small>Sample</small>
             </li>
           ))}
         </ul>

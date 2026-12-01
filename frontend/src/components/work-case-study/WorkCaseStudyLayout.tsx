@@ -297,6 +297,7 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
         </div>
       </section>
 
+      {study.flow.items.length > 0 ? (
       <section className="wcs-section" id="wcs-workflow" data-testid="work-case-study-workflow">
         <div className="wcs-wrap">
           <div className="wcs-kicker">{study.flow.kicker}</div>
@@ -335,9 +336,11 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
           ) : null}
         </div>
       </section>
+      ) : null}
 
       <WorkCaseStudyVisuals studyId={study.id} />
 
+      {study.stack.items.length > 0 ? (
       <section className="wcs-section soft" id="wcs-stack" data-testid="work-case-study-stack">
         <div className="wcs-wrap">
           <div className="wcs-kicker">{study.stack.kicker}</div>
@@ -364,16 +367,20 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
           {activeStack ? (
             <div className="wcs-arch-detail" aria-live="polite">
               <p className="wcs-kicker">{activeStack.group}</p>
-              <p>
-                <strong>{activeStack.title}</strong>
-              </p>
+              {activeStack.title !== activeStack.group ? (
+                <p>
+                  <strong>{activeStack.title}</strong>
+                </p>
+              ) : null}
               {activeStack.body ? <p>{activeStack.body}</p> : null}
             </div>
           ) : null}
           {study.stack.note ? <p className="wcs-note">{study.stack.note}</p> : null}
         </div>
       </section>
+      ) : null}
 
+      {study.outcome.items.length > 0 ? (
       <section className="wcs-section" id="wcs-outcomes" data-testid="work-case-study-outcomes">
         <div className="wcs-wrap">
           <div className="wcs-kicker">{study.outcome.kicker}</div>
@@ -391,6 +398,7 @@ export default function WorkCaseStudyLayout({ study }: { study: WorkCaseStudy })
           </div>
         </div>
       </section>
+      ) : null}
 
       {study.liveDemo ? (
         <section className="wcs-section soft" data-testid="work-case-study-live">

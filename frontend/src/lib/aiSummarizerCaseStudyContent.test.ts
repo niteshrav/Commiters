@@ -16,8 +16,8 @@ describe("aiSummarizerCaseStudyContent", () => {
   it("matches the governed ingestion introduction copy and hero asset", () => {
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.documentTitle).toBe("AI Summarizer Case Study");
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.kicker).toBe("CASE STUDY");
-    expect(AI_SUMMARIZER_CASE_STUDY_COPY.title).toBe("Enterprise Document Ingestion & Governed LLM Pipeline");
-    expect(AI_SUMMARIZER_CASE_STUDY_COPY.description).toMatch(/MCP sockets/);
+    expect(AI_SUMMARIZER_CASE_STUDY_COPY.title).toBe("Long documents, turned into a short brief");
+    expect(AI_SUMMARIZER_CASE_STUDY_COPY.description).toMatch(/checked connection/);
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.tags).toEqual(["Document AI", "MCP", "Google Cloud"]);
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.metadata.timeline.value).toBe("4 Weeks");
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.metadata.industry.value).toBe("Enterprise AI");
@@ -34,17 +34,17 @@ describe("aiSummarizerCaseStudyContent", () => {
   });
 
   it("matches the bordered core architecture and tech stack copy", () => {
-    expect(AI_SUMMARIZER_CASE_STUDY_COPY.architecture.heading).toBe("Core Architecture");
+    expect(AI_SUMMARIZER_CASE_STUDY_COPY.architecture.heading).toBe("How the work is done");
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.architecture.cards.map((card) => card.title)).toEqual([
-      "Ingestion & Processing",
-      "Governance & Security",
-      "Optimization",
+      "Reading the documents",
+      "Kept inside the rules",
+      "Fast, and the same shape every time",
     ]);
-    expect(AI_SUMMARIZER_CASE_STUDY_COPY.techStack.heading).toBe("Tech Stack");
+    expect(AI_SUMMARIZER_CASE_STUDY_COPY.techStack.heading).toBe("Tools behind it");
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.techStack.items).toHaveLength(4);
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.techStack.items.map((item) => item.title)).toEqual([
       "Python 3.11",
-      "MCP Protocol",
+      "Checked connection (MCP)",
       "Google Cloud Run / Vertex AI",
       "Pydantic / FastAPI",
     ]);
@@ -55,12 +55,12 @@ describe("aiSummarizerCaseStudyContent", () => {
   });
 
   it("matches the execution strategy copy and pipeline CTA", () => {
-    expect(AI_SUMMARIZER_CASE_STUDY_COPY.execution.heading).toBe("Execution Strategy");
+    expect(AI_SUMMARIZER_CASE_STUDY_COPY.execution.heading).toBe("How a document moves through");
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.execution.items).toHaveLength(3);
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.execution.items.map((item) => item.title)).toEqual([
-      "Streaming Ingestion",
-      "Policy-Gated Invocation",
-      "Schema Validation",
+      "Read the file in order",
+      "Ask only through the allowed connection",
+      "Check the answer against the document",
     ]);
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.bottomCta.primaryLabel).toBe("View Full Case Study");
     expect(AI_SUMMARIZER_CASE_STUDY_COPY.bottomCta.title).toBe("Turning documents into trusted intelligence");

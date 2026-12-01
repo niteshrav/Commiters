@@ -17,15 +17,15 @@ export type CommitersCaseStudyStackItem = TechLogoDef & {
 export const COMMITERS_CASE_STUDY_COPY = {
   documentTitle: "Commiters Case Study",
   kicker: "TECHNICAL CASE STUDY",
-  title: "Commiters.com — Spec-Driven Cloud Platform",
+  title: "Commiters.com — the public website",
   subtitle:
-    "A zero-latency cloud web platform built with strict component isolation and optimized performance.",
+    "A fast public website, built as its own product, with each part kept separate.",
   overview: {
     heading: "Project Overview",
-    body: "The challenge was to engineer a spec-driven cloud web platform that mirrors Commiters governance standards. We eschewed template-based solutions in favor of a custom-built React ecosystem with rigid component isolation, type-safe persistence, and zero ambient authority across every surface.",
+    body: "The public site had to show the same care we expect in client work. We did not use a template. It is a custom React site. Each part stays separate, the data is checked as it is saved, and people only reach what they are allowed to reach.",
     objective: {
       label: "OBJECTIVE",
-      body: "Develop a zero-latency showcase that communicates technical authority through spec-driven UI patterns and governed delivery.",
+      body: "A fast site that shows the work clearly, from a written plan the team can stand behind.",
     },
     outcome: {
       label: "OUTCOME",
@@ -48,17 +48,17 @@ export const COMMITERS_CASE_STUDY_COPY = {
       {
         id: "frontend",
         title: "Frontend Engineering",
-        body: "Atomic components with Tailwind CSS, powered by Vite and Next.js.",
+        body: "Reusable pieces of the interface, styled with Tailwind CSS and delivered with Vite and Next.js.",
       },
       {
         id: "infrastructure",
         title: "Cloud Architecture",
-        body: "Type-safe persistence with PostgreSQL (RLS) on edge nodes.",
+        body: "Records are checked as they are saved in PostgreSQL, and each person only sees what they are allowed to see.",
       },
       {
         id: "seo",
         title: "Security & Governance",
-        body: "Compliant with Commiters standards, with zero ambient authority.",
+        body: "It follows the Commiters standard: people and software only reach what they are allowed to reach.",
       },
     ],
   },
@@ -66,25 +66,25 @@ export const COMMITERS_CASE_STUDY_COPY = {
     {
       id: "performance",
       title: "High Performance",
-      body: "Sub-second page loads, <150ms TTFB, and optimized Core Web Vitals for superior user retention.",
+      body: "Pages load in under a second, and the first response arrives in under 150ms.",
       icon: "performance",
     },
     {
       id: "seo",
-      title: "Spec-Driven Delivery",
-      body: "Structured schemas, automated metadata, and server-side rendering for perfect indexability.",
+      title: "Easy for search to read",
+      body: "Page structure, titles, and descriptions are written so search engines can read the site.",
       icon: "seo",
     },
     {
       id: "minimalist",
-      title: "Governed Surfaces",
-      body: "Focus-driven layout with zero ambient authority and a design system that reduces cognitive load.",
+      title: "A calm, controlled layout",
+      body: "A simple layout, and people only reach what they are allowed to reach.",
       icon: "minimalist",
     },
   ] satisfies CommitersCaseStudyHighlight[],
   bottomCta: {
     title: "Ready to build your next breakthrough?",
-    subtext: "Book a 48-hour AI Operational Audit to map bottlenecks and leave with a spec-driven architecture blueprint.",
+    subtext: "Book a 48-hour audit. We map where time is lost and leave you with a written plan.",
     primaryLabel: "Book Operational Audit",
     primaryTo: AI_OPERATIONAL_AUDIT_BOOKING_HREF,
     secondaryLabel: "Try OpsFlow AI",

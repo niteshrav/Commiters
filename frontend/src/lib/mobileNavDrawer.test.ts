@@ -23,7 +23,6 @@ describe("mobileNavDrawer", () => {
       "Services",
       "Work",
       "About",
-      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
       "Contact",
@@ -32,11 +31,11 @@ describe("mobileNavDrawer", () => {
     expect(MOBILE_NAV_SERVICE_SECTIONS.map((section) => ({ label: section.label, links: section.links.map((link) => link.label) }))).toEqual([
       {
         label: "AI & DATA SYSTEMS",
-        links: ["AI Operational Audits", "Governed AI & Workflow Systems", "Data Engineering"],
+        links: ["AI Operational Audits", "AI & Workflow Systems", "Data Engineering"],
       },
       {
         label: "ENGINEERING & PLATFORMS",
-        links: ["Spec-Driven Full-Stack Platforms", "High-Performance Web & Mobile Apps", "WordPress Development"],
+        links: ["Custom Business Platforms", "High-Performance Web & Mobile Apps", "WordPress Development"],
       },
       {
         label: "OPERATIONS & GROWTH",
@@ -47,27 +46,27 @@ describe("mobileNavDrawer", () => {
       {
         label: "AI Operational Audits",
         to: ROUTES.audit,
-        description: "48-hour workflow diagnostics, bottleneck elimination, and live automation blueprints.",
+        description: "A 48-hour look at where the team loses time, and a practical plan for what to automate.",
       },
       {
-        label: "Governed AI & Workflow Systems",
+        label: "AI & Workflow Systems",
         to: ROUTES.aiSolutionsShort,
-        description: "Custom pipelines, policy gateways, and enterprise AI workflows.",
+        description: "AI for repeated document and office work, with a person still able to approve.",
       },
       {
         label: "Data Engineering",
         to: ROUTES.dataEngineering,
-        description: "Pipelines, warehouses, integration, and analytics-ready data infrastructure.",
+        description: "Bring scattered records into one place the team can report on.",
       },
       {
-        label: "Spec-Driven Full-Stack Platforms",
+        label: "Custom Business Platforms",
         to: ROUTES.webApplicationsShort,
-        description: "Scalable web apps, cloud portals, and spec-driven SaaS architecture.",
+        description: "Web apps and portals your team uses every day, agreed in a written plan first.",
       },
       {
         label: "High-Performance Web & Mobile Apps",
         to: `${ROUTES.services}#engineering-capabilities`,
-        description: "Custom B2B web applications, mobile platforms, and SaaS MVPs.",
+        description: "Websites, mobile apps, and a first working version of a product.",
       },
       {
         label: "WordPress Development",
@@ -82,12 +81,12 @@ describe("mobileNavDrawer", () => {
       {
         label: "Digital Marketing",
         to: ROUTES.digitalMarketing,
-        description: "SEO, CRO, paid acquisition, and CRM systems for qualified pipeline.",
+        description: "Search, ads, and follow-up that bring people ready to enquire.",
       },
       {
         label: "Automation & Integration Tools",
         to: `${ROUTES.services}#engineering-capabilities`,
-        description: "API integrations, document processing, and operational workflow tools.",
+        description: "Connections to your other tools, document handling, and everyday workflows.",
       },
       {
         label: "Industry solutions",

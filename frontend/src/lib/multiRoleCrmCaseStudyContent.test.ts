@@ -34,15 +34,15 @@ describe("multiRoleCrmCaseStudyContent", () => {
 
   it("matches the vision and tech stack mosaic copy", () => {
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.vision.heading).toBe("The Vision");
-    expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.vision.body).toMatch(/LLM and RAG/i);
-    expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.vision.body).toMatch(/Row-Level Security/);
+    expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.vision.body).toMatch(/only their own records/i);
+    expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.vision.body).toMatch(/answers from those records/i);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.techStack.heading).toBe("TECH STACK");
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.techStack.items).toHaveLength(4);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.techStack.items.map((item) => item.alt)).toEqual([
       "React",
-      "PostgreSQL (RLS)",
+      "PostgreSQL",
       "Node.js",
-      "MCP Sockets",
+      "Checked AI connection",
     ]);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.techStack.items.map((item) => item.role)).toEqual([
       "Frontend",
@@ -55,7 +55,7 @@ describe("multiRoleCrmCaseStudyContent", () => {
 
   it("matches the architectural excellence feature grid copy", () => {
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.architecture.heading).toBe("Architectural Excellence");
-    expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.architecture.description).toMatch(/zero ambient authority/i);
+    expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.architecture.description).toMatch(/allowed to reach/i);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.architecture.indicators.map((item) => item.icon)).toEqual([
       "shield",
       "gauge",
@@ -63,9 +63,9 @@ describe("multiRoleCrmCaseStudyContent", () => {
     expect("features" in MULTI_ROLE_CRM_CASE_STUDY_COPY).toBe(false);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.architecture.features).toHaveLength(4);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.architecture.features.map((item) => item.title)).toEqual([
-      "Multi-Role RBAC & RLS",
-      "Policy-Gated RAG Engine",
-      "Real-Time WebSockets",
+      "Each role sees only their records",
+      "Answers from your own records",
+      "Updates show up as they happen",
       "Smart Analytics",
     ]);
     expect(MULTI_ROLE_CRM_CASE_STUDY_COPY.bottomCta.primaryLabel).toBe("View Full Case Study");

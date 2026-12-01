@@ -14,7 +14,7 @@ describe("contactPageContent", () => {
     expect(STITCH_COPY.contact.projectTypeLabel).toBe("Project Type");
     expect(STITCH_COPY.contact.messageLabel).toBe("Brief Project Summary");
     expect(STITCH_COPY.contact.messagePlaceholder).toBe(
-      "How can we help you solve your engineering challenges?",
+      "What should this website, software, or AI help your team do?",
     );
     expect(STITCH_COPY.contact.submitButton).toBe("Submit Inquiry");
   });

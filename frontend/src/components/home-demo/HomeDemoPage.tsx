@@ -35,9 +35,9 @@ export default function HomeDemoPage() {
             </h1>
             <p>{copy.hero.lead}</p>
             <div className="heroactions" data-testid="home-demo-hero-actions">
-              <a className="btn" href={copy.hero.primaryHref}>
-                {copy.hero.primaryCta} <span>↗</span>
-              </a>
+              <Link className="btn" to={copy.hero.primaryHref}>
+                {copy.hero.primaryCta} <span aria-hidden="true">↗</span>
+              </Link>
               <a className="btn secondary" href={copy.hero.secondaryHref}>
                 {copy.hero.secondaryCta}
               </a>

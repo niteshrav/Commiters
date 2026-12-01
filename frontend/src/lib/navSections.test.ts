@@ -44,7 +44,6 @@ describe("navSections", () => {
       "Services",
       "Work",
       "About",
-      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
     ]);
@@ -52,7 +51,6 @@ describe("navSections", () => {
       ROUTES.services,
       ROUTES.caseStudies,
       ROUTES.about,
-      ROUTES.projectReadiness,
       ROUTES.trustTap,
       ROUTES.opsFlow,
     ]);
@@ -73,12 +71,12 @@ describe("navSections", () => {
       {
         id: "ai-data-systems",
         label: "AI & DATA SYSTEMS",
-        links: ["AI Operational Audits", "Governed AI & Workflow Systems", "Data Engineering"],
+        links: ["AI Operational Audits", "AI & Workflow Systems", "Data Engineering"],
       },
       {
         id: "engineering-platforms",
         label: "ENGINEERING & PLATFORMS",
-        links: ["Spec-Driven Full-Stack Platforms", "High-Performance Web & Mobile Apps", "WordPress Development"],
+        links: ["Custom Business Platforms", "High-Performance Web & Mobile Apps", "WordPress Development"],
       },
       {
         id: "operations-growth",
@@ -89,35 +87,35 @@ describe("navSections", () => {
     expect(SERVICE_MEGA_CARDS.map((card) => ({ label: card.label, description: card.description, to: card.to, icon: card.icon, badge: card.badge }))).toEqual([
       {
         label: "AI Operational Audits",
-        description: "48-hour workflow diagnostics, bottleneck elimination, and live automation blueprints.",
+        description: "A 48-hour look at where the team loses time, and a practical plan for what to automate.",
         to: ROUTES.audit,
         icon: "document",
         badge: "48-HOUR DIAGNOSTIC",
       },
       {
-        label: "Governed AI & Workflow Systems",
-        description: "Custom pipelines, policy gateways, and enterprise AI workflows.",
+        label: "AI & Workflow Systems",
+        description: "AI for repeated document and office work, with a person still able to approve.",
         to: ROUTES.aiSolutionsShort,
         icon: "shield",
         badge: undefined,
       },
       {
         label: "Data Engineering",
-        description: "Pipelines, warehouses, integration, and analytics-ready data infrastructure.",
+        description: "Bring scattered records into one place the team can report on.",
         to: ROUTES.dataEngineering,
         icon: "database",
         badge: undefined,
       },
       {
-        label: "Spec-Driven Full-Stack Platforms",
-        description: "Scalable web apps, cloud portals, and spec-driven SaaS architecture.",
+        label: "Custom Business Platforms",
+        description: "Web apps and portals your team uses every day, agreed in a written plan first.",
         to: ROUTES.webApplicationsShort,
         icon: "layers",
         badge: undefined,
       },
       {
         label: "High-Performance Web & Mobile Apps",
-        description: "Custom B2B web applications, mobile platforms, and SaaS MVPs.",
+        description: "Websites, mobile apps, and a first working version of a product.",
         to: `${ROUTES.services}#engineering-capabilities`,
         icon: "rocket",
         badge: undefined,
@@ -138,14 +136,14 @@ describe("navSections", () => {
       },
       {
         label: "Digital Marketing",
-        description: "SEO, CRO, paid acquisition, and CRM systems for qualified pipeline.",
+        description: "Search, ads, and follow-up that bring people ready to enquire.",
         to: ROUTES.digitalMarketing,
         icon: "chart",
         badge: undefined,
       },
       {
         label: "Automation & Integration Tools",
-        description: "API integrations, document processing, and operational workflow tools.",
+        description: "Connections to your other tools, document handling, and everyday workflows.",
         to: `${ROUTES.services}#engineering-capabilities`,
         icon: "workflow",
         badge: undefined,
@@ -160,7 +158,7 @@ describe("navSections", () => {
     ]);
     expect(SERVICE_MEGA_CARDS).toEqual(SERVICE_NAV_GROUPS.flatMap((group) => group.links));
     expect(SERVICE_MEGA_CARDS.some((card) => /trusttap|opsflow/i.test(card.label) || /trusttap|opsflow/i.test(card.to))).toBe(false);
-    expect(NAV_DROPDOWN_CONFIGS).toHaveLength(6);
+    expect(NAV_DROPDOWN_CONFIGS).toHaveLength(5);
     expect(NAV_DROPDOWN_CONFIGS.find((config) => config.id === "services")?.columns).toBe(3);
     expect(NAV_DROPDOWN_CONFIGS.find((config) => config.id === "services")?.groups).toEqual(SERVICE_NAV_GROUPS);
     expect(NAV_DROPDOWN_CONFIGS.find((config) => config.id === "about")?.columns).toBe(2);
@@ -229,9 +227,9 @@ describe("navSections", () => {
   it("lists dropdown section links from every header mega-menu", () => {
     expect(MENU_SECTION_LINKS.map((link) => link.label)).toEqual([
       "AI Operational Audits",
-      "Governed AI & Workflow Systems",
+      "AI & Workflow Systems",
       "Data Engineering",
-      "Spec-Driven Full-Stack Platforms",
+      "Custom Business Platforms",
       "High-Performance Web & Mobile Apps",
       "WordPress Development",
       "Insurance Operations",
@@ -244,8 +242,6 @@ describe("navSections", () => {
       "Vision & Philosophy",
       "What We Stand For",
       "From Idea to Production",
-      "Project Readiness Checker",
-      "Talk to the team",
       "Product Overview",
       "Merchant Intelligence",
       "How It Works",
@@ -261,7 +257,7 @@ describe("navSections", () => {
 
   it("builds desktop dropdown configs from primary nav items", () => {
     const configs = resolveNavDropdownConfigs();
-    expect(configs.map((config) => config.label)).toEqual(["Services", "Work", "About", "Start a Project", "Prooflyn", "OpsFlow AI"]);
+    expect(configs.map((config) => config.label)).toEqual(["Services", "Work", "About", "Prooflyn", "OpsFlow AI"]);
     expect(configs.find((config) => config.id === "about")?.links.map((link) => ({ label: link.label, to: link.to }))).toEqual([
       { label: "The Studio", to: `${ROUTES.about}#the-studio` },
       { label: "Vision & Philosophy", to: `${ROUTES.about}#governed-engineering` },
@@ -330,9 +326,9 @@ describe("navSections", () => {
     ]);
     expect(configs.find((config) => config.id === "services")?.links.map((link) => ({ label: link.label, to: link.to }))).toEqual([
       { label: "AI Operational Audits", to: ROUTES.audit },
-      { label: "Governed AI & Workflow Systems", to: ROUTES.aiSolutionsShort },
+      { label: "AI & Workflow Systems", to: ROUTES.aiSolutionsShort },
       { label: "Data Engineering", to: ROUTES.dataEngineering },
-      { label: "Spec-Driven Full-Stack Platforms", to: ROUTES.webApplicationsShort },
+      { label: "Custom Business Platforms", to: ROUTES.webApplicationsShort },
       { label: "High-Performance Web & Mobile Apps", to: `${ROUTES.services}#engineering-capabilities` },
       { label: "WordPress Development", to: "/services/wordpress-development" },
       { label: "Insurance Operations", to: ROUTES.insurance },
@@ -353,7 +349,6 @@ describe("navSections", () => {
       "Services",
       "Work",
       "About",
-      "Start a Project",
       "Prooflyn",
       "OpsFlow AI",
     ]);
@@ -362,7 +357,6 @@ describe("navSections", () => {
       "services",
       "work",
       "about",
-      "start",
       "trusttap",
       "opsflow",
     ]);
@@ -401,7 +395,7 @@ describe("navSections", () => {
   it("partitions desktop header links into the conversion bar", () => {
     const groups = partitionHeaderNavItems(PRIMARY_NAV_ITEMS);
 
-    expect(groups.bar.map((item) => item.label)).toEqual(["Services", "Work", "About", "Start a Project", "Prooflyn", "OpsFlow AI"]);
+    expect(groups.bar.map((item) => item.label)).toEqual(["Services", "Work", "About", "Prooflyn", "OpsFlow AI"]);
     expect(groups.more.map((item) => item.label)).toEqual([]);
     expect(groups.mobile.map((item) => item.label)).toEqual(PRIMARY_NAV_ITEMS.map((item) => item.label));
   });

@@ -6,19 +6,19 @@ export const SERVICES_OVERVIEW_PRODUCTS_ANCHOR = "services-overview-products" as
 export const SERVICES_OVERVIEW_OFFERINGS_ANCHOR = "flagship-solutions" as const;
 
 export const SERVICES_OVERVIEW_SEO = {
-  title: "Enterprise AI Products & Cloud-Native Web Systems",
+  title: "Websites, software, and AI for your business",
   description:
-    "Enterprise AI products and cloud platforms—governed MCP integrations, zero ambient authority, and spec-driven software development.",
+    "We build the website, the software, and the AI your team uses. The plan is agreed first. People only see what they are allowed to see.",
   keywords:
     "enterprise AI products, cloud-native web systems, AI operational audit, governed AI, spec-driven platforms, MCP, OpsFlow AI, Prooflyn, Synapse, Terminal, Commiters services",
   path: ROUTES.services,
 } as const;
 
 export const SERVICES_OVERVIEW_HERO = {
-  kicker: "ENTERPRISE AI & CLOUD SYSTEMS",
-  title: "Enterprise AI Products & Cloud-Native Web Systems",
+  kicker: "WEBSITES, SOFTWARE, AND AI",
+  title: "Websites, software, and AI for your business",
   subtitle:
-    "Enterprise AI products and cloud platforms—governed MCP integrations, zero ambient authority, and spec-driven software development.",
+    "We build the website, the software, and the AI your team uses. The plan is agreed first. People only see what they are allowed to see.",
   productsCtaLabel: "Explore AI Products",
   productsCtaTo: `${ROUTES.services}#${SERVICES_OVERVIEW_OFFERINGS_ANCHOR}`,
   auditCtaLabel: "Book Operational Audit",
@@ -42,7 +42,7 @@ export const SERVICES_OVERVIEW_OFFERINGS: readonly ServicesOverviewOffering[] = 
     id: "ai-operational-audits",
     title: "AI Operational Audits",
     description:
-      "48-hour workflow diagnostics, spreadsheet bottleneck elimination, and live working cloud automation blueprints.",
+      "In 48 hours we look at where the team loses time, and leave you with a practical plan for what to automate.",
     tag: "48-HOUR ENGAGEMENT",
     ctaLabel: "View Audit Details",
     to: ROUTES.audit,
@@ -50,18 +50,18 @@ export const SERVICES_OVERVIEW_OFFERINGS: readonly ServicesOverviewOffering[] = 
   },
   {
     id: "governed-ai-workflow-systems",
-    title: "Governed AI & Workflow Systems",
+    title: "AI & Workflow Systems",
     description:
-      "Enterprise-grade document parsing, GST/PAN bills, LLM integrations, and zero-vendor-lockin automated workflows.",
+      "We read invoices and business documents, including GST bills, and turn repeated work into steps a person can still approve. You are not locked to one AI vendor.",
     tag: "CUSTOM BUILD",
     ctaLabel: "View System Services",
     to: ROUTES.aiSolutionsShort,
   },
   {
     id: "spec-driven-full-stack-platforms",
-    title: "Spec-Driven Full-Stack Platforms",
+    title: "Custom Business Platforms",
     description:
-      "Scalable operational portals, SaaS systems, and custom web apps built on Vite, Express, React, and PostgreSQL/MongoDB.",
+      "Portals, online products, and web apps your team uses every day, built with Vite, React, and a database your records can live in.",
     tag: "ENGINEERING PILLAR",
     ctaLabel: "View Platform Services",
     to: ROUTES.webApplicationsShort,
@@ -75,31 +75,31 @@ export type ServicesOverviewStandard = {
 };
 
 export const SERVICES_OVERVIEW_STANDARDS_TITLE =
-  "THE COMMITERS WAY: ENGINEERING & GOVERNANCE STANDARDS" as const;
+  "How we keep the work safe" as const;
 export const SERVICES_OVERVIEW_STANDARDS_SUBTITLE =
-  "Every application and AI pipeline we deliver is built on a secure, policy-gated architecture." as const;
+  "Every system we deliver checks an important action before it is allowed to go through." as const;
 
 export const SERVICES_OVERVIEW_STANDARDS_BANNER = {
   id: "human-in-the-loop-vibe-diff",
-  title: "Human-in-the-Loop ('Vibe Diff')",
-  body: "High-stakes operations require explicit user confirmation before database commit.",
+  title: "A person still approves the important step",
+  body: "When the action matters, someone on your team confirms it before it is saved.",
 } as const;
 
 export const SERVICES_OVERVIEW_STANDARDS: readonly ServicesOverviewStandard[] = [
   {
     id: "governed-mcp-integration",
-    title: "Governed MCP Integration",
-    body: "Models connect to data via Model Context Protocol (MCP) sockets rather than direct DB access.",
+    title: "A checked link between AI and your data",
+    body: "The AI reaches your records through a controlled connection. It does not open the database on its own.",
   },
   {
     id: "two-tier-policy-gateways",
-    title: "Two-Tier Policy Gateways",
-    body: "API calls pass deterministic RBAC checks and semantic input validation before execution.",
+    title: "Two checks before anything important runs",
+    body: "We check who is asking, and whether the request makes sense, before it is allowed.",
   },
   {
     id: "zero-ambient-authority-rls",
-    title: "Zero Ambient Authority & RLS",
-    body: "AI actions inherit user session permissions, enforcing Row-Level Security (RLS) at the DB level.",
+    title: "People only see their own records",
+    body: "The AI can only do what that signed-in person is already allowed to do.",
   },
   SERVICES_OVERVIEW_STANDARDS_BANNER,
 ] as const;
@@ -118,17 +118,17 @@ export type ServicesOverviewCapability = {
 };
 
 export const SERVICES_OVERVIEW_CAPABILITIES_ANCHOR = "engineering-capabilities" as const;
-export const SERVICES_OVERVIEW_CAPABILITIES_TITLE = "Full-Lifecycle Software Engineering Capabilities" as const;
+export const SERVICES_OVERVIEW_CAPABILITIES_TITLE = "What we can build with you" as const;
 export const SERVICES_OVERVIEW_CAPABILITIES_SUBTEXT =
-  "Comprehensive software development backed by automated workflows and cloud-native architecture." as const;
+  "Websites, software, and AI, from the first plan through to something the team can run." as const;
 
 export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability[] = [
   {
     id: "web-engineering",
-    title: "High-Performance Web Platforms",
-    badge: "Web Engineering",
+    title: "Business websites and portals",
+    badge: "Websites",
     subtext:
-      "Modern web portals, custom dashboards, and high-converting marketing sites built on Vite, React, Node, and Tailwind CSS.",
+      "Websites, portals, and dashboards your team and your customers use, built with Vite, React, Node, and Tailwind CSS.",
     bullets: ["Modern web portals", "Custom dashboards", "High-converting marketing sites on Vite, React, Node, and Tailwind CSS"],
     icon: "web",
     to: buildServiceDetailPath("website-development"),
@@ -136,9 +136,9 @@ export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability
   },
   {
     id: "ecommerce",
-    title: "Automated E-commerce Systems",
-    badge: "E-Commerce & Portals",
-    subtext: "Custom storefronts, automated inventory sync, GST invoice pipelines, and secure payment gateway integrations.",
+    title: "Online stores",
+    badge: "Stores",
+    subtext: "Online stores, stock that stays in step, GST invoices, and a safe way to take payment.",
     bullets: [
       "Custom storefronts",
       "Automated inventory sync",
@@ -151,9 +151,9 @@ export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability
   },
   {
     id: "saas-mvp",
-    title: "Rapid SaaS MVP Development",
-    badge: "SaaS & MVPs",
-    subtext: "Fast 4-week founder-led MVP launches with production-ready database architecture, auth, and automated billing.",
+    title: "A first version of your product",
+    badge: "First version",
+    subtext: "A first working version in about four weeks, with sign-in, billing, and a database ready for real use.",
     bullets: [
       "4-week founder-led MVP launches",
       "Production-ready database architecture",
@@ -165,9 +165,9 @@ export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability
   },
   {
     id: "mobile",
-    title: "Cross-Platform Mobile Applications",
-    badge: "Mobile Engineering",
-    subtext: "Field workforce tracking apps, customer loyalty portals, and offline-first mobile tools built for iOS and Android.",
+    title: "Mobile apps",
+    badge: "Mobile",
+    subtext: "iPhone and Android apps for field teams and customers, including ones that still work when the connection drops.",
     bullets: ["Field workforce tracking apps", "Customer loyalty portals", "Offline-first mobile tools for iOS and Android"],
     icon: "mobile",
     to: buildServiceDetailPath("mobile-app-development"),
@@ -206,9 +206,9 @@ export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    badge: "Pipeline Growth",
+    badge: "Growth",
     subtext:
-      "SEO, CRO, paid acquisition, and CRM automation built for qualified leads—not vanity metrics.",
+      "Search, ads, and follow-up that bring people who are ready to enquire.",
     bullets: [
       "SEO and local visibility systems",
       "Conversion funnels and paid acquisition",
@@ -221,9 +221,9 @@ export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability
   {
     id: "data-engineering",
     title: "Data Engineering",
-    badge: "Pipelines & Warehouses",
+    badge: "Reports",
     subtext:
-      "Pipelines, warehousing, integration, governance, and analytics-ready infrastructure for teams that need one reliable data model.",
+      "Bring scattered records into one place the team can report on.",
     bullets: [
       "ETL and ELT pipeline development",
       "Cloud warehousing and integration",
@@ -279,8 +279,8 @@ export const SERVICES_OVERVIEW_PRODUCTS: readonly ServicesOverviewProduct[] = [
 
 export const SERVICES_OVERVIEW_INQUIRY_INTERESTS = [
   "AI Operational Audit (48-Hour Blueprint)",
-  "Governed AI & Workflow Systems",
-  "Spec-Driven Full-Stack Platforms",
+  "AI & Workflow Systems",
+  "Custom Business Platforms",
   "Custom Cloud Enterprise Software / Utilities",
 ] as const;
 
@@ -288,7 +288,7 @@ export type ServicesOverviewInquiryInterest = (typeof SERVICES_OVERVIEW_INQUIRY_
 
 export const SERVICES_OVERVIEW_INQUIRY = {
   title: "Request a scoping conversation",
-  subtext: "Tell us whether you need a 48-hour AI Operational Audit, governed AI workflows, or a spec-driven platform.",
+  subtext: "Tell us whether you need a 48-hour look at the work, AI for a repeated task, or a custom platform.",
   nameLabel: "Name",
   namePlaceholder: "Your name",
   emailLabel: "Work Email",
@@ -304,7 +304,7 @@ export const SERVICES_OVERVIEW_INQUIRY = {
 export const SERVICES_OVERVIEW_INDUSTRIES_ANCHOR = "industry-solutions" as const;
 export const SERVICES_OVERVIEW_INDUSTRIES_TITLE = "Industry-Based Solutions" as const;
 export const SERVICES_OVERVIEW_INDUSTRIES_SUBTEXT =
-  "By industry. The section above stays organized by service. Published work is linked where it exists. Every other engagement is scoped in conversation." as const;
+  "The same services, grouped by the industries we work with." as const;
 
 export type ServicesIndustryLink = {
   label: string;
@@ -323,7 +323,7 @@ export const SERVICES_OVERVIEW_INDUSTRIES: readonly ServicesIndustry[] = [
     id: "education",
     title: "Education",
     summary:
-      "Campus sites, learner portals, and workflow tools are scoped from the existing web and platform services. A confirmed education case study is not published on this page.",
+      "Campus sites, learner portals, and the workflow tools a school or training team uses every day.",
     links: [
       { label: "Web platforms", to: buildServiceDetailPath("website-development") },
       { label: "Full-stack platforms", to: ROUTES.webApplicationsShort },
@@ -333,7 +333,7 @@ export const SERVICES_OVERVIEW_INDUSTRIES: readonly ServicesIndustry[] = [
     id: "healthcare",
     title: "Healthcare",
     summary:
-      "Service pages, appointment forms, and tracked enquiries, as described for healthcare on the digital marketing page. A confirmed clinical product study is not published here.",
+      "Service pages, appointment forms, and a clear path from a visit to an enquiry.",
     links: [
       { label: "Digital marketing", to: ROUTES.digitalMarketing },
       { label: "Web platforms", to: buildServiceDetailPath("website-development") },
@@ -360,7 +360,7 @@ export const SERVICES_OVERVIEW_INDUSTRIES: readonly ServicesIndustry[] = [
   {
     id: "travel",
     title: "Travel",
-    summary: "Published travel work includes BrowseMyVacation, a curated B2C/B2B platform for packages and quote requests.",
+    summary: "BrowseMyVacation, a curated platform for travel packages and quote requests.",
     links: [
       { label: "BrowseMyVacation", to: ROUTES.browseMyVacationCaseStudy },
       { label: "Web platforms", to: buildServiceDetailPath("website-development") },
@@ -370,7 +370,7 @@ export const SERVICES_OVERVIEW_INDUSTRIES: readonly ServicesIndustry[] = [
     id: "other-industries",
     title: "Other industries",
     summary:
-      "Insurance operations, data engineering, WordPress, and custom workflow systems stay available when the industry is not listed above.",
+      "Insurance operations, reports, WordPress sites, and custom workflow systems.",
     links: [
       { label: "All services", to: `${ROUTES.services}#${SERVICES_OVERVIEW_CAPABILITIES_ANCHOR}` },
       { label: "Contact", to: ROUTES.contact },

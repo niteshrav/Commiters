@@ -214,7 +214,7 @@ const KNOWLEDGE: readonly KnowledgeEntry[] = [
   {
     id: "website",
     answer:
-      "A Commiters website engagement starts from the brief: information architecture, UI, frontend and backend, data storage, authentication when needed, APIs, testing, and deployment. Published web platforms use Vite, React, Node, Tailwind CSS, Express, and PostgreSQL or MongoDB. We do not quote a fee or a fixed launch date in chat. Share the pages you need at /contact.",
+      "A Commiters website starts from what the business needs it to do: the pages, the look, the forms, who can sign in, and where an enquiry is stored. Published sites use Vite, React, Node, Tailwind CSS, Express, and PostgreSQL or MongoDB. We do not quote a fee or a fixed launch date in chat. Share the pages you need at /contact.",
     keywords: ["website", "websites", "ecommerce", "frontend", "backend", "authentication", "deployment", "maintenance", "database", "api", "apis", "design"],
   },
   {

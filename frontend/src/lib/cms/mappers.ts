@@ -368,7 +368,7 @@ export function resolveFooter(
     },
     {
       id: "engineering",
-      heading: "Full-Lifecycle Engineering Services",
+      heading: "Services we build",
       links: mergeEngineeringLinks(navigationLinks),
     },
     {

@@ -30,12 +30,12 @@ describe("sitemapPageContent", () => {
     expect(
       SITEMAP_PAGE_COPY.groups
         .find((group) => group.id === "services")
-        ?.links.some((link) => link.to === ROUTES.aiSolutions && link.label === "Governed AI & Workflow Systems"),
+        ?.links.some((link) => link.to === ROUTES.aiSolutions && link.label === "AI & Workflow Systems"),
     ).toBe(true);
     expect(
       SITEMAP_PAGE_COPY.groups
         .find((group) => group.id === "services")
-        ?.links.some((link) => link.to === ROUTES.webApplications && link.label === "Spec-Driven Full-Stack Platforms"),
+        ?.links.some((link) => link.to === ROUTES.webApplications && link.label === "Custom Business Platforms"),
     ).toBe(true);
     expect(
       SITEMAP_PAGE_COPY.groups

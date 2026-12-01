@@ -22,7 +22,6 @@ function catalogProject(id: string) {
 
 const DISCUSS = { kind: "internal" as const, label: "Start a similar brief", to: ROUTES.contact };
 const EXPLORE_PAGE = { kind: "internal" as const, label: "Read the study", to: "#wcs-overview" };
-
 const BMV_GALLERY = uniqueBrowseMyVacationGallery();
 
 export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
@@ -80,7 +79,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     usp: {
       ...WORK_CASE_STUDY_SECTIONS.usp,
-      lead: "The presentation keeps the product story easy to follow without adding unverified implementation claims.",
+      lead: "The product story stays easy to follow.",
       items: [
         { id: "discovery", title: "Easy discovery", body: "Keep the primary user destination clear and easy to navigate." },
         { id: "journeys", title: "Simple journeys", body: "Guide users through each important step with clear actions." },
@@ -89,7 +88,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     journey: {
       ...WORK_CASE_STUDY_SECTIONS.journey,
-      lead: "These frames are presentation direction for the case study. Confirmed NearDrop product screenshots are not published here.",
+      lead: "The journey from a clear starting point to the next step.",
       items: [
         {
           src: NEARDROP_CASE_STUDY_COPY.heroImage.src,
@@ -109,7 +108,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     details: {
       ...WORK_CASE_STUDY_SECTIONS.details,
-      lead: "Use these cards to spotlight the real capabilities once the project scope and screenshots are confirmed.",
+      lead: "What the product keeps simple.",
       items: [
         { id: "discovery", title: "Easy discovery", body: "Keep the primary user destination clear and easy to navigate." },
         { id: "journeys", title: "Simple journeys", body: "Guide users through each important step with clear actions." },
@@ -122,36 +121,18 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     flow: {
       ...WORK_CASE_STUDY_SECTIONS.flow,
       title: "Workflow",
-      lead: "A confirmed NearDrop workflow is not published on this page. Contact the team to walk through the real product flow.",
-      items: [
-        {
-          id: "unpublished",
-          title: "Not published here",
-          body: "This study does not include a confirmed NearDrop step sequence.",
-        },
-      ],
+      lead: "",
+      items: [],
     },
     stack: {
       ...WORK_CASE_STUDY_SECTIONS.stack,
-      lead: "Technology labels should reflect the actual repository and production architecture. Add the confirmed stack here.",
-      note: "Technology stack intentionally left category-based in this approval concept to avoid displaying unverified tools.",
-      items: [
-        { id: "frontend", group: "Frontend", title: "Frontend" },
-        { id: "backend", group: "Backend", title: "Backend" },
-        { id: "database", group: "Database", title: "Database" },
-        { id: "apis", group: "APIs & Integrations", title: "APIs & Integrations" },
-        { id: "cloud", group: "Cloud & Deployment", title: "Cloud & Deployment" },
-        { id: "qa", group: "Quality Assurance", title: "Quality Assurance" },
-      ],
+      lead: "",
+      items: [],
     },
     outcome: {
       ...WORK_CASE_STUDY_SECTIONS.outcome,
-      lead: "Once approved, replace these prompts with validated project outcomes, delivery details and measurable results where available.",
-      items: [
-        { id: "readiness", title: "Product readiness", body: "Summarise the MVP scope and what was delivered." },
-        { id: "journey", title: "Core journey", body: "Highlight meaningful improvements to the core journey." },
-        { id: "engineering", title: "Engineering quality", body: "Explain the architecture, reliability and maintainability decisions." },
-      ],
+      lead: "",
+      items: [],
     },
     relatedIds: ["browse-my-vacation", "commiters", "multi-role-crm"],
   },
@@ -295,14 +276,14 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     heroImage: {
       src: "/assets/case-studies/work-commiters.png",
       srcSet: "/assets/case-studies/work-commiters.png 1x, /assets/case-studies/work-commiters@2x.png 2x",
-      alt: "Commiters spec-driven cloud website on a high-performance engineering console",
+      alt: "Commiters public website",
     },
     exploreCta: { kind: "internal", label: "View live product", to: ROUTES.home },
     discussCta: DISCUSS,
     liveDemo: { kind: "internal", label: "Open live site", to: ROUTES.home },
     heroFacts: [
       { label: "Project", value: "Commiters.com" },
-      { label: "Category", value: "Spec-driven cloud website" },
+      { label: "Category", value: "Business website" },
       { label: "Studio", value: "Commiters" },
     ],
     overview: {
@@ -310,9 +291,9 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
       lead: COMMITERS_CASE_STUDY_COPY.overview.body,
       items: [
         { label: "Project name", value: "Commiters.com" },
-        { label: "Project category", value: "Spec-driven cloud platform" },
+        { label: "Project category", value: "Business website and platform" },
         { label: "Development partner", value: "Commiters" },
-        { label: "Delivery focus", value: "Performance and governed surfaces" },
+        { label: "Delivery focus", value: "Speed and a layout the team can control" },
       ],
     },
     problem: {
@@ -322,7 +303,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
         {
           id: "presence",
           title: "Template sites could not carry the standard.",
-          body: "The public site needed to reflect engineering precision with rigid component isolation and zero ambient authority.",
+          body: "A template site could not show the standard: a fast public site where people only reach what they are allowed to reach.",
         },
       ],
     },
@@ -332,18 +313,18 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
       items: [
         {
           id: "isolation",
-          title: "Spec-driven delivery.",
+          title: "A written plan, then the build.",
           body: COMMITERS_CASE_STUDY_COPY.overview.objective.body,
         },
       ],
     },
     usp: {
       ...WORK_CASE_STUDY_SECTIONS.usp,
-      lead: "A governed marketing surface treated as an engineering product.",
+      lead: "The public site is treated with the same care as the software behind it.",
       items: [
         { id: "lighthouse", title: "100/100 Lighthouse Speed", body: COMMITERS_CASE_STUDY_COPY.overview.outcome.body },
-        { id: "ttfb", title: "<150ms TTFB", body: "Sub-second page loads and optimized Core Web Vitals for a high-performance public site." },
-        { id: "governance", title: "Zero ambient authority", body: "Rigid component isolation, type-safe persistence, and governed surfaces across the site." },
+        { id: "ttfb", title: "Under 150ms to first response", body: "Pages load in under a second on the public site." },
+        { id: "governance", title: "Only the access that was given", body: "People and software only reach what they are allowed to reach." },
       ],
     },
     journey: {
@@ -355,13 +336,13 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
           srcSet: "/assets/case-studies/work-commiters.png 1x, /assets/case-studies/work-commiters@2x.png 2x",
           alt: "Commiters public website",
           title: "Discover",
-          body: "A spec-driven marketing surface that presents services, work and products in one journey.",
+          body: "One journey through services, work, and products, agreed in a written plan first.",
         },
         {
           src: "/assets/case-studies/commiters.png",
-          alt: "Commiters.com engineering console for the spec-driven public site",
+          alt: "Commiters.com public site",
           title: "Stay informed",
-          body: "Isolation, type-safe surfaces, and governed delivery on the live studio site.",
+          body: "A controlled layout on the live site, with each person limited to the access they were given.",
         },
       ],
     },
@@ -423,7 +404,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     ],
     overview: {
       ...WORK_CASE_STUDY_SECTIONS.overview,
-      lead: "Governed document ingestion that turns packets into clear, actionable summaries.",
+      lead: "Long documents are turned into a short brief someone can act on.",
       items: [
         { label: "Project name", value: "AI Summarizer" },
         { label: "Duration", value: AI_SUMMARIZER_CASE_STUDY_COPY.metadata.timeline.value },
@@ -448,23 +429,23 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
       items: [
         {
           id: "policy",
-          title: "Governed LLM calls.",
-          body: "Every LLM call stays inside policy-gated MCP sockets with schema-validated output.",
+          title: "The AI stays inside the rules.",
+          body: "Every AI request stays inside a checked connection, and the answer comes back in a fixed format.",
         },
       ],
     },
     usp: {
       ...WORK_CASE_STUDY_SECTIONS.usp,
-      lead: "Enterprise document security through policy-gated sockets.",
+      lead: "Documents stay protected, and the brief stays tied to the original text.",
       items: [
-        { id: "security", title: "Enterprise Document Security", body: "Policy-gated MCP sockets with zero ambient authority." },
-        { id: "briefs", title: "Actionable Executive Briefs", body: "Packets become structured briefs instead of another unread document pile." },
-        { id: "grounding", title: "Schema-validated output", body: "Schema validation cross-references JSON against source text." },
+        { id: "security", title: "Documents stay protected", body: "The AI only reaches a document through a checked connection, and only with the access it was given." },
+        { id: "briefs", title: "A brief someone can act on", body: "Packets become a short brief instead of another unread pile of documents." },
+        { id: "grounding", title: "Checked against the original", body: "The answer is compared with the original text so it stays tied to what the document says." },
       ],
     },
     journey: {
       ...WORK_CASE_STUDY_SECTIONS.journey,
-      lead: "Document packets moving through a governed summarizer.",
+      lead: "Document packets moving through a summarizer that stays inside the rules.",
       items: [
         {
           src: AI_SUMMARIZER_CASE_STUDY_COPY.heroImage.src,
@@ -511,7 +492,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     outcome: {
       ...WORK_CASE_STUDY_SECTIONS.outcome,
-      lead: "Governed briefs instead of unconstrained model output.",
+      lead: "A brief that stays inside the rules, instead of an unchecked AI answer.",
       items: [
         { id: "security", title: "Product readiness", body: "Enterprise document security through policy-gated sockets." },
         { id: "briefs", title: "Core journey", body: "Actionable executive briefs from multi-page packets." },

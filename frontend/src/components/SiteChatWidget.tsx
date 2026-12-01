@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { sendChatMessage } from "../lib/chatApi";
-import type { ChatHistoryItem } from "../lib/chatFallback";
+import { ChatRequestError, sendChatMessage } from "../lib/chatApi";
+import { answerFromLocalKnowledge, type ChatHistoryItem } from "../lib/chatFallback";
 import { ROUTES } from "../lib/routes";
 import {
   CHAT_ASSISTANT_NAME,
@@ -77,6 +77,8 @@ export default function SiteChatWidget() {
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const requestRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const [retryPrompt, setRetryPrompt] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -95,17 +97,29 @@ export default function SiteChatWidget() {
     panel.scrollTop = panel.scrollHeight;
   }, [messages, open, loading]);
 
+  function cancelPending() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+  }
+
   function clearConversation() {
+    cancelPending();
     requestRef.current += 1;
     setLoading(false);
+    setRetryPrompt("");
     setMessages([createMessage("assistant", SITE_CHAT_COPY.greeting)]);
     setSuggestions(SITE_CHAT_PROMPTS.map((prompt) => ({ ...prompt })));
   }
+
+  useEffect(() => () => cancelPending(), []);
 
   async function ask(raw: string, options?: { replaceLastAnswer?: boolean }) {
     const trimmed = raw.trim();
     if (!trimmed || loading) return;
 
+    cancelPending();
+    const controller = new AbortController();
+    abortRef.current = controller;
     const requestId = requestRef.current + 1;
     requestRef.current = requestId;
     const lastUserIndex = messages.reduce((found, message, index) => (message.role === "user" ? index : found), -1);
@@ -116,15 +130,22 @@ export default function SiteChatWidget() {
     setLoading(true);
 
     try {
-      const answer = await sendChatMessage(trimmed, history);
+      const answer = await sendChatMessage(trimmed, history, { signal: controller.signal });
       if (requestId !== requestRef.current) return;
+      setRetryPrompt("");
       if (answer.suggestions?.length) {
         setSuggestions(answer.suggestions.slice(0, 4).map((message, index) => ({ id: `s-${index}`, label: message, message })));
       }
       setMessages((current) => [...current, createMessage("assistant", answer.reply)]);
-    } catch {
+    } catch (error) {
       if (requestId !== requestRef.current) return;
-      setMessages((current) => [...current, createMessage("assistant", SITE_CHAT_COPY.errorLabel)]);
+      if (error instanceof ChatRequestError && error.kind === "aborted") return;
+      const answer = answerFromLocalKnowledge(trimmed, history);
+      setRetryPrompt("");
+      if (answer.suggestions?.length) {
+        setSuggestions(answer.suggestions.slice(0, 4).map((message, index) => ({ id: `s-${index}`, label: message, message })));
+      }
+      setMessages((current) => [...current, createMessage("assistant", answer.reply)]);
     } finally {
       if (requestId === requestRef.current) setLoading(false);
     }
@@ -163,7 +184,17 @@ export default function SiteChatWidget() {
               <button type="button" onClick={clearConversation} aria-label={SITE_CHAT_COPY.clearLabel}>
                 ⌫
               </button>
-              <button type="button" className="site-chat-close" onClick={() => setOpen(false)} aria-label={SITE_CHAT_COPY.closeLabel}>
+              <button
+                type="button"
+                className="site-chat-close"
+                onClick={() => {
+                  cancelPending();
+                  requestRef.current += 1;
+                  setLoading(false);
+                  setOpen(false);
+                }}
+                aria-label={SITE_CHAT_COPY.closeLabel}
+              >
                 ×
               </button>
             </div>
@@ -190,6 +221,16 @@ export default function SiteChatWidget() {
                     >
                       {copiedId === message.id ? SITE_CHAT_COPY.copiedLabel : SITE_CHAT_COPY.copyLabel}
                     </button>
+                    {message.content === SITE_CHAT_COPY.errorLabel && retryPrompt ? (
+                      <button
+                        type="button"
+                        className="site-chat-copy"
+                        disabled={loading}
+                        onClick={() => void ask(retryPrompt, { replaceLastAnswer: true })}
+                      >
+                        Retry
+                      </button>
+                    ) : null}
                     {message.id === [...messages].reverse().find((item) => item.role === "assistant" && item.content !== SITE_CHAT_COPY.greeting)?.id ? (
                       <button
                         type="button"

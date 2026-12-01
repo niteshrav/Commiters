@@ -7,8 +7,9 @@ import { EMPTY_PLANNER_STATE, answerLabels, focusText, resetForType, stepValid }
 
 describe("homeDemoContent", () => {
   it("keeps demo hero CTAs on in-page sections and production service routes", () => {
-    expect(HOME_DEMO_COPY.hero.title).toBe("Engineered systems for serious operations.");
-    expect(HOME_DEMO_COPY.hero.primaryHref).toBe("#solutions");
+    expect(HOME_DEMO_COPY.hero.title).toBe("Software for the work you run.");
+    expect(HOME_DEMO_COPY.hero.primaryCta).toBe("Start a Project");
+    expect(HOME_DEMO_COPY.hero.primaryHref).toBe(ROUTES.projectReadiness);
     expect(HOME_DEMO_COPY.hero.secondaryHref).toBe("#work");
     expect(HOME_DEMO_COPY.servicesCarousel.items).toHaveLength(10);
     expect(HOME_DEMO_COPY.servicesCarousel.items[0].to).toBe(buildServiceDetailPath("website-development"));

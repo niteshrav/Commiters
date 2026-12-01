@@ -15,8 +15,8 @@ describe("aboutPageContent", () => {
       "Build From Specs",
       "Transparent Delivery",
     ]);
-    expect(ABOUT_OPERATING_PRINCIPLES[0].body).toMatch(/Governed AI/);
-    expect(ABOUT_OPERATING_PRINCIPLES[1].body).toMatch(/RLS/);
+    expect(ABOUT_OPERATING_PRINCIPLES[0].body).toMatch(/follows your rules/);
+    expect(ABOUT_OPERATING_PRINCIPLES[1].body).toMatch(/allowed to see/);
     expect(ABOUT_DELIVERY_JOURNEY.titleAccent).toBe("Production");
     expect(ABOUT_DELIVERY_JOURNEY.stages.map((stage) => stage.title)).toEqual([
       "Discover",
@@ -28,8 +28,8 @@ describe("aboutPageContent", () => {
   });
 
   it("omits the Q3 2024 acceptance line from the about CTA subtext", () => {
-    expect(ABOUT_PAGE_COPY.bottomCta.title).toBe("Ready to commission a governed system?");
-    expect(ABOUT_PAGE_COPY.bottomCta.subtext).toBe("Bring the technical roadmap. We will pressure-test it.");
+    expect(ABOUT_PAGE_COPY.bottomCta.title).toBe("Ready to talk about the system you need?");
+    expect(ABOUT_PAGE_COPY.bottomCta.subtext).toBe("Bring what you already know. We will test whether the plan holds.");
     expect(ABOUT_PAGE_COPY.bottomCta.subtext).not.toContain(ABOUT_REJECTED_CTA_SUBTEXT);
     expect(ABOUT_PAGE_COPY.bottomCta.primaryLabel).toBe("Book Operational Audit");
     expect(ABOUT_PAGE_COPY.bottomCta.secondaryLabel).toBe("Try OpsFlow AI");

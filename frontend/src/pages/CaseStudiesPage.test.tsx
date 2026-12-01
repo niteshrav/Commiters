@@ -156,7 +156,7 @@ describe("CaseStudiesPage", () => {
         .getAllByTestId("case-study-card")
         .map((card) => card.getAttribute("data-case-study-id")),
     ).toEqual(["newsora"]);
-    expect(within(screen.getByTestId("case-studies-compact-grid")).queryByText("Commiters.com — Spec-Driven Cloud Platform")).not.toBeInTheDocument();
+    expect(within(screen.getByTestId("case-studies-compact-grid")).queryByText("Commiters.com — the public website")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Travel & Booking" }));
     expect(screen.getByRole("button", { name: "Travel & Booking" })).toHaveAttribute("aria-pressed", "true");

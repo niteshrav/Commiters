@@ -1,65 +1,65 @@
 import { ROUTES } from "./routes";
 
-export const AI_SOLUTIONS_DOCUMENT_TITLE = "Governed AI & Operational Workflow Systems | Commiters" as const;
+export const AI_SOLUTIONS_DOCUMENT_TITLE = "AI & Workflow Systems | Commiters" as const;
 
 export const AI_SOLUTIONS_SEO = {
   title: AI_SOLUTIONS_DOCUMENT_TITLE,
   description:
-    "Bespoke document parsing, automated back-office pipelines, and cloud verification systems—built with strict Model Context Protocol (MCP) sockets and zero vendor lock-in.",
+    "We read invoices and office documents and turn repeated back-office work into steps a person can still approve. You are not locked to one AI vendor.",
   keywords:
     "governed AI, workflow systems, MCP sockets, document parsing, GST PAN, field verification, zero vendor lock-in, Commiters",
   path: ROUTES.aiSolutions,
 } as const;
 
 export const AI_SOLUTIONS_HERO = {
-  eyebrow: "ENTERPRISE AI ENGINEERING",
-  headline: "Governed AI & Operational Workflow Systems",
+  eyebrow: "AI FOR EVERYDAY WORK",
+  headline: "AI & Workflow Systems",
   subheadline:
-    "Bespoke document parsing, automated back-office pipelines, and cloud verification systems—built with strict Model Context Protocol (MCP) sockets and zero vendor lock-in.",
+    "We read invoices and office documents and turn repeated back-office work into steps a person can still approve. You are not locked to one AI vendor.",
 } as const;
 
-export const AI_SOLUTIONS_CTA_LABEL = "Request Governed AI Scoping" as const;
+export const AI_SOLUTIONS_CTA_LABEL = "Talk through the workflow" as const;
 
 export const AI_SOLUTIONS_OFFERINGS = [
   {
     id: "enterprise-document-ingestion",
-    title: "Enterprise Document Ingestion",
-    body: "Parse GST/PAN bills, invoices, and operational PDFs into structured records your systems can trust.",
+    title: "Documents in, records out",
+    body: "GST bills, PAN documents, invoices, and PDFs become records your other systems can use.",
   },
   {
     id: "field-back-office-automation",
-    title: "Field & Back-Office Automation",
-    body: "Connect field verification and back-office handoffs into monitored, policy-gated workflows.",
+    title: "Field and office, on one path",
+    body: "Checks in the field and the handoff back to the office follow the same watched steps, and the rules still apply.",
   },
   {
     id: "zero-vendor-lock-in",
-    title: "Zero Vendor Lock-in",
-    body: "Own the pipeline: portable MCP sockets, swappable models, and no proprietary lock-in.",
+    title: "You are not locked to one vendor",
+    body: "The steps stay yours. The AI model can be swapped, and the connection to your data is not a private lock.",
   },
 ] as const;
 
-export const AI_SOLUTIONS_ARCHITECTURE_TITLE = "Architecture" as const;
+export const AI_SOLUTIONS_ARCHITECTURE_TITLE = "How the AI is kept in bounds" as const;
 
 export const AI_SOLUTIONS_ARCHITECTURE = [
   {
     id: "mcp-tool-sockets",
-    title: "MCP Tool Sockets",
-    body: "Models reach data only through Model Context Protocol sockets, never direct database access.",
+    title: "A checked link to your data",
+    body: "The AI reaches records through a controlled connection. It does not open the database on its own.",
   },
   {
     id: "two-tier-policy-gateways",
-    title: "Two-Tier Policy Gateways",
-    body: "Every call passes deterministic RBAC checks and semantic input validation before execution.",
+    title: "Two checks before it runs",
+    body: "We check who is asking, and whether the request makes sense, before it is allowed.",
   },
   {
     id: "row-level-security-rls",
-    title: "Row-Level Security (RLS)",
-    body: "AI actions inherit session permissions so database rows stay scoped to the user.",
+    title: "Only that person's records",
+    body: "The AI can only touch the records that signed-in person is already allowed to see.",
   },
   {
     id: "vibe-diff-approval",
-    title: "Vibe Diff Approval",
-    body: "High-stakes mutations require explicit human confirmation before commit.",
+    title: "A person confirms the important change",
+    body: "When the change matters, someone on the team approves it before it is saved.",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export const AI_SOLUTIONS_STACK = [
 ] as const;
 
 export const AI_SOLUTIONS_FORM = {
-  title: "Scope a governed AI engagement",
+  title: "Tell us which work to take off the team",
   nameLabel: "Name",
   namePlaceholder: "Your name",
   emailLabel: "Work Email",
@@ -81,8 +81,8 @@ export const AI_SOLUTIONS_FORM = {
   companyPlaceholder: "Company name",
   scopeLabel: "What should we scope?",
   projectLabel: "Documents & workflows to automate",
-  projectPlaceholder: "Which GST, PAN, or operational documents should the pipeline handle?",
+  projectPlaceholder: "Which GST, PAN, or everyday documents should this handle?",
   submitLabel: AI_SOLUTIONS_CTA_LABEL,
-  serviceNeeded: "Governed AI & Workflow Systems",
+  serviceNeeded: "AI & Workflow Systems",
   timeline: "To be scoped",
 } as const;

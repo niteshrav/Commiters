@@ -109,7 +109,7 @@ describe("AiSolutionsSection", () => {
     expect(createLead).toHaveBeenCalledWith({
       name: "Nitesh Rav",
       email: "hello@commiters.com",
-      serviceNeeded: "Governed AI & Workflow Systems",
+      serviceNeeded: "AI & Workflow Systems",
       timeline: AI_SOLUTIONS_FORM.timeline,
       message: expect.stringContaining("PAN and GST invoice parsing into Mongo."),
     });
