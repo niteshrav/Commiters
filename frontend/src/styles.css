@@ -12016,9 +12016,9 @@ html[data-a11y-reduce-motion="true"] *::after {
 .about-journey-track::before {
   content: "";
   position: absolute;
-  top: 19px;
-  left: calc(12.5% + 8px);
-  right: calc(12.5% + 8px);
+  top: 15px;
+  left: 11px;
+  right: calc(25% - 26px);
   height: 1px;
   background: #e5e7eb;
   pointer-events: none;
@@ -14531,7 +14531,7 @@ html[data-a11y-reduce-motion="true"] *::after {
     display: block;
     top: 8px;
     bottom: 8px;
-    left: 6px;
+    left: 29px;
     right: auto;
     width: 1px;
     height: auto;

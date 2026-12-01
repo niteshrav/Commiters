@@ -26,8 +26,13 @@ import {
 } from "../lib/navSections";
 import { afterEach, vi } from "vitest";
 import TrustTapPage from "../pages/TrustTapPage";
-import { COMMITERS_HEADER_LOGO_ALT, COMMITERS_HEADER_LOGO_SRC } from "../lib/siteBrand";
+import {
+  COMMITERS_HEADER_LOGO_ALT,
+  COMMITERS_HEADER_LOGO_DARK_SRC,
+  COMMITERS_HEADER_LOGO_SRC,
+} from "../lib/siteBrand";
 import { ROUTES } from "../lib/routes";
+import { THEME_PREFERENCE_STORAGE_KEY } from "../lib/themePreference";
 import {
   HEADER_DRAWER_OPEN_CLASS,
   HEADER_MENU_BTN_TESTID,
@@ -60,6 +65,7 @@ describe("Navbar", () => {
   afterEach(() => {
     document.body.classList.remove(MOBILE_NAV_BODY_LOCK_CLASS);
     document.body.style.overflow = "unset";
+    window.localStorage.removeItem(THEME_PREFERENCE_STORAGE_KEY);
   });
 
   it("shows the Commiters header logo and conversion-focused primary nav", () => {
@@ -129,6 +135,20 @@ describe("Navbar", () => {
     expect(screen.queryByTestId("nav-start-project-cta-mobile")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Get Started/i })).not.toBeInTheDocument();
     expect(screen.getByRole("banner")).toHaveClass("header", "header-light");
+  });
+
+  it("uses the high-contrast logo artwork in dark mode", () => {
+    window.localStorage.setItem(THEME_PREFERENCE_STORAGE_KEY, "dark");
+    render(
+      <MemoryRouter>
+        <Navbar />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("img", { name: COMMITERS_HEADER_LOGO_ALT })).toHaveAttribute(
+      "src",
+      COMMITERS_HEADER_LOGO_DARK_SRC,
+    );
   });
 
   it("opens the Services mega-menu on hover without a chevron", async () => {

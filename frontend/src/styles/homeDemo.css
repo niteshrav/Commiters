@@ -249,7 +249,7 @@
 .home-demo-page .planner .finderfoot .btn[hidden]{display:none !important}
 .home-demo-page .btn.quiet:hover{background:#f3f7ff;transform:none}
 @media(prefers-reduced-motion:reduce){.home-demo-page .planner-stage.is-in, .home-demo-page .planner-stage.is-shake, .home-demo-page .pbar span{animation:none;transition:none}}
-@media(max-width:900px){.home-demo-page .planner-body{grid-template-columns:1fr}.home-demo-page .planner-summary{position:static;order:3}}
+@media(max-width:1090px){.home-demo-page .planner-body{display:flex;flex-direction:column;align-items:stretch}.home-demo-page .planner-main{width:100%}.home-demo-page .planner-summary{position:static;order:1}}
 @media(max-width:650px){.home-demo-page .planner{padding:16px}.home-demo-page .planner .finderfoot{flex-direction:column;align-items:stretch}.home-demo-page .planner .finderfoot .btn{width:100%}.home-demo-page .bp-grid{grid-template-columns:1fr}.home-demo-page .bp-actions{flex-direction:column}.home-demo-page .bp-actions .btn{width:100%}.home-demo-page .blueprint h3{font-size:24px}.home-demo-page .psteps button{min-width:64px}.home-demo-page .add-own{flex-direction:column;align-items:stretch}.home-demo-page .add-own .btn{width:100%}}
 
 .home-demo-page .svc-carousel-section{padding:40px 0 48px;background:#fff}

@@ -36,6 +36,8 @@ import {
 } from "../lib/siteFooterCopy";
 import { resolveAdminPanelUrl } from "../lib/siteAdmin";
 import { SocialBrandIcon } from "./icons";
+import { useTheme } from "./ThemeProvider";
+import { COMMITERS_FOOTER_LOGO_DARK_SRC } from "../lib/siteBrand";
 
 function isAdminFooterLink(link: FooterLinkCell): boolean {
   return link.label.trim().toLowerCase() === "admin";
@@ -118,6 +120,7 @@ function FooterCopyrightLine({ copyrightLine1 }: { copyrightLine1: string }) {
 
 export default function Footer() {
   const { brandTagline, brandSubtext, copyrightLine1, navColumns, socialLinks, bottomLegalLinks } = useFooterContent();
+  const { theme } = useTheme();
   const visibleNavColumns = navColumns.filter((column) => !isSocialFooterColumn(column.heading));
   const visibleSocialLinks = socialLinks.filter(
     (link): link is FooterExternalLink => link.kind === "external" && !isAdminFooterLink(link),
@@ -130,7 +133,10 @@ export default function Footer() {
         <div className={`${FOOTER_NOCK_MAIN_CLASS} grid-cols-1 md:grid-cols-4`}>
           <div className={`${FOOTER_NOCK_BRAND_CLASS} footer-mockup-brand-stack ${FOOTER_BRAND_STACK_CLASS}`}>
             <div className={FOOTER_LOGO_CELL_CLASS} data-testid="footer-logo-cell">
-              <BrandLogo variant="footer" logoSrc={footerBrandLogoSrc()} />
+              <BrandLogo
+                variant="footer"
+                logoSrc={theme === "dark" ? COMMITERS_FOOTER_LOGO_DARK_SRC : footerBrandLogoSrc()}
+              />
             </div>
             <p className={`${FOOTER_BRAND_TAGLINE_CLASS} ${FOOTER_BRAND_TAGLINE_CHROME_CLASS}`}>{brandTagline}</p>
             {brandSubtext ? <p className={`${FOOTER_BRAND_SUBTEXT_CLASS} ${FOOTER_BRAND_DESCRIPTION_CLASS}`}>{brandSubtext}</p> : null}

@@ -176,6 +176,34 @@ html[data-theme="dark"] .nav-mobile-drawer-link:hover {
   background-color: var(--surface-soft);
 }
 
+html[data-theme="dark"] .nav-item-dropdown-panel .nav-dropdown-link.nav-dropdown-link--stacked:is(
+  :hover,
+  :focus-visible,
+  .active,
+  .nav-dropdown-link--active
+) {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+html[data-theme="dark"] .nav-item-dropdown-panel .nav-dropdown-link.nav-dropdown-link--stacked:is(
+  :hover,
+  :focus-visible,
+  .active,
+  .nav-dropdown-link--active
+) .nav-dropdown-link-label {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .nav-item-dropdown-panel .nav-dropdown-link.nav-dropdown-link--stacked:is(
+  :hover,
+  :focus-visible,
+  .active,
+  .nav-dropdown-link--active
+) .nav-dropdown-link-description {
+  color: var(--body-text);
+}
+
 html[data-theme="dark"] .nav-mobile-drawer-link,
 html[data-theme="dark"] .nav-mobile-drawer-footer {
   border-color: var(--border);
@@ -385,18 +413,149 @@ html[data-theme="dark"] :is(
 }
 
 html[data-theme="dark"] .aisol-page {
+  --aisol-blue: var(--stitch-blue);
   --aisol-navy: var(--text);
   --aisol-muted: var(--body-text);
 }
 
+html[data-theme="dark"] .aisol-page :is(.aisol-float, .aisol-stack-badge) {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--border);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-stack-badge img,
+html[data-theme="dark"] .service-detail-page .svc-detail-tech-card img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-paper {
+  color: var(--stitch-blue);
+  background: var(--surface-soft);
+  border-color: var(--border);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 32%);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-paper::before {
+  background: repeating-linear-gradient(180deg, var(--border) 0 4px, transparent 4px 10px);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-laptop {
+  background: linear-gradient(180deg, var(--surface-soft), var(--surface));
+  box-shadow: 0 28px 60px rgb(0 0 0 / 36%);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-laptop-screen {
+  background: var(--surface);
+}
+
+html[data-theme="dark"] .aisol-page :is(.aisol-dash-side, .aisol-dash-main, .aisol-dash-stat) {
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .aisol-page :is(.aisol-dash-side span, .aisol-dash-main li, .aisol-dash-caption) {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-donut {
+  background:
+    radial-gradient(circle at center, var(--surface-soft) 0 28px, transparent 29px),
+    conic-gradient(var(--stitch-blue) 0 98%, var(--border) 98% 100%);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-engage {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .aisol-page .aisol-engage-docs span {
+  color: var(--stitch-blue);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
 html[data-theme="dark"] .audit-page {
+  --audit-blue: var(--stitch-blue);
   --audit-navy: var(--text);
   --audit-muted: var(--body-text);
+}
+
+html[data-theme="dark"] .audit-page .audit-float:not(.audit-float--note) {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--border);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .audit-page .audit-float svg {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .audit-page .audit-float--note {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .audit-page :is(.audit-card-icon, .audit-gov-icon) {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .audit-page .audit-pricing-market {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .audit-page .audit-pricing-market-label {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .audit-page .audit-pricing-badge {
+  color: var(--stitch-blue);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .audit-page .audit-engage {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .audit-page :is(.audit-engage-sheet, .audit-engage-checks) {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .audit-page .audit-engage-checks li {
+  color: var(--text);
 }
 
 html[data-theme="dark"] .webapp-page {
   --webapp-navy: var(--text);
   --webapp-muted: var(--body-text);
+  --webapp-blue: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .webapp-page .webapp-engage {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .webapp-page :is(.webapp-engage-checks, .webapp-engage-code) {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .webapp-page .webapp-stack.bg-white\/80 {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 html[data-theme="dark"] .wflow-page {
@@ -459,6 +618,38 @@ html[data-theme="dark"] .studio-product-page {
   --sp-ink: var(--text);
   --sp-muted: var(--body-text);
   --sp-blue: var(--stitch-blue);
+  --sp-line: var(--border);
+  --sp-soft: var(--surface);
+  background: var(--page-background);
+}
+
+html[data-theme="dark"] .studio-product-page :is(.sp-card, .sp-steps li) {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .studio-product-page .sp-caps li {
+  color: var(--body-text);
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .studio-product-page .sp-btn.primary {
+  color: #fff;
+  background: var(--stitch-blue);
+  border-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .studio-product-page .sp-btn.secondary {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .studio-product-visual {
+  border-color: var(--border);
 }
 
 html[data-theme="dark"] :is(
@@ -493,6 +684,31 @@ html[data-theme="dark"] .about-founder-quote-attribution {
   color: var(--body-text);
 }
 
+html[data-theme="dark"] .about-principle-icon--navy {
+  color: var(--stitch-blue);
+  background: var(--surface-soft);
+}
+
+html[data-theme="dark"] .brand-watermark {
+  filter: brightness(0) invert(1);
+  opacity: 0.16;
+}
+
+html[data-theme="dark"] .about-journey-track::before {
+  background: var(--border);
+}
+
+html[data-theme="dark"] .about-journey-dot {
+  background: var(--page-background);
+  border-color: var(--stitch-blue);
+  box-shadow: 0 0 0 4px var(--page-background);
+}
+
+html[data-theme="dark"] .about-journey-stage:hover .about-journey-dot {
+  background: var(--stitch-blue);
+  box-shadow: 0 0 0 4px var(--page-background), 0 0 0 8px rgb(52 146 255 / 18%);
+}
+
 html[data-theme="dark"] .trusttap-page :is(
   .trusttap-feature-card,
   .trusttap-benefit-card,
@@ -503,6 +719,27 @@ html[data-theme="dark"] .trusttap-page .trusttap-faq-list .faq-accordion-item {
   background: var(--surface);
   border-color: var(--border);
   box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .trusttap-page .trusttap-bottom-cta-inner {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .trusttap-page .trusttap-step:not(:last-child)::after {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #fff;
+  background: var(--stitch-blue);
+  border: 1px solid rgb(147 197 253 / 65%);
+  border-radius: 50%;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+  box-shadow: 0 0 0 4px var(--page-background), 0 6px 16px rgb(52 146 255 / 38%);
 }
 
 html[data-theme="dark"] .trusttap-page :is(.trusttap-feature-icon, .trusttap-benefit-icon),
@@ -595,6 +832,10 @@ html[data-theme="dark"] .work-case-study :is(.wcs-toggle.is-active, .wcs-step.is
   box-shadow: 0 0 0 1px var(--wcs-blue);
 }
 
+html[data-theme="dark"] .work-case-study .wcs-stack-item img {
+  filter: brightness(0) invert(1);
+}
+
 html[data-theme="dark"] .home-demo-page {
   --ink: #edf3fc;
   --muted: #b2bfd2;
@@ -610,18 +851,15 @@ html[data-theme="dark"] .home-demo-page {
 }
 
 html[data-theme="dark"] .home-demo-page :is(
-  .hero,
   .section.soft,
   .dash,
   .floating,
   .service,
   .problem,
-  .finder,
   .choice,
   .case,
   .industry,
   .faq,
-  .planner-summary,
   .svc-carousel-section,
   .svc-carousel-viewport,
   .svc-slide,
@@ -632,6 +870,12 @@ html[data-theme="dark"] .home-demo-page :is(
   color: var(--ink);
   background-color: var(--surface);
   border-color: var(--line);
+}
+
+html[data-theme="dark"] .home-demo-page .planner-summary {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--border);
 }
 
 html[data-theme="dark"] .home-demo-page :is(
@@ -645,11 +889,13 @@ html[data-theme="dark"] .home-demo-page :is(
   .step,
   .choice small,
   .recommendation p,
-  .summary-lead,
-  .srow span,
   .bp-focus,
   .bp-block li
 ) {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .home-demo-page :is(.summary-lead, .srow span) {
   color: var(--muted);
 }
 
@@ -705,8 +951,18 @@ html[data-theme="dark"] .home-demo-page :is(.custom-name input, .add-own input) 
   border-color: var(--border);
 }
 
+html[data-theme="dark"] .home-demo-page .hero,
+html[data-theme="dark"] .home-demo-page .finder {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .open-positions-hero-band {
+  background: var(--page-background);
+}
+
 html[data-theme="dark"] .route-shell :is(
-  [class*="card"]:not([class*="image"]):not([class*="media"]):not([class*="icon"]):not([class*="badge"]):not([class*="hero"]):not([class*="dark"]):not([class*="cta"]),
+  [class*="card"]:not(.cards):not(.webapp-cards):not(.dm-card-grid):not([class*="image"]):not([class*="media"]):not([class*="icon"]):not([class*="badge"]):not([class*="hero"]):not([class*="dark"]):not([class*="cta"]),
   [class*="panel"]:not([class*="hero"]):not([class*="dark"]),
   [class*="form"]:not([class*="hero"])
 ) {
@@ -754,6 +1010,107 @@ html[data-theme="dark"] .services-overview-page :is(.services-overview-float, .s
   color: var(--text);
   background-color: var(--surface);
   border-color: var(--border);
+}
+
+html[data-theme="dark"] .services-overview-page .services-overview-offering-tag {
+  color: var(--stitch-blue);
+  background-color: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .services-overview-page :is(.services-overview-card-icon, .services-overview-capability-icon) {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .route-shell :is(
+  .audit-card-icon,
+  .aisol-card-icon,
+  .audit-gov-icon,
+  .home-lead-magnet-feature-card-icon,
+  .home-lead-magnet-upload-icon,
+  .home-lead-magnet-output-icon,
+  .opsflow-card-icon,
+  .services-overview-card-icon,
+  .services-overview-capability-icon,
+  .utilities-why-icon,
+  .webapp-card-icon
+) {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .service-detail-page :is(
+  .svc-detail-about-card,
+  .svc-detail-feature-card,
+  .svc-detail-why-card,
+  .svc-detail-pricing-card,
+  .svc-detail-portfolio-card,
+  .svc-detail-tech-card,
+  .svc-detail-timeline-card,
+  .svc-detail-industry-chip,
+  .svc-detail-testimonial-carousel,
+  .svc-detail-carousel-btn,
+  .svc-detail-faq-item,
+  .svc-detail-plan-timeline-list li,
+  .svc-detail-plan-pricing-item
+) {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .service-detail-page .svc-detail-process-list li {
+  background-color: var(--surface);
+  border-left-color: var(--border);
+  border-right-color: var(--border);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio :is(
+  .dm-service-card,
+  .dm-card-grid article,
+  .dm-stack article,
+  .dm-process li,
+  .dm-metrics li
+) {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio .dm-stack li {
+  color: var(--text);
+  background-color: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio :is(.dm-service-card li, .dm-stack article h3) {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio .dm-funnel button {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio .dm-funnel button:is(:hover, :focus-visible, .is-active) {
+  background-color: var(--surface-soft);
+  border-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio .dm-mark rect {
+  fill: var(--surface-soft);
+  stroke: var(--border);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio .dm-mark-line {
+  stroke: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .service-detail-page .dm-studio .dm-stack img {
+  filter: brightness(0) invert(1);
 }
 
 html[data-theme="dark"] .opsflow-page .opsflow-bottom-cta {

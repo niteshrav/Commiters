@@ -22,10 +22,12 @@ import {
   type PrimaryNavItem,
   resolveDesktopHeaderNav,
 } from "../lib/navSections";
+import { COMMITERS_HEADER_LOGO_DARK_SRC, COMMITERS_HEADER_LOGO_SRC } from "../lib/siteBrand";
 import { HEADER_BRAND_CLASS, HEADER_SHELL_CLASS } from "../lib/siteBrandChrome";
 import BrandLogo from "./BrandLogo";
 import MobileNavDrawer from "./MobileNavDrawer";
 import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "./ThemeProvider";
 import {
   IconAutomationSpark,
   IconBolt,
@@ -337,6 +339,9 @@ export default function Navbar() {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { logo, logoAlt } = useNavbarContent();
+  const { theme } = useTheme();
+  const themedLogo =
+    theme === "dark" && logo === COMMITERS_HEADER_LOGO_SRC ? COMMITERS_HEADER_LOGO_DARK_SRC : logo;
   const headerNavEntries = resolveDesktopHeaderNav();
 
   useEffect(() => {
@@ -386,7 +391,7 @@ export default function Navbar() {
     >
       <div className="container header-inner">
         <div className={HEADER_BRAND_CLASS}>
-          <BrandLogo onNavigate={handleNavigate} logoSrc={logo} logoAlt={logoAlt} />
+          <BrandLogo onNavigate={handleNavigate} logoSrc={themedLogo} logoAlt={logoAlt} />
         </div>
 
         <nav className="nav" aria-label="Primary navigation">

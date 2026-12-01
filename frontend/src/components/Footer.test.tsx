@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
+import { afterEach } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import Footer from "./Footer";
+import ThemeProvider from "./ThemeProvider";
 import { BRAND_LOGO_FOOTER_HEIGHT_PX } from "../lib/brandDisplay";
 import {
   FOOTER_BLACKBOOK_BAR_CLASS,
@@ -11,8 +13,14 @@ import {
   FOOTER_NOCK_MAIN_CLASS,
   FOOTER_NOCK_SHELL_CLASS,
 } from "../lib/footerLayout";
-import { COMMITERS_FOOTER_LOGO_SRC, COMMITERS_HEADER_LOGO_ALT, COMMITERS_TAGLINE } from "../lib/siteBrand";
+import {
+  COMMITERS_FOOTER_LOGO_DARK_SRC,
+  COMMITERS_FOOTER_LOGO_SRC,
+  COMMITERS_HEADER_LOGO_ALT,
+  COMMITERS_TAGLINE,
+} from "../lib/siteBrand";
 import { ROUTES } from "../lib/routes";
+import { THEME_PREFERENCE_STORAGE_KEY } from "../lib/themePreference";
 import {
   SITE_FOOTER_BOTTOM_LEGAL_LINK_LABELS,
   SITE_FOOTER_COMPANY_NAV_LINK_LABELS,
@@ -31,11 +39,17 @@ function columnLabels(nav: HTMLElement) {
 }
 
 describe("Footer", () => {
+  afterEach(() => {
+    window.localStorage.removeItem(THEME_PREFERENCE_STORAGE_KEY);
+  });
+
   it("renders a 4-column footer with brand socials and a legal bar", () => {
     render(
-      <MemoryRouter>
-        <Footer />
-      </MemoryRouter>,
+      <ThemeProvider>
+        <MemoryRouter>
+          <Footer />
+        </MemoryRouter>
+      </ThemeProvider>,
     );
 
     const footer = screen.getByRole("contentinfo");
@@ -165,14 +179,31 @@ describe("Footer", () => {
     expect(within(legalCell).getByRole("link", { name: /^Sitemap$/i })).toHaveAttribute("href", ROUTES.sitemap);
   });
 
+  it("uses high-contrast logo artwork in dark mode", () => {
+    window.localStorage.setItem(THEME_PREFERENCE_STORAGE_KEY, "dark");
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <Footer />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole("img", { name: COMMITERS_HEADER_LOGO_ALT })).toHaveAttribute(
+      "src",
+      COMMITERS_FOOTER_LOGO_DARK_SRC,
+    );
+  });
+
   it("highlights the active route in the navigation columns", () => {
     render(
-      <MemoryRouter initialEntries={["/work"]}>
-        <Footer />
-      </MemoryRouter>,
+      <ThemeProvider>
+        <MemoryRouter initialEntries={["/work"]}>
+          <Footer />
+        </MemoryRouter>
+      </ThemeProvider>,
     );
 
     expect(screen.getByTestId("footer-nav-column-company").querySelector("a.active")).toHaveTextContent("Client Work");
   });
-
 });

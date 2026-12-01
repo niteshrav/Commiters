@@ -16,9 +16,11 @@ export const COMMITERS_LOGO_MARK_SRC = `${COMMITERS_BRAND_DIR}/logo-mark.png` as
 
 /** Header default — Variant 02. */
 export const COMMITERS_HEADER_LOGO_SRC = COMMITERS_LOGO_HORIZONTAL_SRC;
+export const COMMITERS_HEADER_LOGO_DARK_SRC = `${COMMITERS_BRAND_DIR}/logo-horizontal-dark.png` as const;
 
 /** Footer default — Variant 01. */
 export const COMMITERS_FOOTER_LOGO_SRC = COMMITERS_LOGO_HORIZONTAL_SRC;
+export const COMMITERS_FOOTER_LOGO_DARK_SRC = COMMITERS_HEADER_LOGO_DARK_SRC;
 
 export const COMMITERS_HEADER_LOGO_ALT = "Commiters — Enterprise AI & Cloud Systems" as const;
 export const COMMITERS_HEADER_LOGO_INTRINSIC_WIDTH_PX = 548 as const;
