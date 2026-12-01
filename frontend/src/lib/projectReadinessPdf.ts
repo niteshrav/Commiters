@@ -119,7 +119,9 @@ export function buildReadinessPdf(report: ReadinessReport, answers: { question: 
 
 export function downloadReadinessPdf(report: ReadinessReport, answers: { question: string; answer: string }[]) {
   const bytes = buildReadinessPdf(report, answers);
-  const blob = new Blob([bytes], { type: "application/pdf" });
+  const buffer = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(buffer).set(bytes);
+  const blob = new Blob([buffer], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   const slug = report.projectName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
