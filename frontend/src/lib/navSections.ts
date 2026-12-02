@@ -23,7 +23,7 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   { id: "services", to: ROUTES.services, label: "Services" },
   { id: "work", to: ROUTES.caseStudies, label: "Work" },
   { id: "about", to: ROUTES.about, label: "About" },
-  { id: "trusttap", to: ROUTES.trustTap, label: "Prooflyn", emphasis: "flagship" },
+  { id: "trusttap", to: ROUTES.prooflynCaseStudy, label: "Prooflyn", emphasis: "flagship" },
   { id: "opsflow", to: ROUTES.opsFlow, label: "OpsFlow AI", emphasis: "lead-magnet" },
 ];
 
@@ -402,6 +402,13 @@ export const WORK_MEGA_CARDS: NavDropdownLink[] = [
 
 export const TRUSTTAP_MEGA_CARDS: NavDropdownLink[] = [
   {
+    id: "prooflyn-case-study",
+    label: "Prooflyn Case Study",
+    to: ROUTES.prooflynCaseStudy,
+    description: "See how Commiters built the merchant feedback experience.",
+    icon: "layers",
+  },
+  {
     id: "trusttap-overview",
     label: "Product Overview",
     to: buildTrustTapSectionHref("product-overview"),
@@ -498,7 +505,7 @@ export const NAV_DROPDOWN_CONFIGS: NavDropdownConfig[] = [
   {
     id: "trusttap",
     label: "Prooflyn",
-    overviewTo: ROUTES.trustTap,
+    overviewTo: ROUTES.prooflynCaseStudy,
     headline: "COMMITERS — Enterprise AI & Cloud Systems",
     columns: 1,
     panelSize: "md",
@@ -538,7 +545,7 @@ export function resolveNavDropdownConfigs(
     const resolved: NavDropdownConfig = {
       ...config,
       label: navItem?.label ?? config.label,
-      overviewTo: navItem?.to ?? config.overviewTo,
+      overviewTo: id === "trusttap" ? config.overviewTo : navItem?.to ?? config.overviewTo,
       emphasis: navItem?.emphasis ?? config.emphasis,
     };
     if (end !== undefined) resolved.end = end;

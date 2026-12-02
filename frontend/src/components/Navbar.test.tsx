@@ -115,7 +115,7 @@ describe("Navbar", () => {
 
     expect(within(primaryNav).getByRole("link", { name: /^Prooflyn$/i })).toHaveAttribute("data-nav-emphasis", "flagship");
     expect(within(primaryNav).getByRole("link", { name: /^OpsFlow AI$/i })).toHaveAttribute("data-nav-emphasis", "lead-magnet");
-    expect(within(primaryNav).getByRole("link", { name: /^Prooflyn$/i })).toHaveAttribute("href", ROUTES.trustTap);
+    expect(within(primaryNav).getByRole("link", { name: /^Prooflyn$/i })).toHaveAttribute("href", ROUTES.prooflynCaseStudy);
     expect(within(primaryNav).getByRole("link", { name: /^OpsFlow AI$/i })).toHaveAttribute("href", ROUTES.opsFlow);
 
     expect(within(primaryNav).queryByRole("link", { name: /^Home$/i })).not.toBeInTheDocument();

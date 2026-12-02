@@ -105,11 +105,13 @@ describe("mobileNavDrawer", () => {
     expect(work && "expandable" in work ? work.expandable : false).toBe(true);
     expect(trusttap && "expandable" in trusttap ? trusttap.expandable : false).toBe(true);
     expect(trusttap && "children" in trusttap ? trusttap.children.map((child) => child.label) : []).toEqual([
+      "Prooflyn Case Study",
       "Product Overview",
       "Merchant Intelligence",
       "How It Works",
     ]);
     expect(trusttap && "children" in trusttap ? trusttap.children.map((child) => child.to) : []).toEqual([
+      ROUTES.prooflynCaseStudy,
       `${ROUTES.trustTap}#product-overview`,
       `${ROUTES.trustTap}#core-pillars`,
       `${ROUTES.trustTap}#how-it-works`,

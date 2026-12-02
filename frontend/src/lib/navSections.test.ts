@@ -51,7 +51,7 @@ describe("navSections", () => {
       ROUTES.services,
       ROUTES.caseStudies,
       ROUTES.about,
-      ROUTES.trustTap,
+      ROUTES.prooflynCaseStudy,
       ROUTES.opsFlow,
     ]);
     expect(PRIMARY_NAV_ITEMS.find((item) => item.id === "trusttap")?.emphasis).toBe("flagship");
@@ -242,6 +242,7 @@ describe("navSections", () => {
       "Vision & Philosophy",
       "What We Stand For",
       "From Idea to Production",
+      "Prooflyn Case Study",
       "Product Overview",
       "Merchant Intelligence",
       "How It Works",
@@ -267,6 +268,13 @@ describe("navSections", () => {
     expect(configs.find((config) => config.id === "trusttap")?.emphasis).toBe("flagship");
     expect(configs.find((config) => config.id === "trusttap")?.panelSize).toBe("md");
     expect(TRUSTTAP_MEGA_CARDS.map((card) => ({ label: card.label, to: card.to, description: card.description, icon: card.icon, external: card.external }))).toEqual([
+      {
+        label: "Prooflyn Case Study",
+        to: ROUTES.prooflynCaseStudy,
+        description: "See how Commiters built the merchant feedback experience.",
+        icon: "layers",
+        external: undefined,
+      },
       {
         label: "Product Overview",
         to: `${ROUTES.trustTap}#product-overview`,
