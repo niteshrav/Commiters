@@ -60,12 +60,7 @@ function submitJobApplicationViaMailto(input: JobApplicationInput) {
   return { ok: true, via: "mailto" as const };
 }
 
-function submitLeadViaMailto(input: LeadInput) {
-  if (typeof window !== "undefined") {
-    window.location.href = buildLeadMailto(input);
-  }
-  return { ok: true, via: "mailto" as const };
-}
+const LEAD_RETRY_MESSAGE = "We could not send your inquiry. Your details are still here. Please try again.";
 
 function isLeadHoneypotTriggered(input: LeadInput): boolean {
   return typeof input.website === "string" && input.website.trim().length > 0;
@@ -131,7 +126,7 @@ export async function createLead(input: LeadInput) {
       await sendLeadToOwner(input);
       return { ok: true, via: "email" as const };
     } catch {
-      return submitLeadViaMailto(input);
+      throw new Error(LEAD_RETRY_MESSAGE);
     }
   }
 
@@ -154,7 +149,7 @@ export async function createLead(input: LeadInput) {
       if (isLeadHoneypotTriggered(input)) {
         return dropHoneypotLead();
       }
-      return submitLeadViaMailto(input);
+      throw new Error(LEAD_RETRY_MESSAGE);
     }
     throw error;
   }

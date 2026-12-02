@@ -10,6 +10,8 @@ export type TechLogoDef = {
 };
 
 export const TECH_LOCAL_ICONS = {
+  amazonaws: "/assets/tech/amazonaws.svg",
+  openai: "/assets/tech/openai.svg",
   cursor: "/assets/tech/cursor.svg",
   visualStudio: "/assets/tech/visual-studio.svg",
   mcp: "/assets/tech/mcp.svg",
@@ -46,6 +48,7 @@ export const HOME_TECH_STACK_ITEMS: TechLogoDef[] = HOME_TECH_STACK_ROWS.flat();
 export const SIMPLE_ICONS_SVG_BASE = "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons";
 
 export function resolveTechIconUrl(tech: TechLogoDef): string {
+  if (tech.slug === "amazonaws" || tech.slug === "openai") return TECH_LOCAL_ICONS[tech.slug];
   if (tech.iconSrc) return tech.iconSrc;
   return `${SIMPLE_ICONS_SVG_BASE}/${tech.slug}.svg`;
 }

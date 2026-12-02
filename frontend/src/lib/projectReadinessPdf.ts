@@ -1,16 +1,22 @@
 import { READINESS_DISCLAIMER, type ReadinessReport } from "./projectReadiness";
 
+const winAnsiPunctuation = "€\0‚ƒ„…†‡ˆ‰Š‹Œ\0Ž\0\0‘’“”•–—˜™š›œ\0žŸ";
+
 function pdfEscape(value: string): string {
   return value
-    .replace(/₹/g, "Rs.")
-    .replace(/[^\x09\x0a\x0d\x20-\x7e]/g, " ")
     .replace(/\\/g, "\\\\")
     .replace(/\(/g, "\\(")
-    .replace(/\)/g, "\\)");
+    .replace(/\)/g, "\\)")
+    // Octal escapes keep PDF stream lengths and object offsets byte-accurate.
+    .replace(/[^\x20-\x7e]/gu, (character) => {
+      const code = character.charCodeAt(0);
+      const byte = code >= 160 && code <= 255 ? code : winAnsiPunctuation.indexOf(character) + 128;
+      return byte >= 128 ? `\\${byte.toString(8)}` : "?";
+    });
 }
 
 function wrap(value: string, width: number): string[] {
-  const words = pdfEscape(value).split(/\s+/).filter(Boolean);
+  const words = value.normalize("NFC").replace(/₹/g, "Rs.").split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let current = "";
   for (const word of words) {
@@ -89,7 +95,7 @@ export function buildReadinessPdf(report: ReadinessReport, answers: { question: 
       "BT /F1 11 Tf 48 770 Td (Commiters Softwares) Tj ET",
       "0.07 0.09 0.15 rg",
       "BT /F1 10 Tf 48 730 Td 14 TL",
-      ...page.map((line, index) => (index === 0 ? `(${line}) Tj` : `T* (${line}) Tj`)),
+      ...page.map((line, index) => (index === 0 ? `(${pdfEscape(line)}) Tj` : `T* (${pdfEscape(line)}) Tj`)),
       "ET",
     ];
     const stream = commands.join("\n");
@@ -97,7 +103,7 @@ export function buildReadinessPdf(report: ReadinessReport, answers: { question: 
     objects[pageId] =
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents ${contentId} 0 R /Resources << /Font << /F1 ${fontId} 0 R >> >> >>`;
   }
-  objects[fontId] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+  objects[fontId] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
   objects[2] = `<< /Type /Pages /Count ${pages.length} /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] >>`;
 

@@ -92,4 +92,12 @@ describe("project readiness scoring", () => {
     const bytes = buildReadinessPdf(report, answerSummary(readyAnswers));
     expect(new TextDecoder().decode(bytes.slice(0, 8))).toBe("%PDF-1.4");
   });
+
+  it("preserves Western European accents and punctuation in PDF text", () => {
+    const report = { ...scoreAssessment(readyAnswers), projectName: "Cafe\u0301 (São Paulo) – QA" };
+    const pdf = new TextDecoder().decode(buildReadinessPdf(report, []));
+
+    expect(pdf).toContain("/Encoding /WinAnsiEncoding");
+    expect(pdf).toContain(String.raw`Project: Caf\351 \(S\343o Paulo\) \226 QA`);
+  });
 });
