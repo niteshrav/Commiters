@@ -23,6 +23,7 @@ import {
   contactPageSeo,
   joinUsPageSeo,
   newsoraCaseStudyPageSeo,
+  prooflynCaseStudyPageSeo,
   openPositionsPageSeo,
   servicesPageSeo,
   testimonialsPageSeo,
@@ -50,6 +51,8 @@ function expectedTitle(path: string): string {
       return pageTitle("BrowseMyVacation Case Study");
     case ROUTES.newsoraCaseStudy:
       return newsoraCaseStudyPageSeo().title;
+    case ROUTES.prooflynCaseStudy:
+      return prooflynCaseStudyPageSeo().title;
     case ROUTES.prospectIqCaseStudy:
       return pageTitle("ProspectIQ AI Case Study");
     case ROUTES.ecoRouteCaseStudy:

@@ -21,6 +21,7 @@ describe("workCaseStudyProjects", () => {
         ROUTES.prospectIqCaseStudy,
         ROUTES.ecoRouteCaseStudy,
         ROUTES.newsoraCaseStudy,
+        ROUTES.prooflynCaseStudy,
       ].sort(),
     );
 

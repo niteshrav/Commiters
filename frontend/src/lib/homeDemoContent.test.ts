@@ -38,7 +38,7 @@ describe("homeDemoContent", () => {
     expect(HOME_DEMO_COPY.work.items.map((item) => item.to)).toEqual([
       ROUTES.browseMyVacationCaseStudy,
       ROUTES.opsFlow,
-      ROUTES.trustTap,
+      ROUTES.prooflynCaseStudy,
     ]);
     expect(HOME_DEMO_COPY.work.allWorkTo).toBe(ROUTES.caseStudies);
     expect(HOME_DEMO_COPY.products.items.map((item) => item.title)).toEqual(["Synapse", "Terminal"]);

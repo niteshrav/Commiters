@@ -32,6 +32,7 @@ const WORK_PAGE_CASE_STUDY_ID_BY_HREF: Record<string, string> = {
   [ROUTES.terminal]: "terminal",
   [ROUTES.synapse]: "synapse",
   [ROUTES.trustTap]: "prooflyn",
+  [ROUTES.prooflynCaseStudy]: "prooflyn",
 };
 
 export function isWorkPagePortfolioProjectId(projectId: string): boolean {

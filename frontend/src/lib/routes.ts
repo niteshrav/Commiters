@@ -17,6 +17,7 @@ export const ROUTES = {
   prospectIqCaseStudy: "/work/prospectiq-ai",
   ecoRouteCaseStudy: "/work/ecoroute-intelligence",
   newsoraCaseStudy: "/work/newsora",
+  prooflynCaseStudy: "/work/prooflyn",
   /** Legacy URL — redirect to BrowseMyVacation case study */
   nextsaasCaseStudy: "/case-studies/nextsaas",
   commitersCaseStudyLegacy: "/case-studies/commiters",
@@ -118,6 +119,7 @@ export const APP_ROUTE_PATHS: RoutePath[] = [
   ROUTES.prospectIqCaseStudy,
   ROUTES.ecoRouteCaseStudy,
   ROUTES.newsoraCaseStudy,
+  ROUTES.prooflynCaseStudy,
   ROUTES.trustTap,
   ROUTES.opsFlow,
   ROUTES.synapse,

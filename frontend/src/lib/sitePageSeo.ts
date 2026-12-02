@@ -195,6 +195,14 @@ export function aiSummarizerCaseStudyPageSeo(): PageSeoInput {
   });
 }
 
+export function prooflynCaseStudyPageSeo(): PageSeoInput {
+  return page({
+    title: pageTitle("Prooflyn Case Study"),
+    description: "How Commiters built Prooflyn, a QR and NFC feedback product for local businesses.",
+    path: ROUTES.prooflynCaseStudy,
+  });
+}
+
 export function neardropCaseStudyPageSeo(): PageSeoInput {
   return page({
     title: pageTitle(NEARDROP_CASE_STUDY_COPY.documentTitle),

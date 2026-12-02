@@ -49,6 +49,7 @@ export const SITEMAP_PAGE_COPY = {
         { label: "Services", to: ROUTES.services, description: "AI operational engineering and custom web systems." },
         { label: "Work", to: ROUTES.caseStudies, description: "Case studies and shipped products." },
         { label: "Prooflyn", to: ROUTES.trustTap, description: "Our trust and verification product." },
+        { label: "Prooflyn case study", to: ROUTES.prooflynCaseStudy, description: "How Commiters built the merchant feedback experience." },
         { label: "OpsFlow AI", to: ROUTES.opsFlow, description: "Free invoice-to-Excel sandbox for operations teams." },
         { label: "Synapse", to: ROUTES.synapse, description: "The company's single source of truth for people, work, money, and policy." },
         { label: "Terminal", to: ROUTES.terminal, description: "Candidate screens, engineer onboarding, and delivery curriculum." },

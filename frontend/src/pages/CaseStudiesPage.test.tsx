@@ -108,7 +108,7 @@ describe("CaseStudiesPage", () => {
     );
     expect(within(byId("prooflyn")).getByRole("link", { name: /View Case Study/i, hidden: true })).toHaveAttribute(
       "href",
-      ROUTES.trustTap,
+      ROUTES.prooflynCaseStudy,
     );
     expect(within(byId("prooflyn")).getByRole("link", { name: /Live Demo/i, hidden: true })).toHaveAttribute(
       "href",

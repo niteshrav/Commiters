@@ -143,8 +143,8 @@ export function mapCmsProjectToCaseStudy(project: Record<string, unknown>, index
     gridSpan: workLayout?.gridSpan ?? fallback?.gridSpan ?? (isFeatured ? "wide" : "narrow"),
     layout: workLayout?.layout ?? fallback?.layout ?? (isFeatured ? "horizontal" : "stacked"),
     detailsLabel: fallback?.detailsLabel ?? "View Project Details",
-    detailsHref: normalizedUrl || fallback?.detailsHref || ROUTES.caseStudies,
-    external: /^https?:\/\//i.test(projectUrl),
+    detailsHref: portfolioId === "prooflyn" ? ROUTES.prooflynCaseStudy : normalizedUrl || fallback?.detailsHref || ROUTES.caseStudies,
+    external: portfolioId !== "prooflyn" && /^https?:\/\//i.test(projectUrl),
   };
 }
 

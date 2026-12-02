@@ -32,6 +32,7 @@ const paths = [
   "/work/prospectiq-ai",
   "/work/ecoroute-intelligence",
   "/work/newsora",
+  "/work/prooflyn",
   "/products/prooflyn",
   "/products/opsflow",
   "/products/synapse",

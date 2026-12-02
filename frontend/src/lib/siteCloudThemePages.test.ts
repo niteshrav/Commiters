@@ -17,6 +17,7 @@ const DELEGATING_PAGES = [
   "MultiRoleCrmCaseStudyPage.tsx",
   "NextSaasCaseStudyPage.tsx",
   "NewsoraCaseStudyPage.tsx",
+  "ProoflynCaseStudyPage.tsx",
   "SynapsePage.tsx",
   "TerminalPage.tsx",
   "WebsiteDevelopmentUdaipurPage.tsx",

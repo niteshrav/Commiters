@@ -208,7 +208,7 @@ export const CASE_STUDY_PORTFOLIO_EXTRAS: CaseStudyProject[] = [
     gridSpan: "narrow",
     layout: "stacked",
     detailsLabel: "View Project Details",
-    detailsHref: ROUTES.trustTap,
+    detailsHref: ROUTES.prooflynCaseStudy,
   },
   {
     id: "newsora",

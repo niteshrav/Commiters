@@ -18,6 +18,7 @@ export function buildSitemapPublicPaths(): string[] {
     ROUTES.prospectIqCaseStudy,
     ROUTES.ecoRouteCaseStudy,
     ROUTES.newsoraCaseStudy,
+    ROUTES.prooflynCaseStudy,
     ROUTES.trustTap,
     ROUTES.opsFlow,
     ROUTES.synapse,

@@ -61,6 +61,29 @@ export type WorkStudyVisual = {
 };
 
 export const WORK_CASE_STUDY_VISUALS: Record<string, WorkStudyVisual> = {
+  prooflyn: {
+    pipeline: {
+      kicker: "Feedback loop",
+      title: "From the counter to the dashboard",
+      lead: "A physical touchpoint connects the visit to a record the merchant can review.",
+      steps: [
+        { id: "touchpoint", label: "QR or NFC", detail: "The customer opens the feedback page at the venue." },
+        { id: "note", label: "Customer feedback", detail: "The visitor can leave a note about the experience." },
+        { id: "review", label: "Merchant review", detail: "The merchant checks feedback and decides how to follow up." },
+      ],
+    },
+    table: {
+      kicker: "Product surfaces",
+      title: "What each view is for",
+      lead: "The customer and the merchant see different parts of the same feedback workflow.",
+      columns: ["Surface", "What it supports"],
+      rows: [
+        { id: "scan", cells: ["QR stand or NFC tag", "Opens the mobile feedback experience."] },
+        { id: "dashboard", cells: ["Merchant dashboard", "Lets owners review feedback and identify recurring issues."] },
+        { id: "locations", cells: ["Location views", "Keeps feedback and activity tied to the venue."] },
+      ],
+    },
+  },
   "browse-my-vacation": {
     pipeline: {
       kicker: "Enquiry path",

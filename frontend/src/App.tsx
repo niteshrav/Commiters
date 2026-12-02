@@ -29,6 +29,7 @@ import SitemapPage from "./pages/SitemapPage";
 import ThankYouPage from "./pages/ThankYouPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import TrustTapPage from "./pages/TrustTapPage";
+import ProoflynCaseStudyPage from "./pages/ProoflynCaseStudyPage";
 import OpsFlowPage from "./pages/OpsFlowPage";
 import SynapsePage from "./pages/SynapsePage";
 import TerminalPage from "./pages/TerminalPage";
@@ -81,6 +82,7 @@ export default function App() {
         <Route path={ROUTES.prospectIqCaseStudy} element={<ProspectIqCaseStudyPage />} />
         <Route path={ROUTES.ecoRouteCaseStudy} element={<EcoRouteCaseStudyPage />} />
         <Route path={ROUTES.newsoraCaseStudy} element={<NewsoraCaseStudyPage />} />
+        <Route path={ROUTES.prooflynCaseStudy} element={<ProoflynCaseStudyPage />} />
         <Route path={ROUTES.commitersCaseStudyLegacy} element={<Navigate to={ROUTES.commitersCaseStudy} replace />} />
         <Route path={ROUTES.aiSummarizerCaseStudyLegacy} element={<Navigate to={ROUTES.aiSummarizerCaseStudy} replace />} />
         <Route path={ROUTES.neardropCaseStudyLegacy} element={<Navigate to={ROUTES.neardropCaseStudy} replace />} />

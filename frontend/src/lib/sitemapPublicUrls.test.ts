@@ -11,6 +11,7 @@ describe("sitemapPublicUrls", () => {
   it("lists every indexable marketing route", () => {
     const paths = buildSitemapPublicPaths();
     expect(paths).toContain("/products/prooflyn");
+    expect(paths).toContain("/work/prooflyn");
     expect(paths).not.toContain("/products/trusttap");
     expect(paths).toContain("/products/opsflow");
     expect(paths).toContain("/privacy-policy");
