@@ -392,6 +392,56 @@ html[data-theme="dark"] :is(.privacy-policy-page, .privacy-policy-content, .term
   background-color: var(--page-background);
 }
 
+html[data-theme="dark"] :is(
+  .cookie-policy-manage-inner,
+  .work-hero-mockup,
+  .trusttap-hero-showcase-image,
+  .svc-detail-hero-visual,
+  .wflow-hero-visual
+) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .cookie-policy-manage-inner .cookie-policy-manage-body {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .join-us-resume-dropzone {
+  background: var(--surface);
+  border-color: var(--silver-muted);
+}
+
+html[data-theme="dark"] .join-us-resume-dropzone:is(:hover, :focus-visible) {
+  background: var(--surface-soft);
+  border-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .join-us-resume-dropzone:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .home-demo-page :is(.eyebrow, .problem .icon, .planner .choice .cicon) {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .sitemap-page {
+  background: var(--page-background);
+}
+
+html[data-theme="dark"] .sitemap-page .sitemap-bottom-box {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .privacy-policy-page .privacy-policy-callout,
+html[data-theme="dark"] .terms-page .terms-highlight {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
 html[data-theme="dark"] :is(.cookie-policy-section-body, .cookie-policy-category-body, .cookie-policy-disclaimer) {
   color: var(--body-text);
 }
@@ -540,6 +590,15 @@ html[data-theme="dark"] .webapp-page {
   --webapp-blue: var(--stitch-blue);
 }
 
+html[data-theme="dark"] .webapp-page .webapp-hero-visual :is(
+  .webapp-checks,
+  .webapp-tower li,
+  .webapp-float--deploy
+) {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
 html[data-theme="dark"] .webapp-page .webapp-engage {
   color: var(--text);
   background: var(--surface);
@@ -558,8 +617,24 @@ html[data-theme="dark"] .webapp-page .webapp-stack.bg-white\/80 {
   box-shadow: none;
 }
 
+html[data-theme="dark"] .webapp-page .webapp-stack-badge {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .webapp-page .webapp-stack-badge img {
+  filter: brightness(0) invert(1);
+}
+
 html[data-theme="dark"] .wflow-page {
   --wflow-slate: var(--body-text);
+  --wflow-indigo: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .wflow-page .wflow-pipeline-step {
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 html[data-theme="dark"] .trusttap-page {
@@ -573,6 +648,37 @@ html[data-theme="dark"] .trusttap-page {
 html[data-theme="dark"] .utilities-page {
   --util-navy: var(--text);
   --util-muted: var(--body-text);
+  --util-blue: var(--stitch-blue);
+  --util-green: #6ee7b7;
+}
+
+html[data-theme="dark"] .utilities-page :is(
+  .utilities-tool-card,
+  .utilities-banner,
+  .utilities-hero-card,
+  .utilities-float:not(.utilities-float--note),
+  .utilities-why li
+) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .utilities-page :is(
+  .utilities-flow span,
+  .utilities-gst-sheet,
+  .utilities-banner-visual span,
+  .utilities-why-icon
+) {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .utilities-page .utilities-why-icon--hours {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .utilities-page .utilities-why-icon--experts {
+  color: #fbbf24;
 }
 
 html[data-theme="dark"] .site-shell .site-cloud-theme {
@@ -717,6 +823,10 @@ html[data-theme="dark"] .about-founder-linkedin:hover {
   color: #d6e6ff;
 }
 
+html[data-theme="dark"] .about-bottom-cta {
+  background: transparent;
+}
+
 html[data-theme="dark"] .trusttap-page :is(
   .trusttap-feature-card,
   .trusttap-benefit-card,
@@ -840,8 +950,75 @@ html[data-theme="dark"] .work-case-study :is(.wcs-toggle.is-active, .wcs-step.is
   box-shadow: 0 0 0 1px var(--wcs-blue);
 }
 
+html[data-theme="dark"] .studio-product-visual:has(> img[src="/assets/case-studies/multi-role-crm.png"]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .studio-product-visual > img[src="/assets/case-studies/multi-role-crm.png"],
+html[data-theme="dark"] .multi-role-crm-case-study-hero-image {
+  /* The white frame is part of the image asset. */
+  clip-path: inset(4% 6% 4.5% 4.25% round 12px);
+}
+
 html[data-theme="dark"] .work-case-study .wcs-stack-item img {
   filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .faq-page {
+  background: var(--page-background);
+}
+
+html[data-theme="dark"] .faq-page .faq-intro-section {
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .faq-page .faq-sidebar-label,
+html[data-theme="dark"] .faq-page .faq-category-title svg {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .faq-page .faq-sidebar-link {
+  color: var(--body-text);
+}
+
+html[data-theme="dark"] .faq-page .faq-sidebar-link:hover,
+html[data-theme="dark"] .faq-page .faq-sidebar-link:focus-visible,
+html[data-theme="dark"] .faq-page .faq-sidebar-link--active {
+  color: var(--stitch-blue);
+  background: var(--surface-soft);
+  border-left-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .faq-page .faq-accordion-list,
+html[data-theme="dark"] .faq-page .faq-accordion-item,
+html[data-theme="dark"] .faq-page .faq-bottom-cta-box {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .faq-page .faq-accordion-trigger:hover {
+  color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .faq-page .faq-bottom-cta-box:hover {
+  border-color: var(--stitch-blue);
+}
+
+html[data-theme="dark"] .faq-page .faq-bottom-cta-btn {
+  color: var(--page-background);
+}
+
+html[data-theme="dark"] .faq-page .faq-bottom-cta-btn:hover {
+  color: var(--page-background);
+}
+
+html[data-theme="dark"] .faq-page :is(
+  .faq-sidebar-link,
+  .faq-accordion-trigger,
+  .faq-bottom-cta-btn
+):focus-visible {
+  outline-color: var(--stitch-blue);
 }
 
 html[data-theme="dark"] .home-demo-page {
@@ -971,7 +1148,7 @@ html[data-theme="dark"] .open-positions-hero-band {
 
 html[data-theme="dark"] .route-shell :is(
   [class*="card"]:not(.cards):not(.webapp-cards):not(.dm-card-grid):not([class*="image"]):not([class*="media"]):not([class*="icon"]):not([class*="badge"]):not([class*="hero"]):not([class*="dark"]):not([class*="cta"]),
-  [class*="panel"]:not([class*="hero"]):not([class*="dark"]),
+  [class*="panel"]:not(.faq-accordion-panel):not([class*="hero"]):not([class*="dark"]),
   [class*="form"]:not([class*="hero"])
 ) {
   color: var(--text);

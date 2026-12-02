@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { runImageCheck } from "./imageTestPython";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,14 +26,7 @@ function readPngDimensions(relativePath: string): { width: number; height: numbe
 function hasVividAnalyticsDashboard(relativePath: string): boolean {
   const absolutePath = join(publicRoot, relativePath);
   const scriptPath = join(scriptsRoot, "has-vivid-analytics-dashboard.py");
-  try {
-    execSync(`python3 ${JSON.stringify(scriptPath)} ${JSON.stringify(absolutePath)}`, {
-      encoding: "utf8",
-    });
-    return true;
-  } catch {
-    return false;
-  }
+  return runImageCheck(scriptPath, absolutePath);
 }
 
 describe("caseStudiesNextSaasImage", () => {

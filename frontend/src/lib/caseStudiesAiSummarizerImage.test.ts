@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { runImageCheck } from "./imageTestPython";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,15 +35,7 @@ function rightEdgeHasMockupGutterGreySeam(relativePath: string): boolean {
     "scripts",
     "has-mockup-gutter-grey-seam.py",
   );
-  try {
-    execSync(
-      `python3 ${JSON.stringify(scriptPath)} ${JSON.stringify(absolutePath)} ${CASE_STUDIES_MOCKUP_GUTTER_GREY_MIN} ${CASE_STUDIES_MOCKUP_GUTTER_GREY_MAX}`,
-      { encoding: "utf8" },
-    );
-    return false;
-  } catch {
-    return true;
-  }
+  return !runImageCheck(scriptPath, absolutePath, CASE_STUDIES_MOCKUP_GUTTER_GREY_MIN, CASE_STUDIES_MOCKUP_GUTTER_GREY_MAX);
 }
 
 function rightEdgeHasUniformDarkGutterSeam(relativePath: string): boolean {
@@ -55,15 +47,7 @@ function rightEdgeHasUniformDarkGutterSeam(relativePath: string): boolean {
     "scripts",
     "has-mockup-dark-gutter-edge.py",
   );
-  try {
-    execSync(
-      `python3 ${JSON.stringify(scriptPath)} ${JSON.stringify(absolutePath)} ${CASE_STUDIES_MOCKUP_DARK_GUTTER_GREY_MIN} ${CASE_STUDIES_MOCKUP_DARK_GUTTER_GREY_MAX}`,
-      { encoding: "utf8" },
-    );
-    return false;
-  } catch {
-    return true;
-  }
+  return !runImageCheck(scriptPath, absolutePath, CASE_STUDIES_MOCKUP_DARK_GUTTER_GREY_MIN, CASE_STUDIES_MOCKUP_DARK_GUTTER_GREY_MAX);
 }
 
 describe("caseStudiesAiSummarizerImage", () => {

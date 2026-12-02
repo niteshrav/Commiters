@@ -509,8 +509,8 @@
 .open-positions-final-cta {
   margin-top: clamp(32px, 5vw, 48px);
   padding: clamp(32px, 4vw, 44px);
-  border: 1px solid var(--border, #e5e7eb);
-  background: #ffffff;
+  border: 0;
+  background: transparent;
 }
 
 .open-positions-final-cta h2 {
@@ -605,4 +605,8 @@
 [data-theme="dark"] .open-positions-card-tags span,
 [data-theme="dark"] .open-positions-badge {
   background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .open-positions-page {
+  background: transparent;
 }

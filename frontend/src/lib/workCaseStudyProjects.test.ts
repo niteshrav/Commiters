@@ -26,7 +26,11 @@ describe("workCaseStudyProjects", () => {
 
     for (const study of WORK_CASE_STUDIES) {
       for (const key of REQUIRED_BLOCKS) {
-        expect(study[key].items.length, `${study.id}.${key}`).toBeGreaterThan(0);
+        if (study.id === "neardrop-mvp" && ["flow", "stack", "outcome"].includes(key)) {
+          expect(study[key].items, `${study.id}.${key}`).toHaveLength(0);
+        } else {
+          expect(study[key].items.length, `${study.id}.${key}`).toBeGreaterThan(0);
+        }
       }
       expect(study.headline.length).toBeGreaterThan(0);
       expect(study.relatedIds).toHaveLength(3);

@@ -236,4 +236,22 @@ describe("theme CSS tokens", () => {
     expect(darkCss).toContain(".studio-product-page .sp-btn.secondary");
     expect(studioProductCss).toContain(".studio-product-page .sp-card");
   });
+
+  it("keeps FAQ navigation, dividers, and CTA readable in dark mode", () => {
+    expect(darkCss).toMatch(
+      /html\[data-theme="dark"\] \.faq-page\s*\{\s*background:\s*var\(--page-background\);/,
+    );
+    expect(darkCss).toMatch(
+      /html\[data-theme="dark"\] \.faq-page \.faq-sidebar-link:hover,\s*html\[data-theme="dark"\] \.faq-page \.faq-sidebar-link:focus-visible,\s*html\[data-theme="dark"\] \.faq-page \.faq-sidebar-link--active\s*\{[^}]*color:\s*var\(--stitch-blue\);[^}]*background:\s*var\(--surface-soft\);[^}]*border-left-color:\s*var\(--stitch-blue\);/,
+    );
+    expect(darkCss).toMatch(
+      /html\[data-theme="dark"\] \.faq-page \.faq-accordion-list,\s*html\[data-theme="dark"\] \.faq-page \.faq-accordion-item,\s*html\[data-theme="dark"\] \.faq-page \.faq-bottom-cta-box\s*\{\s*border-color:\s*var\(--border\);/,
+    );
+    expect(darkCss).toMatch(
+      /html\[data-theme="dark"\] \.faq-page \.faq-bottom-cta-btn\s*\{\s*color:\s*var\(--page-background\);/,
+    );
+    expect(darkCss).toMatch(
+      /html\[data-theme="dark"\] \.faq-page :is\([\s\S]*?\.faq-bottom-cta-btn\s*\):focus-visible\s*\{\s*outline-color:\s*var\(--stitch-blue\);/,
+    );
+  });
 });

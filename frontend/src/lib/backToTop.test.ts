@@ -10,7 +10,7 @@ import {
   shouldShowBackToTop,
 } from "./backToTop";
 
-const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8");
+const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8").replace(/\r\n/g, "\n");
 
 describe("backToTop", () => {
   it("shows the floating control after the page has scrolled past the threshold", () => {

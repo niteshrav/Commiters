@@ -7,7 +7,7 @@ import {
   TRUSTTAP_SECTION_SHELL_CLASS,
 } from "./trustTapPageLayout";
 
-const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8");
+const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8").replace(/\r\n/g, "\n");
 const trustTapCss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles/trustTap.css"), "utf8");
 
 describe("trustTapPageLayout", () => {

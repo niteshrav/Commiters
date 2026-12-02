@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { createLead } from "../lib/api";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { getRecaptchaSiteKey, getRecaptchaToken, loadRecaptcha } from "../lib/recaptcha";
 import { usePageSeo } from "../hooks/usePageSeo";
 import { ROUTES } from "../lib/routes";
@@ -144,7 +145,7 @@ export default function ProjectReadinessPage() {
   const progress = onReport ? 100 : Math.round((step / READINESS_STEPS.length) * 100);
 
   return (
-    <div className="prc" data-testid="project-readiness-page">
+    <div className={withSiteCloudTheme("prc")} data-testid="project-readiness-page">
       <section className="prc-hero section">
         <p className="prc-kicker">Start a project</p>
         <h1>Is Your Project Ready for Development?</h1>

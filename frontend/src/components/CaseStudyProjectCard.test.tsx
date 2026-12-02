@@ -59,7 +59,7 @@ describe("CaseStudyProjectCard", () => {
     const card = screen.getByTestId("case-study-card");
     expect(card).toHaveClass("case-study-card--grid-narrow", "case-study-card--stacked");
     expect(card).toHaveAttribute("data-case-study-id", "governed-ai");
-    expect(screen.getByText("MCP")).toBeInTheDocument();
+    expect(screen.getByText("Checked connection")).toBeInTheDocument();
     expect(screen.getByText(WORK_PAGE_PROJECT_PRESENTATION["governed-ai"].blurb)).toBeInTheDocument();
     expect(screen.queryByText(project.problem)).not.toBeInTheDocument();
     expect(screen.queryByText("Zero Security Leaks")).not.toBeInTheDocument();

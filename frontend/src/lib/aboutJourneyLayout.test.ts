@@ -10,7 +10,7 @@ import {
 } from "./aboutJourneyLayout";
 import { ABOUT_SECTION_SCROLL_SHELL_CLASS } from "./aboutPageContent";
 
-const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8");
+const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8").replace(/\r\n/g, "\n");
 
 describe("aboutJourneyLayout", () => {
   it("lays out four connected timeline stages", () => {

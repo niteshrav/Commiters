@@ -14,7 +14,7 @@ import {
 } from "./opsFlowPageLayout";
 
 const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles", "opsFlow.css"), "utf8");
-const siteCss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8");
+const siteCss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "styles.css"), "utf8").replace(/\r\n/g, "\n");
 
 function ruleBlock(selector: string, nextSelector: string): string {
   const start = css.indexOf(selector);

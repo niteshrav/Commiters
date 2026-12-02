@@ -149,7 +149,7 @@ describe("ServiceDetailPage", () => {
     expect(screen.getByRole("button", { name: /Awareness/i })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByText("Google Analytics 4").length).toBeGreaterThan(0);
     expect(screen.getByText("Ahrefs")).toBeInTheDocument();
-    expect(screen.getByText(/not Commiters campaign results/i)).toBeInTheDocument();
+    expect(screen.getByText(/We do not attach unnamed case-study results to this page/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "What digital marketing services does Commiters offer?" })).toHaveAttribute(
       "aria-expanded",
       "false",

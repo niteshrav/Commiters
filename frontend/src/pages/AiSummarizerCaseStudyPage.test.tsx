@@ -14,7 +14,7 @@ describe("AiSummarizerCaseStudyPage", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Documents, reduced to a decision." })).toBeInTheDocument();
     expect(screen.getByText(AI_SUMMARIZER_CASE_STUDY_COPY.description)).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { name: "Ingestion & Processing" })[0]).toBeInTheDocument();
+    expect(screen.getByText("How a document moves through")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "The problem worth solving" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Solution" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "USP of the project" })).toBeInTheDocument();
