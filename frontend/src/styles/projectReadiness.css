@@ -36,6 +36,12 @@
   padding-bottom: 72px;
 }
 
+[data-theme="dark"] .prc .prc-panel {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+}
+
 .prc-progress-meta,
 .prc-scores li,
 .prc-nav,
