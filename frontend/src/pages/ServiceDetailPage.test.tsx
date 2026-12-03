@@ -31,7 +31,7 @@ describe("ServiceDetailPage", () => {
       "href",
       AI_OPERATIONAL_AUDIT_BOOKING_HREF,
     );
-    expect(screen.getByRole("link", { name: /Request Quote/i })).toHaveAttribute("href", ROUTES.contact);
+    expect(screen.getByRole("link", { name: /Discuss Your Business Needs/i })).toHaveAttribute("href", ROUTES.contact);
     expect(screen.getByRole("link", { name: /Browse our FAQ/i })).toHaveAttribute("href", ROUTES.faq);
   });
 
@@ -98,14 +98,14 @@ describe("ServiceDetailPage", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("US P&C AGENCY OPERATIONS & AI")).toBeInTheDocument();
+    expect(screen.getByText("US INSURANCE AGENCIES")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Back-Office & AI Operations for US Insurance Agencies." }),
+      screen.getByRole("heading", { name: "Give Producers Their Day Back." }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Free your licensed producers to bind more business/i)).toBeInTheDocument();
+    expect(screen.getByText(/Licensed producers stay on new business/i)).toBeInTheDocument();
     expect(screen.getByTestId("service-detail-hero-primary-cta")).toHaveAttribute("href", ROUTES.contact);
-    expect(screen.getByTestId("service-detail-hero-primary-cta")).toHaveTextContent("Book a Discovery Call");
-    const exploreLinks = screen.getAllByRole("link", { name: "Explore Our Capabilities" });
+    expect(screen.getByTestId("service-detail-hero-primary-cta")).toHaveTextContent("Discuss Your Business Needs");
+    const exploreLinks = screen.getAllByRole("link", { name: "See the Desk Work" });
     expect(exploreLinks.length).toBeGreaterThan(0);
     expect(exploreLinks.every((link) => link.getAttribute("href") === "#ins-desk")).toBe(true);
 
@@ -128,7 +128,7 @@ describe("ServiceDetailPage", () => {
       "false",
     );
     expect(serviceDetailTitleForTests("insurance")).toBe(
-      "US P&C Insurance Agency Back-Office & AI Operations | Commiters",
+      "Back-Office Help for US Insurance Agencies | Commiters",
     );
   });
 
@@ -141,11 +141,11 @@ describe("ServiceDetailPage", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { name: "Digital Marketing & Conversion Funnels" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Request a Quote" }).every((link) => link.getAttribute("href") === ROUTES.contact)).toBe(true);
-    expect(screen.getByRole("heading", { name: /Digital marketing that drives real business growth/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Turn Interest Into Enquiries." })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Discuss Your Business Needs" }).every((link) => link.getAttribute("href") === ROUTES.contact)).toBe(true);
+    expect(screen.getByRole("heading", { name: /Search, ads, and follow-up that lead to an enquiry/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Search Engine Optimization (SEO)" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /From first click to loyal customer/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /From a first visit to a conversation/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Awareness/i })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByText("Google Analytics 4").length).toBeGreaterThan(0);
     expect(screen.getByText("Ahrefs")).toBeInTheDocument();
@@ -171,7 +171,7 @@ describe("ServiceDetailPage", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Data Engineering" })).toBeInTheDocument();
-    expect(screen.getByText("Engineering Data. Empowering Decisions.")).toBeInTheDocument();
+    expect(screen.getByText("One clear picture of the numbers the business already has.")).toBeInTheDocument();
     expect(screen.getByTestId("service-detail-about")).toBeInTheDocument();
     expect(screen.getByTestId("service-detail-problem")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Core Capabilities" })).toBeInTheDocument();
@@ -187,7 +187,7 @@ describe("ServiceDetailPage", () => {
 
   it("sets SEO titles for the new operations landings", () => {
     expect(serviceDetailTitleForTests("digital-marketing")).toBe(
-      "Digital Marketing & Conversion Funnels | Commiters",
+      "Digital Marketing | Commiters",
     );
     expect(serviceDetailTitleForTests("data-engineering")).toBe("Data Engineering Services | Commiters");
   });

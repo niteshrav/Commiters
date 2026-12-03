@@ -5,67 +5,67 @@ export const AI_OPERATIONAL_AUDIT_DOCUMENT_TITLE = "AI Operational Audits & Clou
 export const AI_OPERATIONAL_AUDIT_SEO = {
   title: AI_OPERATIONAL_AUDIT_DOCUMENT_TITLE,
   description:
-    "We audit your manual workflows, spreadsheet bottlenecks, and software stack to deliver a complete technical blueprint and AI implementation map within 48 hours. 100% of your diagnostic fee is credited directly toward your software build.",
+    "In 48 hours we look at the repeated work and the spreadsheets, and leave a written plan. The diagnostic fee is credited toward the build if you continue with us.",
   keywords:
     "AI operational audit, workflow diagnostics, spec-driven blueprint, spreadsheet automation, workflow security, Commiters diagnostic",
   path: ROUTES.aiOperationalAudit,
 } as const;
 
 export const AI_OPERATIONAL_AUDIT_HERO = {
-  eyebrow: "ENTERPRISE AI & CLOUD SYSTEMS",
-  headline: "AI Operational Audits & Cloud Diagnostics",
+  eyebrow: "A SHORT LOOK AT THE WORK",
+  headline: "See Where the Team Loses Time.",
   subheadline:
-    "We audit your manual workflows, spreadsheet bottlenecks, and software stack to deliver a complete technical blueprint and AI implementation map within 48 hours. 100% of your diagnostic fee is credited directly toward your software build.",
+    "In 48 hours we look at the repeated work, the spreadsheets, and the tools you already use, and leave a written plan. The fee is credited toward the build if you continue with us.",
 } as const;
 
-export const AI_OPERATIONAL_AUDIT_CTA_LABEL = "Book Your AI Diagnostic" as const;
+export const AI_OPERATIONAL_AUDIT_CTA_LABEL = "Book an Operational Audit" as const;
 
 export const AI_OPERATIONAL_AUDIT_PRICING = {
-  title: "Fixed-Scope AI & Technical Diagnostic",
+  title: "A fixed-price look at the work",
   indiaLabel: "India",
   indiaPrice: "₹4,999",
   internationalLabel: "International",
   internationalPrice: "$499",
   badge: "100% DEDUCTIBLE — Credited directly toward your full build",
   features: [
-    "48-Hour Operational & Data Bottleneck Audit",
+    "48-hour look at where time and data get stuck",
     "A written plan of how the software should work",
-    "Tool selection, security gap assessment, and ROI roadmap",
+    "Which tools fit, where access is too open, and what is worth doing first",
     "100% Credit Guarantee: ₹4,999 / $499 credited toward implementation when you build with us.",
   ],
 } as const;
 
-export const AI_OPERATIONAL_AUDIT_DIAGNOSE_TITLE = "What We Diagnose" as const;
+export const AI_OPERATIONAL_AUDIT_DIAGNOSE_TITLE = "What we look at" as const;
 
 export const AI_OPERATIONAL_AUDIT_DIAGNOSE = [
   {
     id: "spreadsheet-manual-bottlenecks",
-    title: "Spreadsheet & Manual Bottlenecks",
-    body: "Identify re-typing, manual invoice parsing, and slow data entry.",
+    title: "Spreadsheets and re-typing",
+    body: "Where the same invoice or record is typed again.",
   },
   {
     id: "workflow-security-policy-gaps",
-    title: "Workflow Security & Policy Gaps",
-    body: "Audit where sensitive company data is exposed to unmonitored AI tools.",
+    title: "Where company data is too open",
+    body: "Where sensitive records can reach an AI tool nobody is watching.",
   },
   {
     id: "automation-roi-roadmap",
-    title: "Automation ROI Roadmap",
-    body: "Deliver a clear cost-benefit breakdown before you write a single line of production code.",
+    title: "What is worth doing first",
+    body: "A plain comparison of cost and benefit before any build starts.",
   },
 ] as const;
 
 /** @deprecated Use AI_OPERATIONAL_AUDIT_DIAGNOSE */
 export const AI_OPERATIONAL_AUDIT_DELIVERABLES = AI_OPERATIONAL_AUDIT_DIAGNOSE;
 
-export const AI_OPERATIONAL_AUDIT_PROCESS_TITLE = "The Deliverables" as const;
+export const AI_OPERATIONAL_AUDIT_PROCESS_TITLE = "What you leave with" as const;
 
 export const AI_OPERATIONAL_AUDIT_PROCESS = [
   {
     id: "days-1-2",
     week: "Days 1–2",
-    title: "48-Hour Technical Diagnostic",
-    body: "Deep dive into operational bottlenecks, tech stack, and data flow gaps.",
+    title: "48 hours with the current work",
+    body: "We look at where time is lost, which tools are in use, and where information stops.",
   },
   {
     id: "days-3-5",
@@ -76,8 +76,8 @@ export const AI_OPERATIONAL_AUDIT_PROCESS = [
   {
     id: "days-6-plus",
     week: "Days 6+",
-    title: "Full Build Rollout & Fee Credit",
-    body: "100% of your diagnostic fee is applied directly toward production code implementation.",
+    title: "The build, with the fee credited",
+    body: "If you continue with us, the full diagnostic fee is applied to the build.",
   },
 ] as const;
 
@@ -87,7 +87,7 @@ export const AI_OPERATIONAL_AUDIT_GOVERNANCE = {
 } as const;
 
 export const AI_OPERATIONAL_AUDIT_FORM = {
-  title: "Book your diagnostic",
+  title: "Book the 48-hour look",
   nameLabel: "Name",
   namePlaceholder: "Your name",
   emailLabel: "Work Email",
@@ -95,7 +95,7 @@ export const AI_OPERATIONAL_AUDIT_FORM = {
   companyLabel: "Company Name",
   companyPlaceholder: "Company name",
   scopeLabel: "What should we scope?",
-  bottleneckLabel: "Current Manual Bottleneck Description",
+  bottleneckLabel: "Where does time go today?",
   bottleneckPlaceholder: "Where do hours disappear each week?",
   submitLabel: "Request AI Diagnostic (₹4,999 / $499)",
   scopeOptions: ["AI & Workflow Diagnostic (₹4,999 / $499)"],

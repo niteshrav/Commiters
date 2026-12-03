@@ -1,9 +1,9 @@
-import WorkCaseStudyLayout from "../components/work-case-study/WorkCaseStudyLayout";
+import AiSummarizerShowcase from "../components/ai-summarizer/AiSummarizerShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { aiSummarizerCaseStudyPageSeo } from "../lib/sitePageSeo";
-import { getWorkCaseStudy } from "../lib/workCaseStudyProjects";
 
 export default function AiSummarizerCaseStudyPage() {
   usePageSeo(aiSummarizerCaseStudyPageSeo());
-  return <WorkCaseStudyLayout study={getWorkCaseStudy("ai-summarizer")} />;
+  return <AiSummarizerShowcase className={withSiteCloudTheme()} />;
 }

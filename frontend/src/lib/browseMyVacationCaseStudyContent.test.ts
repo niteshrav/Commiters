@@ -17,13 +17,13 @@ describe("browseMyVacationCaseStudyContent", () => {
   });
 
   it("matches the BrowseMyVacation travel platform case study copy", () => {
-    expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.title).toBe("BrowseMyVacation: Curated B2C/B2B Travel Platform");
-    expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.kicker).toMatch(/B2B E-COMMERCE PLATFORM/i);
-    expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.description).toMatch(/city-first discovery/i);
+    expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.title).toBe("BrowseMyVacation: easier holiday planning");
+    expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.kicker).toMatch(/TRAVEL PLATFORM/i);
+    expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.description).toMatch(/custom quote/i);
     expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.scope.items).toEqual([
-      "City-based package discovery",
-      "Customise & Quote journeys",
-      "Vacation Meter, MICE & admin",
+      "Find trips by city",
+      "Customise and request a quote",
+      "Vacation Meter, group travel, and admin",
     ]);
     expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.metadata.coreStack.value).toMatch(/React/i);
     expect(BROWSE_MY_VACATION_CASE_STUDY_COPY.metadata.liveSite.href).toBe("https://browsemyvacations.com/");

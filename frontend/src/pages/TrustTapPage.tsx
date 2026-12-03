@@ -3,6 +3,13 @@ import TrustTapFeaturesSection from "../components/trust-tap/TrustTapFeaturesSec
 import TrustTapHeroSection from "../components/trust-tap/TrustTapHeroSection";
 import TrustTapHowItWorksSection from "../components/trust-tap/TrustTapHowItWorksSection";
 import TrustTapPortalBanner from "../components/trust-tap/TrustTapPortalBanner";
+import {
+  TrustTapDineProSection,
+  TrustTapJourneySection,
+  TrustTapPricingSection,
+  TrustTapProblemsSection,
+  TrustTapShotsSection,
+} from "../components/trust-tap/TrustTapProductExtras";
 import { useLandingPageHashScroll } from "../hooks/useLandingPageHashScroll";
 import { usePageSeo } from "../hooks/usePageSeo";
 import { withSiteCloudTheme } from "../lib/homeCloudTheme";
@@ -16,8 +23,13 @@ export default function TrustTapPage() {
   return (
     <div className={withSiteCloudTheme(TRUSTTAP_PAGE_CLASS)} data-testid="trusttap-page">
       <TrustTapHeroSection />
+      <TrustTapProblemsSection />
       <TrustTapFeaturesSection />
+      <TrustTapJourneySection />
       <TrustTapHowItWorksSection />
+      <TrustTapShotsSection />
+      <TrustTapDineProSection />
+      <TrustTapPricingSection />
       <TrustTapPortalBanner />
       <TrustTapBottomCtaSection />
     </div>

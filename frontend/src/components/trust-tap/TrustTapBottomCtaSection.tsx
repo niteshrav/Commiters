@@ -37,11 +37,21 @@ export default function TrustTapBottomCtaSection() {
               {copy.secondaryLabel}
             </Link>
           )}
-          <Link className="btn btn-primary trusttap-hero-btn-primary" to={copy.primaryHref}>
-            {copy.primaryLabel}
-          </Link>
+          {copy.primaryHref.startsWith("http") ? (
+            <a
+              className="btn btn-primary trusttap-hero-btn-primary"
+              href={copy.primaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.primaryLabel}
+            </a>
+          ) : (
+            <Link className="btn btn-primary trusttap-hero-btn-primary" to={copy.primaryHref}>
+              {copy.primaryLabel}
+            </Link>
+          )}
         </div>
-        <p className="trusttap-bottom-note">NFC-enabled. Zero app download.</p>
       </div>
     </section>
   );

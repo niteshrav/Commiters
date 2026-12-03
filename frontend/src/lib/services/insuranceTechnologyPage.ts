@@ -55,9 +55,9 @@ export const INSURANCE_TECH_FEATURES: ServiceFeature[] = [
 ];
 
 export const INSURANCE_TECH_PILLARS = [
-  { title: "Digital transformation", body: "Modernize traditional insurance operations with scalable digital platforms." },
-  { title: "Intelligent automation", body: "Reduce repetitive processes through automated workflows and intelligent systems." },
-  { title: "Connected experiences", body: "Connect customers, agents, administrators, and operations on one platform." },
+  { title: "The desk work, in software", body: "Policy, claim, and portal screens the agency can run every day." },
+  { title: "Less repeated typing", body: "The same certificate, endorsement, or notice does not have to be typed into every system." },
+  { title: "One record for the team", body: "Customers, producers, and the desk can look at the same policy and claim record." },
 ] as const;
 
 export const INSURANCE_TECH_DESK = [
@@ -71,7 +71,7 @@ export const INSURANCE_TECH_DESK = [
   },
   {
     title: "Carrier Portal & AMS Entry",
-    body: "Fast, error-free quoting prep, ACORD form preparation, loss run requests, and data entry inside your existing Agency Management System (Applied Epic, AMS360, EZLynx, HawkSoft, NowCerts).",
+    body: "Quoting prep, ACORD forms, loss-run requests, and data entry inside the agency system you already use (Applied Epic, AMS360, EZLynx, HawkSoft, NowCerts).",
   },
   {
     title: "Renewals & Remarketing Prep",
@@ -79,7 +79,7 @@ export const INSURANCE_TECH_DESK = [
   },
   {
     title: "SOP & Document Automation",
-    body: "Standardized desk checklists paired with AI-assisted document extraction (OCR/LLM) to pull data from dec pages, loss runs, and carrier notices automatically.",
+    body: "A shared checklist, plus help reading declaration pages, loss runs, and carrier notices so the details do not have to be typed again.",
   },
   {
     title: "Who This Is For",
@@ -166,12 +166,12 @@ export const INSURANCE_TECH_STACK: { label: string; items: { name: string; logo?
 ];
 
 export const INSURANCE_TECH_WHY = [
-  { title: "Scalable insurance platforms", body: "Architecture that can add a product or a portal without a rewrite." },
-  { title: "Secure application architecture", body: "Auth, permissions, and encryption designed into the build." },
-  { title: "Intelligent process automation", body: "Repetitive steps run on rules your operations team can see." },
-  { title: "Seamless API integrations", body: "Payments, documents, and partner systems connect through APIs." },
-  { title: "Customer-centric experiences", body: "Customers and agents see the same policy and claim record." },
-  { title: "Data-driven decision support", body: "Reports for underwriting and claims. People still make the decision." },
+  { title: "Room to add a product", body: "A new line or a new portal can be added without starting over." },
+  { title: "Access is decided up front", body: "Sign-in, permissions, and encryption are part of the build." },
+  { title: "Repeated steps follow a checklist", body: "The steps run on rules the operations team can see." },
+  { title: "Payments and documents connect", body: "Payments, documents, and partner systems connect to the desk." },
+  { title: "One view of the policy", body: "Customers and agents see the same policy and claim record." },
+  { title: "Reports, with a person deciding", body: "Reports for underwriting and claims. People still make the decision." },
 ] as const;
 
 export const INSURANCE_TECH_SECURITY = [
@@ -200,7 +200,7 @@ export const INSURANCE_TECH_METRICS = [
   },
   {
     title: "30/60/90-Day Renewal Pipeline",
-    body: "Zero missed renewal dates or unworked remarketing files.",
+    body: "Renewal dates and remarketing files are tracked at 30, 60, and 90 days.",
     icon: "calendar" as const,
   },
   {

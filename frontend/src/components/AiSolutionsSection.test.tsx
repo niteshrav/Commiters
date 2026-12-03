@@ -6,10 +6,13 @@ import AiSolutionsSection from "./AiSolutionsSection";
 import { AI_OPERATIONAL_AUDIT_PERSONAL_EMAIL_ERROR } from "../lib/aiOperationalAuditLeadGate";
 import {
   AI_SOLUTIONS_ARCHITECTURE,
+  AI_SOLUTIONS_AUDIT_CTA,
+  AI_SOLUTIONS_AUDIT_HREF,
   AI_SOLUTIONS_CTA_LABEL,
   AI_SOLUTIONS_FORM,
   AI_SOLUTIONS_HERO,
   AI_SOLUTIONS_OFFERINGS,
+  AI_SOLUTIONS_SECONDARY_CTA,
   AI_SOLUTIONS_STACK,
 } from "../lib/aiSolutionsPageContent";
 import { ROUTES } from "../lib/routes";
@@ -36,7 +39,7 @@ describe("AiSolutionsSection", () => {
     navigate.mockReset();
   });
 
-  it("renders hero, three offering cards, stack badges, and a scoping form", () => {
+  it("renders hero, three offering cards, stack badges, and a scoping form", async () => {
     render(
       <MemoryRouter>
         <AiSolutionsSection />
@@ -47,12 +50,18 @@ describe("AiSolutionsSection", () => {
     expect(screen.getByText(AI_SOLUTIONS_HERO.eyebrow)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: AI_SOLUTIONS_HERO.headline, level: 1 })).toBeInTheDocument();
     expect(screen.getByText(AI_SOLUTIONS_HERO.subheadline)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: AI_SOLUTIONS_CTA_LABEL })).toHaveAttribute("href", "#pipeline-scoping");
+    const workflowLinks = screen.getAllByRole("link", { name: AI_SOLUTIONS_CTA_LABEL });
+    expect(workflowLinks).toHaveLength(2);
+    expect(workflowLinks[0]).toHaveAttribute("href", "#pipeline-scoping");
+    expect(screen.getByRole("link", { name: AI_SOLUTIONS_SECONDARY_CTA })).toHaveAttribute("href", "#what-we-automate");
+    expect(screen.getByRole("link", { name: AI_SOLUTIONS_AUDIT_CTA })).toHaveAttribute("href", AI_SOLUTIONS_AUDIT_HREF);
+    expect(screen.queryByText("98%")).not.toBeInTheDocument();
+    expect(screen.getByText(/not connected to a live system/i)).toBeInTheDocument();
 
     const offerings = screen.getByTestId("ai-solutions-offerings");
-    expect(offerings).toHaveClass("aisol-cards");
+    expect(offerings).toHaveClass("aisol-service-grid");
     for (const card of AI_SOLUTIONS_OFFERINGS) {
-      expect(screen.getByRole("heading", { name: card.title, level: 2 })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: card.title, level: 3 })).toBeInTheDocument();
       expect(screen.getByText(card.body)).toBeInTheDocument();
     }
 
@@ -72,6 +81,9 @@ describe("AiSolutionsSection", () => {
     expect(screen.getByLabelText(AI_SOLUTIONS_FORM.nameLabel)).toBeRequired();
     expect(screen.getByLabelText(AI_SOLUTIONS_FORM.projectLabel)).toBeRequired();
     expect(screen.getByRole("button", { name: AI_SOLUTIONS_FORM.submitLabel })).toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole("tab", { name: /Human Review/i }));
+    expect(screen.getByText(/A person is the approval on this step/i)).toBeInTheDocument();
   });
 
   it("blocks personal email domains before submitting", async () => {

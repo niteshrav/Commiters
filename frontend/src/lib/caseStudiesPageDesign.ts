@@ -116,7 +116,7 @@ export const WORK_PAGE_PROJECT_PRESENTATION: Record<
     tags: ["Node.js", "React", "WebSockets"],
   },
   "browse-my-vacation": {
-    blurb: "A curated travel marketplace with city-first search and custom quote paths.",
+    blurb: "A travel website for holiday packages, city search, and custom quote requests.",
     badge: "Travel & Booking",
     filters: ["web", "travel"],
     tags: ["React", "Next.js", "Node.js"],

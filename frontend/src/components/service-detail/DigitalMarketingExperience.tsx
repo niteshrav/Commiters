@@ -57,7 +57,7 @@ export default function DigitalMarketingExperience({ service }: { service: Servi
       <section className="svc-detail-section" data-testid="service-detail-about">
         <div className="dm-overview">
           <div>
-            <h2 className="svc-detail-section-title">Digital marketing that drives real business growth</h2>
+            <h2 className="svc-detail-section-title">Search, ads, and follow-up that lead to an enquiry</h2>
             <p className="dm-lead">We design and manage digital marketing systems that connect acquisition, conversion, and retention.</p>
             <ul className="dm-pillars">
               {DIGITAL_MARKETING_PILLARS.map((item) => (
@@ -101,7 +101,7 @@ export default function DigitalMarketingExperience({ service }: { service: Servi
       </section>
 
       <section className="svc-detail-section" data-testid="digital-marketing-funnel">
-        <h2 className="svc-detail-section-title">From first click to loyal customer</h2>
+        <h2 className="svc-detail-section-title">From a first visit to a conversation</h2>
         <ol className="dm-funnel">
           {DIGITAL_MARKETING_FUNNEL.map((item, index) => (
             <li key={item.title}>
@@ -202,14 +202,14 @@ export default function DigitalMarketingExperience({ service }: { service: Servi
 
       <section className="svc-detail-final-cta" data-testid="service-detail-final-cta">
         <Reveal className="svc-detail-final-cta-inner">
-          <h2>Ready to turn traffic into business growth?</h2>
-          <p>Let&apos;s build a digital marketing strategy that attracts the right audience, converts visitors, and creates measurable business opportunities.</p>
+          <h2>Ready to talk about how people find you?</h2>
+          <p>Tell us where enquiries come from today, and we will suggest the search, ads, or follow-up that fits.</p>
           <div className="svc-detail-hero-actions">
             <Link className="btn btn-primary svc-detail-btn" to={NAV_CTA_TO}>
               Book an Operational Audit
             </Link>
             <Link className="btn btn-secondary svc-detail-btn" to={ROUTES.contact}>
-              Request a Quote
+              Discuss Your Business Needs
             </Link>
           </div>
         </Reveal>

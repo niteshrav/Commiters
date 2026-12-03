@@ -1,9 +1,9 @@
-import WorkCaseStudyLayout from "../components/work-case-study/WorkCaseStudyLayout";
+import NewsoraShowcase from "../components/newsora/NewsoraShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { newsoraCaseStudyPageSeo } from "../lib/sitePageSeo";
-import { getWorkCaseStudy } from "../lib/workCaseStudyProjects";
 
 export default function NewsoraCaseStudyPage() {
   usePageSeo(newsoraCaseStudyPageSeo());
-  return <WorkCaseStudyLayout study={getWorkCaseStudy("newsora")} />;
+  return <NewsoraShowcase className={withSiteCloudTheme()} />;
 }

@@ -1,26 +1,36 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import CommitersCaseStudyPage from "./CommitersCaseStudyPage";
-import { COMMITERS_CASE_STUDY_COPY } from "../lib/commitersCaseStudyContent";
 import { ROUTES } from "../lib/routes";
 
 describe("CommitersCaseStudyPage", () => {
-  it("follows the demo text arrangement with Commiters live-site copy", () => {
+  it("presents the Commiters website as an interactive business showcase", async () => {
+    const user = userEvent.setup();
     render(
       <MemoryRouter>
         <CommitersCaseStudyPage />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "The studio, engineered as a product." })).toBeInTheDocument();
-    expect(screen.getByText(COMMITERS_CASE_STUDY_COPY.subtitle)).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /View live product/i })[0]).toHaveAttribute("href", ROUTES.home);
-    expect(screen.getByRole("heading", { name: "The problem worth solving" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Solution" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "USP of the project" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Engineering behind the experience" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "The impact we created" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Live demo" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "More Than a Website. A Better Way to Connect Businesses With Technology.",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Making Complex Digital Services Easier to Understand." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Start With the Business Need. Not the Technical Details." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Website Designed Around the Customer Journey." })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Start a Project" })[0]).toHaveAttribute("href", ROUTES.projectReadiness);
+    expect(screen.getByText("React")).toBeInTheDocument();
+    expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Industries" }));
+    expect(screen.getByText(/grouped for education, healthcare, retail/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Repetitive daily tasks" }));
+    expect(screen.getByRole("heading", { name: "AI & Workflow Automation" })).toBeInTheDocument();
   });
 });

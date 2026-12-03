@@ -45,6 +45,15 @@ describe("workCaseStudyProjects", () => {
         expect(study.finalCta?.primaryLabel).toBe("Start Your Project");
         continue;
       }
+      if (study.id === "browse-my-vacation") {
+        expect(study.problem.title).toBe("The business challenge");
+        expect(study.solution.title).toBe("Our solution");
+        expect(study.usp.title).toBe("Customer experience");
+        expect(study.stack.title).toBe("Technology");
+        expect(study.outcome.title).toBe("Project outcomes");
+        expect(study.finalCta?.primaryLabel).toBe("Start a project");
+        continue;
+      }
       expect(study.problem.title).toBe(WORK_CASE_STUDY_SECTIONS.problem.title);
       expect(study.solution.title).toBe(WORK_CASE_STUDY_SECTIONS.solution.title);
       expect(study.usp.title).toBe(WORK_CASE_STUDY_SECTIONS.usp.title);

@@ -18,74 +18,62 @@ describe("trustTapPageContent", () => {
     expect(TRUSTTAP_SEO.title).toBe("Prooflyn");
     expect(TRUSTTAP_SEO.description).toBe(TRUSTTAP_HERO.tagline);
     expect(TRUSTTAP_SEO.description).not.toMatch(/ground verification|field inspection|logistics/i);
-    expect(TRUSTTAP_LIVE_URL).toBe("https://trusttap.commiters.com/");
+    expect(TRUSTTAP_LIVE_URL).toBe("https://prooflyn.commiters.com/");
   });
 
   it("references the live-site hero showcase image", () => {
-    expect(TRUSTTAP_HERO_SHOWCASE.image.src).toMatch(/prooflyn-hero-v10\.png$/);
-    expect(TRUSTTAP_HERO_SHOWCASE.image.srcSet).toMatch(/prooflyn-hero-v10@2x\.png/);
+    expect(TRUSTTAP_HERO_SHOWCASE.image.src).toBe("/assets/trusttap/live/prooflyn-hero.jpg");
+    expect(TRUSTTAP_HERO_SHOWCASE.image.alt).toMatch(/QR stand, mobile feedback form, and live dashboard/);
   });
 
   it("uses punchy hero copy and a live portal secondary CTA", () => {
     expect(TRUSTTAP_HERO.kicker).toBe(BRAND_HERO_EYEBROW_TEXT);
-    expect(TRUSTTAP_HERO.title).toBe("Engineering Public Trust at the Point of Service.");
+    expect(TRUSTTAP_HERO.title).toBe("Every Customer Visit Is an Opportunity to Improve.");
     expect(TRUSTTAP_HERO.tagline).toBe(
-      "Smart NFC/QR touchpoints that scale 5-star Google reviews while intercepting customer complaints privately.",
+      "Collect customer feedback, understand their experience and build a stronger online reputation with one simple QR-powered platform.",
     );
-    expect(TRUSTTAP_HERO.primaryLabel).toBe("Deploy Prooflyn");
-    expect(TRUSTTAP_HERO.primaryHref).toBe(ROUTES.contact);
-    expect(TRUSTTAP_HERO.secondaryLabel).toBe("Launch Merchant Portal");
-    expect(TRUSTTAP_HERO.secondaryHref).toBe(TRUSTTAP_LIVE_URL);
+    expect(TRUSTTAP_HERO.primaryLabel).toBe("Get Started With Prooflyn");
+    expect(TRUSTTAP_HERO.primaryHref).toBe("https://prooflyn.commiters.com/get-started");
+    expect(TRUSTTAP_HERO.secondaryLabel).toBe("Open admin dashboard");
+    expect(TRUSTTAP_HERO.secondaryHref).toBe("https://prooflyn.commiters.com/admin");
     expect(TRUSTTAP_HERO.secondaryLabel).not.toMatch(/commiters\.com/i);
     expect(TRUSTTAP_HERO.chips.map((chip) => chip.label)).toEqual([
-      "NFC Touchpoint Hardware",
-      "Private Grievance Interception",
-      "Weekly Merchant Intelligence",
+      "QR code at the counter",
+      "Private feedback for the owner",
+      "The same Google review option for every customer",
     ]);
   });
 
   it("lists three merchant pillars and a three-step flow", () => {
-    expect(TRUSTTAP_FEATURES.title).toBe("Built for Modern Merchants");
-    expect(TRUSTTAP_FEATURES.items.map((item) => [item.title, item.body])).toEqual([
-      [
-        "Automated Sentiment Routing",
-        "Routes positive taps directly to Google Reviews and private feedback straight to management.",
-      ],
-      [
-        "On-Premise Tap Hardware",
-        "Architectural-grade NFC & QR counter stands for billing desks and tables.",
-      ],
-      [
-        "Merchant Intelligence Digests",
-        "Weekly and monthly email reports with clear staff performance action items.",
-      ],
+    expect(TRUSTTAP_FEATURES.title).toBe("How Prooflyn Helps");
+    expect(TRUSTTAP_FEATURES.items.map((item) => item.title)).toEqual([
+      "Collect customer feedback easily.",
+      "Understand what customers think.",
+      "Improve the customer experience.",
     ]);
+    expect(TRUSTTAP_FEATURES.items.map((item) => item.body).join(" ")).not.toMatch(/positive taps|5-star/i);
 
     expect(TRUSTTAP_HOW_IT_WORKS.title).toBe("How It Works");
-    expect(TRUSTTAP_HOW_IT_WORKS.steps.map((step) => [step.title, step.body])).toEqual([
-      ["Connect", "Link your Google Business profile."],
-      ["Anchor", "Place NFC hardware at customer touchpoints."],
-      ["Scale", "Watch 5-star reviews grow while acting on weekly reports."],
+    expect(TRUSTTAP_HOW_IT_WORKS.steps.map((step) => step.title)).toEqual([
+      "Create a business",
+      "Print the QR",
+      "Collect and improve",
     ]);
   });
 
   it("defines the portal banner and bottom CTA to the live platform", () => {
-    expect(TRUSTTAP_PORTAL_BANNER.title).toBe(
-      "Need deep platform specs & live dashboard previews?",
-    );
-    expect(TRUSTTAP_PORTAL_BANNER.subtext).toBe(
-      "Explore our dedicated merchant portal for hardware options, enterprise tiers, and live demo access.",
-    );
-    expect(TRUSTTAP_PORTAL_BANNER.ctaLabel).toBe("Explore Dedicated Platform");
+    expect(TRUSTTAP_PORTAL_BANNER.title).toBe("The live product is ready to set up.");
+    expect(TRUSTTAP_PORTAL_BANNER.subtext).toMatch(/admin dashboard/);
+    expect(TRUSTTAP_PORTAL_BANNER.ctaLabel).toBe("Open the Prooflyn site");
     expect(TRUSTTAP_PORTAL_BANNER.href).toBe(TRUSTTAP_LIVE_URL);
     expect(TRUSTTAP_PORTAL_BANNER.ctaLabel).not.toMatch(/commiters\.com/i);
 
-    expect(TRUSTTAP_BOTTOM_CTA.title).toBe("Ready to protect and grow your on-premise reputation?");
-    expect(TRUSTTAP_BOTTOM_CTA.subtext).toBe("Deploy Prooflyn hardware today or access our live merchant suite.");
-    expect(TRUSTTAP_BOTTOM_CTA.primaryLabel).toBe("Deploy Prooflyn");
-    expect(TRUSTTAP_BOTTOM_CTA.primaryHref).toBe(ROUTES.contact);
-    expect(TRUSTTAP_BOTTOM_CTA.secondaryLabel).toBe("Access Merchant Hub");
-    expect(TRUSTTAP_BOTTOM_CTA.secondaryHref).toBe(TRUSTTAP_LIVE_URL);
+    expect(TRUSTTAP_BOTTOM_CTA.title).toBe("Turn Every Visit Into an Opportunity to Improve.");
+    expect(TRUSTTAP_BOTTOM_CTA.subtext).toMatch(/download your QR/);
+    expect(TRUSTTAP_BOTTOM_CTA.primaryLabel).toBe("Get Started With Prooflyn");
+    expect(TRUSTTAP_BOTTOM_CTA.primaryHref).toBe("https://prooflyn.commiters.com/get-started");
+    expect(TRUSTTAP_BOTTOM_CTA.secondaryLabel).toBe("Open admin dashboard");
+    expect(TRUSTTAP_BOTTOM_CTA.secondaryHref).toBe("https://prooflyn.commiters.com/admin");
     expect(TRUSTTAP_BOTTOM_CTA.secondaryLabel).not.toMatch(/commiters\.com/i);
   });
 });

@@ -5,20 +5,20 @@ export const WEB_APPLICATIONS_DOCUMENT_TITLE = "Custom Business Platforms | Comm
 export const WEB_APPLICATIONS_SEO = {
   title: WEB_APPLICATIONS_DOCUMENT_TITLE,
   description:
-    "Portals and business software your team uses every day, built with Vite, React, Express, and MongoDB from a plan we agree first.",
+    "Portals and business software your team uses every day, agreed in a written plan before we build. The build uses Vite, React, Express, and MongoDB.",
   keywords:
     "spec-driven platforms, full-stack web, B2B portals, Vite, React, Express, MongoDB, RLS, A2UI, Commiters",
   path: ROUTES.webApplications,
 } as const;
 
 export const WEB_APPLICATIONS_HERO = {
-  eyebrow: "BUSINESS PLATFORMS",
-  headline: "Custom Business Platforms",
+  eyebrow: "SOFTWARE YOUR TEAM USES",
+  headline: "Software That Matches How You Already Work.",
   subheadline:
-    "Portals and business software your team uses every day, built with Vite, React, Express, and MongoDB from a plan we agree first.",
+    "Portals, client areas, and everyday tools, agreed in a written plan before we build. People only see the records they are allowed to see.",
 } as const;
 
-export const WEB_APPLICATIONS_CTA_LABEL = "Request Platform Estimate" as const;
+export const WEB_APPLICATIONS_CTA_LABEL = "Discuss Your Business Needs" as const;
 
 export const WEB_APPLICATIONS_CAPABILITIES = [
   {

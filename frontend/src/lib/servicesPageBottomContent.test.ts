@@ -29,7 +29,7 @@ function ruleBlock(selector: string, nextSelector: string): string {
 describe("servicesPageBottomContent", () => {
   it("uses the services CTA copy from the Stitch screenshot", () => {
     expect(SERVICES_BOTTOM_CTA.subtext).toBe(
-      "Book a 48-hour AI Operational Audit to map spreadsheet bottlenecks and leave with a working automation prototype.",
+      "Book a 48-hour look at the repeated work and the spreadsheets, and leave with a written plan.",
     );
     expect(SERVICES_BOTTOM_CTA.subtext).not.toBe(SERVICES_REJECTED_BOTTOM_CTA_SUBTEXT);
   });
@@ -38,7 +38,7 @@ describe("servicesPageBottomContent", () => {
     expect(SERVICES_BOTTOM_CTA.primaryLabel).toBe("Book Operational Audit");
     expect(SERVICES_BOTTOM_CTA.primaryHref).toBe(AI_OPERATIONAL_AUDIT_BOOKING_HREF);
     expect(SERVICES_BOTTOM_CTA.primaryHref).not.toContain("calendly.com");
-    expect(SERVICES_BOTTOM_CTA.secondaryLabel).toBe("View Our Stack");
+    expect(SERVICES_BOTTOM_CTA.secondaryLabel).toBe("See How We Work");
     expect(SERVICES_BOTTOM_CTA.secondaryHref).toBe(ROUTES.about);
   });
 

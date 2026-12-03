@@ -19,25 +19,26 @@ describe("aiSolutionsPageContent", () => {
   });
 
   it("uses the custom AI engineering hero copy", () => {
-    expect(AI_SOLUTIONS_HERO.eyebrow).toBe("AI FOR EVERYDAY WORK");
-    expect(AI_SOLUTIONS_HERO.headline).toBe("AI & Workflow Systems");
+    expect(AI_SOLUTIONS_HERO.eyebrow).toBe("AI FOR EVERYDAY BUSINESS");
+    expect(AI_SOLUTIONS_HERO.headline).toBe("Make Everyday Business Work Simpler.");
     expect(AI_SOLUTIONS_HERO.subheadline).toBe(
-      "We read invoices and office documents and turn repeated back-office work into steps a person can still approve. You are not locked to one AI vendor.",
+      "We help businesses reduce repetitive work, process documents faster and connect everyday tasks using practical AI and automation.",
     );
-    expect(AI_SOLUTIONS_CTA_LABEL).toBe("Talk through the workflow");
+    expect(AI_SOLUTIONS_CTA_LABEL).toBe("Explore Your Workflow");
   });
 
   it("lists capabilities, architecture pillars, and a pre-selected governed AI form", () => {
     expect(AI_SOLUTIONS_OFFERINGS.map((card) => card.title)).toEqual([
-      "Documents in, records out",
-      "Field and office, on one path",
-      "You are not locked to one vendor",
+      "Invoice Processing",
+      "Document Management",
+      "Approval Workflows",
+      "Daily Task Automation",
     ]);
     expect(AI_SOLUTIONS_ARCHITECTURE.map((card) => card.title)).toEqual([
-      "A checked link to your data",
-      "Two checks before it runs",
-      "Only that person's records",
-      "A person confirms the important change",
+      "Human review requirements",
+      "Access controls",
+      "AI provider flexibility",
+      "Cloud deployment options",
     ]);
     expect(AI_SOLUTIONS_STACK.map((item) => item.label)).toEqual([
       "Gemini",

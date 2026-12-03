@@ -3,42 +3,42 @@ import type { ServiceFeature } from "./types";
 export const DATA_ENGINEERING_FEATURES: ServiceFeature[] = [
   {
     title: "Data Pipeline Development",
-    description: "ETL, ELT, and streaming jobs that run without a manual handoff.",
+    description: "A scheduled job that moves records from one tool to another, without someone exporting a file.",
     icon: "automation",
   },
   {
     title: "Data Warehousing",
-    description: "A cloud warehouse, lake, or lakehouse as the one place to query.",
+    description: "One place the team can look up the numbers, instead of a new spreadsheet each month.",
     icon: "scale",
   },
   {
     title: "Big Data Engineering",
-    description: "Spark-scale processing for volumes a single database job cannot hold.",
+    description: "Handling volumes that are too large for one ordinary database job.",
     icon: "performance",
   },
   {
     title: "Data Integration",
-    description: "APIs, databases, and partner feeds joined onto one model.",
+    description: "Records from different tools, brought onto one shared definition.",
     icon: "maintain",
   },
   {
     title: "Data Quality & Governance",
-    description: "Validation, access rules, and an owner before bad records spread.",
+    description: "Checks, access rules, and a named owner before a bad record spreads.",
     icon: "secure",
   },
   {
     title: "Cloud Data Engineering",
-    description: "Pipelines on AWS, Azure, or Google Cloud, including the migration.",
+    description: "The same work on AWS, Azure, or Google Cloud, including a move from the current setup.",
     icon: "mvp",
   },
   {
     title: "Data Analytics & BI",
-    description: "Models and automated reports for Power BI, Tableau, and Looker.",
+    description: "Numbers prepared for the reports people already open in Power BI, Tableau, or Looker.",
     icon: "seo",
   },
   {
     title: "AI & ML Data Infrastructure",
-    description: "Feature tables and vector stores prepared for models.",
+    description: "A clean set of records prepared for an AI or a prediction model.",
     icon: "ai",
   },
 ];

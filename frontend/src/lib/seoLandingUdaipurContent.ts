@@ -52,33 +52,33 @@ export const WEBSITE_DEVELOPMENT_UDAPUR: SeoLandingPageContent = {
   },
   hero: {
     kicker: "Udaipur · Rajasthan",
-    title: "Website development in Udaipur that ships production-ready",
+    title: "A website for your Udaipur business that the team can update.",
     subtext:
-      "We design and build premium marketing sites, product landing pages, and full-stack web applications for founders who need speed, clarity, and maintainable code.",
+      "We design and build company sites, product pages, and web applications for founders who need a clear public presence.",
   },
   sections: [
     {
-      title: "Why Udaipur teams choose Commiters",
+      title: "What a Udaipur business gets",
       paragraphs: [
-        "Commiters is an engineering studio in Udaipur focused on custom software—not templates. We pair sharp UX with modern React stacks, performance budgets, and SEO foundations so your site ranks and converts.",
+        "Commiters is based in Udaipur and builds custom sites for local and remote clients. The page is written around the offer, works on a phone, and can be found in search.",
       ],
       bullets: [
-        "Responsive UI aligned with your brand",
-        "Core Web Vitals and accessibility baked in",
-        "CMS-ready or fully static deploy options",
-        "Clear milestones from discovery to launch",
+        "A layout that matches the brand",
+        "A page that stays usable on a phone and for people using assistive tools",
+        "A site the team can edit, or a simple published site",
+        "A written sequence from the first conversation to launch",
       ],
     },
     {
       title: "What we deliver",
       paragraphs: [
-        "From corporate websites to SaaS marketing sites, we handle architecture, implementation, analytics hooks, and handoff documentation your team can extend.",
+        "From a company brochure site to a product page, we build the site, connect the enquiry form, and leave notes the team can use.",
       ],
       bullets: [
-        "Marketing & brochure websites",
-        "Product landing pages and lead funnels",
-        "Headless CMS or static content workflows",
-        "Integrations with CRM, forms, and automation",
+        "Company and brochure websites",
+        "Product pages and enquiry forms",
+        "A way for the team to update the words",
+        "A connection to the customer list, forms, and follow-up",
       ],
     },
   ],
@@ -122,9 +122,9 @@ export const WHATSAPP_AUTOMATION_UDAPUR: SeoLandingPageContent = {
   },
   hero: {
     kicker: "Udaipur · Automation",
-    title: "WhatsApp automation that keeps sales and support in sync",
+    title: "WhatsApp replies that do not wait on a free person.",
     subtext:
-      "We connect WhatsApp Business workflows to your CRM, forms, and internal tools so leads get instant replies and your team spends less time on manual follow-up.",
+      "We connect WhatsApp to the customer list, the website form, and the tools the team already uses, so a new enquiry gets a reply and less of the follow-up is typed by hand.",
   },
   sections: [
     {
@@ -142,7 +142,7 @@ export const WHATSAPP_AUTOMATION_UDAPUR: SeoLandingPageContent = {
     {
       title: "Integrations we commonly ship",
       paragraphs: [
-        "Commiters engineers connect WhatsApp with the rest of your stack using secure APIs, webhooks, and monitored background jobs.",
+        "We connect WhatsApp to the rest of the tools you already use, and we watch whether a message failed to send.",
       ],
       bullets: [
         "Meta WhatsApp Business Platform",

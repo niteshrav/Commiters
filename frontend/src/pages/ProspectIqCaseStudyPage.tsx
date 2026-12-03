@@ -1,9 +1,9 @@
-import WorkCaseStudyLayout from "../components/work-case-study/WorkCaseStudyLayout";
+import ProspectIqShowcase from "../components/prospectiq/ProspectIqShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { prospectIqCaseStudyPageSeo } from "../lib/sitePageSeo";
-import { getWorkCaseStudy } from "../lib/workCaseStudyProjects";
 
 export default function ProspectIqCaseStudyPage() {
   usePageSeo(prospectIqCaseStudyPageSeo());
-  return <WorkCaseStudyLayout study={getWorkCaseStudy("prospectiq-ai")} />;
+  return <ProspectIqShowcase className={withSiteCloudTheme()} />;
 }

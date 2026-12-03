@@ -21,7 +21,7 @@ describe("insuranceTechnologyPage", () => {
     expect(INSURANCE_TECH_DESK[2].body).toContain("Applied Epic");
     expect(INSURANCE_TECH_DESK[2].body).toContain("AMS360");
     expect(INSURANCE_TECH_DESK[3].body).toContain("30-");
-    expect(INSURANCE_TECH_DESK[4].body).toContain("OCR/LLM");
+    expect(INSURANCE_TECH_DESK[4].body).toContain("declaration pages");
     expect(INSURANCE_TECH_DESK[5].body).toContain("US P&C");
   });
 

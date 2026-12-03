@@ -1,24 +1,9 @@
-import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { HOME_DEMO_COPY, HOME_DEMO_PAGE_CLASS } from "../../lib/homeDemoContent";
-import { ROUTES } from "../../lib/routes";
-import type { PlannerTypeId } from "../../lib/homePlannerData";
 import HomeHeroStage from "./HomeHeroStage";
-import HomeProjectPlanner, { type HomeProjectPlannerHandle } from "./HomeProjectPlanner";
-import HomeServiceCarousel from "./HomeServiceCarousel";
 
 export default function HomeDemoPage() {
   const copy = HOME_DEMO_COPY;
-  const plannerRef = useRef<HomeProjectPlannerHandle>(null);
-  const [toast, setToast] = useState(false);
-  const toastTimer = useRef<number | undefined>(undefined);
-
-  function pickType(id: PlannerTypeId) {
-    plannerRef.current?.applyType(id);
-    window.clearTimeout(toastTimer.current);
-    setToast(true);
-    toastTimer.current = window.setTimeout(() => setToast(false), 1800);
-  }
 
   return (
     <div className={HOME_DEMO_PAGE_CLASS} data-testid="home-demo-page">
@@ -36,7 +21,7 @@ export default function HomeDemoPage() {
             <p>{copy.hero.lead}</p>
             <div className="heroactions" data-testid="home-demo-hero-actions">
               <Link className="btn" to={copy.hero.primaryHref}>
-                {copy.hero.primaryCta} <span aria-hidden="true">↗</span>
+                {copy.hero.primaryCta}
               </Link>
               <a className="btn secondary" href={copy.hero.secondaryHref}>
                 {copy.hero.secondaryCta}
@@ -54,142 +39,65 @@ export default function HomeDemoPage() {
         </div>
       </section>
 
-      <HomeServiceCarousel />
-
-      <section className="section soft" data-testid="home-demo-problems">
-        <div className="wrap problemgrid">
-          <div className="stickycopy">
-            <div className="kicker">{copy.problems.eyebrow}</div>
-            <h2>{copy.problems.title}</h2>
-            <p className="intro" style={{ margin: 0 }}>
-              {copy.problems.lead}
-            </p>
-            <Link className="btn" to={copy.problems.ctaTo} style={{ marginTop: 23 }}>
-              {copy.problems.cta} ↗
-            </Link>
-          </div>
-          <div className="problem-list">
-            {copy.problems.items.map((item) => (
-              <a
-                className="problem"
-                href={`#${copy.finder.id}`}
-                key={item.id}
-                onClick={() => pickType(item.pick)}
-              >
-                <span className="icon">{item.num}</span>
-                <span>
-                  <b>{item.title}</b>
-                  <p>{item.body}</p>
-                </span>
-                <span className="arrow">↗</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id={copy.needs.id} data-testid="home-demo-needs">
+      <section className="section soft" id={copy.solutions.id} data-testid="home-demo-solutions">
         <div className="wrap">
           <div className="center">
-            <div className="kicker">{copy.needs.eyebrow}</div>
-            <h2>{copy.needs.title}</h2>
-            <p className="intro">{copy.needs.lead}</p>
+            <h2>{copy.solutions.title}</h2>
           </div>
-          <div className="cards">
-            {copy.needs.items.map((item) => (
-              <a
-                className="service"
-                href={`#${copy.finder.id}`}
-                key={item.id}
-                onClick={() => pickType(item.pick)}
-              >
-                <div className="icon">{item.icon}</div>
+          <div className="cards biz-solutions">
+            {copy.solutions.items.map((item, index) => (
+              <Link className="service" to={item.to} key={item.id}>
+                <div className="icon">{String(index + 1).padStart(2, "0")}</div>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-                <span className="textlink">Explore this solution ↗</span>
-              </a>
+                <span className="textlink">See this solution</span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section soft" id="project-readiness" data-testid="home-project-readiness">
+      <section className="section" data-testid="home-demo-fit">
         <div className="wrap">
-          <div className="cta">
-            <div>
-              <h2>Is Your Project Ready for Development?</h2>
-              <p>
-                Turn your idea into a development-ready brief. Evaluate your requirements, identify missing information,
-                and discover your next steps before development begins.
-              </p>
-            </div>
-            <div className="cta-actions">
-              <Link className="btn" to={ROUTES.projectReadiness}>
-                Check Project Readiness
-              </Link>
-              <Link className="btn wa" to={ROUTES.contact}>
-                Talk to Our Team
-              </Link>
-            </div>
+          <div className="center">
+            <h2>{copy.whyFit.title}</h2>
+          </div>
+          <div className="biz-fit">
+            {copy.whyFit.items.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section" id={copy.finder.id} data-testid="home-demo-finder">
-        <div className="wrap" id={copy.finder.legacyId}>
+      <section className="section soft" data-testid="home-demo-process">
+        <div className="wrap">
           <div className="center">
-            <div className="kicker" style={{ color: "#8db8ff" }}>
-              {copy.finder.eyebrow}
-            </div>
-            <h2>{copy.finder.title}</h2>
-            <p className="intro">{copy.finder.lead}</p>
+            <h2>{copy.process.title}</h2>
           </div>
-          <HomeProjectPlanner ref={plannerRef} />
+          <ol className="biz-steps">
+            {copy.process.steps.map((step) => (
+              <li key={step.num}>
+                <span>{step.num}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="section" id={copy.work.id} data-testid="home-demo-work">
         <div className="wrap">
           <div className="center">
-            <div className="kicker">{copy.work.eyebrow}</div>
             <h2>{copy.work.title}</h2>
             <p className="intro">{copy.work.lead}</p>
           </div>
           <div className="casegrid">
             {copy.work.items.map((item) => (
-              <article className="case" key={item.id}>
-                <div className="casevisual">
-                  <img src={item.image} srcSet={item.imageSrcSet} alt={item.alt} />
-                </div>
-                <div className="casebody">
-                  <span className="tag">{item.kicker}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                  <Link className="textlink" to={item.to}>
-                    {item.cta} ↗
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="case-note">
-            {copy.work.note}{" "}
-            <Link className="textlink" to={copy.work.allWorkTo}>
-              {copy.work.allWorkCta} ↗
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="section soft" data-testid="home-demo-products">
-        <div className="wrap">
-          <div className="center">
-            <div className="kicker">{copy.products.eyebrow}</div>
-            <h2>{copy.products.title}</h2>
-            <p className="intro">{copy.products.lead}</p>
-          </div>
-          <div className="casegrid productgrid">
-            {copy.products.items.map((item) => (
               <article className="case" key={item.id}>
                 <div className="casevisual">
                   <img src={item.image} alt={item.alt} />
@@ -198,41 +106,61 @@ export default function HomeDemoPage() {
                   <span className="tag">{item.kicker}</span>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
+                  <ul className="biz-tags">
+                    {item.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
                   <Link className="textlink" to={item.to}>
-                    {item.cta} ↗
+                    {item.cta}
                   </Link>
                 </div>
+              </article>
+            ))}
+          </div>
+          <p className="case-note">
+            <Link className="btn" to={copy.work.allWorkTo}>
+              {copy.work.allWorkCta}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section soft" data-testid="home-demo-audiences">
+        <div className="wrap">
+          <div className="center">
+            <h2>{copy.audiences.title}</h2>
+          </div>
+          <div className="biz-fit">
+            {copy.audiences.items.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section soft" id={copy.faq.id} data-testid="home-demo-faq">
-        <div className="wrap faqgrid">
+      <section className="section" data-testid="home-demo-partner">
+        <div className="wrap biz-partner">
           <div>
-            <div className="kicker">{copy.faq.eyebrow}</div>
-            <h2>{copy.faq.title}</h2>
-            <p className="intro" style={{ margin: 0 }}>
-              {copy.faq.lead}
-            </p>
-            <Link className="textlink" to={copy.faq.contactTo} style={{ marginTop: 20 }}>
-              {copy.faq.contactCta} ↗
-            </Link>
+            <h2>{copy.partner.title}</h2>
+            <p>{copy.partner.body}</p>
           </div>
-          <div className="faqs">
-            {copy.faq.items.map((item) => (
-              <details className="faq" key={item.question}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
+          <ul>
+            {copy.partner.facts.map((fact) => (
+              <li key={fact.title}>
+                <strong>{fact.title}</strong>
+                <span>{fact.body}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       <section className="section" id={copy.cta.id} data-testid="home-demo-cta">
-        <div className="wrap">
+        <div className="wrap" id={copy.cta.legacyId}>
           <div className="cta">
             <div>
               <h2>{copy.cta.title}</h2>
@@ -240,19 +168,23 @@ export default function HomeDemoPage() {
             </div>
             <div className="cta-actions">
               <Link className="btn" to={copy.cta.to}>
-                {copy.cta.button} ↗
+                {copy.cta.button}
               </Link>
-              <a className="btn wa" href={copy.cta.whatsappHref} target="_blank" rel="noopener noreferrer">
-                {copy.cta.whatsapp}
-              </a>
+              <Link className="btn secondary" to={copy.cta.secondaryTo}>
+                {copy.cta.secondary}
+              </Link>
+              <p className="biz-extra">
+                {copy.cta.readiness}{" "}
+                <Link to={copy.cta.readinessTo}>{copy.cta.readinessCta}</Link>
+                {" · "}
+                <a href={copy.cta.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  {copy.cta.whatsapp}
+                </a>
+              </p>
             </div>
           </div>
         </div>
       </section>
-
-      <div className={`toast${toast ? " show" : ""}`} role="status">
-        {copy.toast}
-      </div>
     </div>
   );
 }

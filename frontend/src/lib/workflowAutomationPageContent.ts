@@ -6,48 +6,48 @@ export const WORKFLOW_AUTOMATION_DOCUMENT_TITLE = "Workflow & Process Automation
 export const WORKFLOW_AUTOMATION_SEO = {
   title: WORKFLOW_AUTOMATION_DOCUMENT_TITLE,
   description:
-    "Workflow automation from Commiters. We connect CRM, WhatsApp, email, and accounting systems into automated data pipelines that replace copy-paste back-office work.",
+    "We connect the CRM, WhatsApp, email, and accounting tools so the same record does not have to be typed twice.",
   keywords:
     "workflow automation, invoice syncing, WhatsApp automation, data reconciliation, Tally, QuickBooks, Zoho, Commiters",
   path: ROUTES.workflowAutomation,
 } as const;
 
 export const WORKFLOW_AUTOMATION_HERO = {
-  eyebrow: "BUSINESS PROCESS AUTOMATION",
-  headline: "Connect Your Tools & Automate Repetitive Back-Office Tasks",
+  eyebrow: "EVERYDAY OPERATIONS",
+  headline: "Stop Typing the Same Information Twice.",
   subheadline:
-    "Stop wasting hours copy-pasting spreadsheet data. We build automated data pipelines connecting your CRM, WhatsApp, Email, and Accounting systems.",
+    "We connect your customer records, WhatsApp, email, and accounts so a detail entered once can move to the next step.",
 } as const;
 
-export const WORKFLOW_AUTOMATION_CTA_LABEL = "Automate Your Workflows" as const;
+export const WORKFLOW_AUTOMATION_CTA_LABEL = "Explore Your Workflow" as const;
 
 export const WORKFLOW_AUTOMATION_SOLUTIONS = [
   {
     id: "invoice-sync",
-    title: "Financial & Invoice Syncing",
-    body: "Automatically parse invoices and push entries to Tally, QuickBooks, or Zoho.",
+    title: "Invoices into the accounts",
+    body: "Read an invoice and send the entry to Tally, QuickBooks, or Zoho.",
   },
   {
     id: "customer-comms",
-    title: "Automated Customer Communications",
-    body: "Trigger instant WhatsApp/Email updates for order sign-offs, quotes, and approvals.",
+    title: "Customer updates that send themselves",
+    body: "WhatsApp or email can go out when an order is signed, a quote is ready, or an approval is needed.",
   },
   {
     id: "reconciliation",
-    title: "Data Reconciliation Pipelines",
-    body: "Clean, deduplicate, and sync data between multi-tenant databases automatically.",
+    title: "Records that match",
+    body: "Clean duplicates and keep the same record in step across the systems that share it.",
   },
 ] as const;
 
 export const WORKFLOW_AUTOMATION_PIPELINE = [
-  { id: "source", title: "Unstructured Data / Email" },
-  { id: "ai-pipeline", title: "Commiters AI Pipeline" },
-  { id: "destination", title: "Your ERP / CRM / Excel" },
+  { id: "source", title: "An email or a loose document" },
+  { id: "ai-pipeline", title: "A checked step in between" },
+  { id: "destination", title: "Your accounts, CRM, or spreadsheet" },
 ] as const;
 
 export const WORKFLOW_AUTOMATION_FORM = {
   title: "Book an AI Operational Audit",
-  intro: "Start with a 48-hour diagnostic that maps copy-paste work into an automated pipeline.",
+  intro: "Start with a 48-hour look at the work that is still being copied from one tool to another.",
   nameLabel: AI_OPERATIONAL_AUDIT_FORM.nameLabel,
   namePlaceholder: AI_OPERATIONAL_AUDIT_FORM.namePlaceholder,
   emailLabel: AI_OPERATIONAL_AUDIT_FORM.emailLabel,

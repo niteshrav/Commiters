@@ -51,7 +51,7 @@ describe("navSections", () => {
       ROUTES.services,
       ROUTES.caseStudies,
       ROUTES.about,
-      ROUTES.prooflynCaseStudy,
+      ROUTES.trustTap,
       ROUTES.opsFlow,
     ]);
     expect(PRIMARY_NAV_ITEMS.find((item) => item.id === "trusttap")?.emphasis).toBe("flagship");

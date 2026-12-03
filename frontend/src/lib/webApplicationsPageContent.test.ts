@@ -18,12 +18,12 @@ describe("webApplicationsPageContent", () => {
   });
 
   it("uses the enterprise web engineering hero copy", () => {
-    expect(WEB_APPLICATIONS_HERO.eyebrow).toBe("BUSINESS PLATFORMS");
-    expect(WEB_APPLICATIONS_HERO.headline).toBe("Custom Business Platforms");
+    expect(WEB_APPLICATIONS_HERO.eyebrow).toBe("SOFTWARE YOUR TEAM USES");
+    expect(WEB_APPLICATIONS_HERO.headline).toBe("Software That Matches How You Already Work.");
     expect(WEB_APPLICATIONS_HERO.subheadline).toBe(
-      "Portals and business software your team uses every day, built with Vite, React, Express, and MongoDB from a plan we agree first.",
+      "Portals, client areas, and everyday tools, agreed in a written plan before we build. People only see the records they are allowed to see.",
     );
-    expect(WEB_APPLICATIONS_CTA_LABEL).toBe("Request Platform Estimate");
+    expect(WEB_APPLICATIONS_CTA_LABEL).toBe("Discuss Your Business Needs");
   });
 
   it("lists spec-driven capabilities, stack badges, and a pre-selected platform form", () => {

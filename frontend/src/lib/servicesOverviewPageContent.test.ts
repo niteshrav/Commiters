@@ -29,16 +29,16 @@ describe("servicesOverviewPageContent", () => {
     expect(SERVICES_OVERVIEW_HERO.subtitle).toBe(
       "We build the website, the software, and the AI your team uses. The plan is agreed first. People only see what they are allowed to see.",
     );
-    expect(SERVICES_OVERVIEW_HERO.productsCtaLabel).toBe("Explore AI Products");
+    expect(SERVICES_OVERVIEW_HERO.productsCtaLabel).toBe("Find the Right Solution");
     expect(SERVICES_OVERVIEW_HERO.productsCtaTo).toBe(`${ROUTES.services}#${SERVICES_OVERVIEW_OFFERINGS_ANCHOR}`);
-    expect(SERVICES_OVERVIEW_HERO.auditCtaLabel).toBe("Book Operational Audit");
+    expect(SERVICES_OVERVIEW_HERO.auditCtaLabel).toBe("Book an Operational Audit");
     expect(SERVICES_OVERVIEW_HERO.auditCtaTo).toBe(ROUTES.audit);
     expect(SERVICES_OVERVIEW_SEO.path).toBe(ROUTES.services);
     expect(SERVICES_OVERVIEW_SEO.description).toMatch(/plan is agreed first/i);
   });
 
   it("lists the three flagship operational solutions with canonical routes", () => {
-    expect(SERVICES_OVERVIEW_OFFERINGS_TITLE).toBe("Flagship Operational Solutions");
+    expect(SERVICES_OVERVIEW_OFFERINGS_TITLE).toBe("Where most teams start");
     expect(SERVICES_OVERVIEW_OFFERINGS).toHaveLength(3);
     expect(SERVICES_OVERVIEW_OFFERINGS.map((card) => ({ title: card.title, description: card.description, ctaLabel: card.ctaLabel }))).toEqual([
       {
@@ -56,7 +56,7 @@ describe("servicesOverviewPageContent", () => {
       {
         title: "Custom Business Platforms",
         description:
-          "Portals, online products, and web apps your team uses every day, built with Vite, React, and a database your records can live in.",
+          "Portals and everyday software for the team and for customers, agreed in a written plan. The tools behind it stay in a short list for anyone who wants them.",
         ctaLabel: "View Platform Services",
       },
     ]);

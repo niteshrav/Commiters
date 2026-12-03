@@ -9,17 +9,6 @@ const pagesDir = join(srcDir, "pages");
 
 const DELEGATING_PAGES = [
   "HomePage.tsx",
-  "ProspectIqCaseStudyPage.tsx",
-  "EcoRouteCaseStudyPage.tsx",
-  "NearDropCaseStudyPage.tsx",
-  "CommitersCaseStudyPage.tsx",
-  "AiSummarizerCaseStudyPage.tsx",
-  "MultiRoleCrmCaseStudyPage.tsx",
-  "NextSaasCaseStudyPage.tsx",
-  "NewsoraCaseStudyPage.tsx",
-  "ProoflynCaseStudyPage.tsx",
-  "SynapsePage.tsx",
-  "TerminalPage.tsx",
   "WebsiteDevelopmentUdaipurPage.tsx",
   "WhatsAppAutomationUdaipurPage.tsx",
 ] as const;

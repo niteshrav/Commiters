@@ -43,7 +43,7 @@ describe("serviceCardImages", () => {
     expect(serviceCardImageForDetail("web-application-development").src).toBe(
       "/assets/services/web-applications.jpg",
     );
-    expect(serviceCardImageForGridId("automation-tools", "Connect Your Tools & Automate Repetitive Back-Office Tasks").src).toBe(
+    expect(serviceCardImageForGridId("automation-tools", "Stop Typing the Same Information Twice.").src).toBe(
       "/assets/services/automation-tools.jpg",
     );
   });

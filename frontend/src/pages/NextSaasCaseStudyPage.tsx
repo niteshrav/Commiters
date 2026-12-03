@@ -1,9 +1,13 @@
-import WorkCaseStudyLayout from "../components/work-case-study/WorkCaseStudyLayout";
+import BrowseMyVacationShowcase from "../components/browse-my-vacation/BrowseMyVacationShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { nextsaasCaseStudyPageSeo } from "../lib/sitePageSeo";
-import { getWorkCaseStudy } from "../lib/workCaseStudyProjects";
 
 export default function NextSaasCaseStudyPage() {
   usePageSeo(nextsaasCaseStudyPageSeo());
-  return <WorkCaseStudyLayout study={getWorkCaseStudy("browse-my-vacation")} />;
+  return (
+    <div className={withSiteCloudTheme()}>
+      <BrowseMyVacationShowcase />
+    </div>
+  );
 }

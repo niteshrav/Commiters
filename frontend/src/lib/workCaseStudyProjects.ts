@@ -145,81 +145,116 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     extraPageClass: "browse-my-vacation-case-study-page",
     name: "BrowseMyVacation",
     kicker: "Selected work",
-    headline: "Travel discovery, built for enquiry.",
+    headline: "Holiday planning, made easier to start.",
     lead: BROWSE_MY_VACATION_CASE_STUDY_COPY.description,
     heroImage: BROWSE_MY_VACATION_CASE_STUDY_COPY.introHeroImage,
     exploreCta: { kind: "external", label: "View live product", href: BROWSE_MY_VACATION_LIVE_URL },
     discussCta: DISCUSS,
     liveDemo: { kind: "external", label: "Live Demo", href: BROWSE_MY_VACATION_LIVE_URL },
+    finalCta: {
+      title: "Planning a travel website?",
+      body: "BrowseMyVacation is a live example of packages, city search, and quote requests brought together for a travel business.",
+      primaryLabel: "Start a project",
+      primaryTo: ROUTES.contact,
+    },
     heroFacts: [
       { label: "Project", value: "BrowseMyVacation" },
-      { label: "Category", value: "B2C/B2B travel platform" },
+      { label: "Category", value: "Travel platform for customers and partners" },
       { label: "Studio", value: "Commiters" },
     ],
     overview: {
       ...WORK_CASE_STUDY_SECTIONS.overview,
-      lead: BROWSE_MY_VACATION_CASE_STUDY_COPY.scope.description,
+      title: "About the business",
+      lead: "BrowseMyVacation is a travel business founded by Rahul Kumawat. It offers curated holiday packages for individual travelers and for travel partners. The public site is browsemyvacations.com.",
       items: [
         { label: "Project name", value: "BrowseMyVacation" },
-        { label: "Project category", value: "B2C/B2B travel platform" },
+        { label: "Who it serves", value: "Travelers and travel partners" },
         { label: "Live site", value: BROWSE_MY_VACATION_CASE_STUDY_COPY.metadata.liveSite.value },
-        { label: "Core stack", value: BROWSE_MY_VACATION_CASE_STUDY_COPY.metadata.coreStack.value },
+        { label: "Time to launch", value: BROWSE_MY_VACATION_CASE_STUDY_COPY.metadata.timeline.value },
       ],
     },
     problem: {
       ...WORK_CASE_STUDY_SECTIONS.problem,
+      title: "The business challenge",
       lead: catalogProject("browse-my-vacation").problem,
       items: [
         {
           id: "storefront",
-          title: "Quote capture was the gap.",
-          body: "Operators needed travelers to move from a curated package to a reliable enquiry without a forced date picker.",
+          title: "Browsing came before dates.",
+          body: "People wanted to explore a destination first. Asking for dates before they had seen a package got in the way.",
+        },
+        {
+          id: "quote",
+          title: "A quote had to be easy to send.",
+          body: "Once someone liked a trip, the business needed a reliable way to receive a custom enquiry.",
+        },
+        {
+          id: "catalog",
+          title: "Packages needed one home.",
+          body: "Photos, starting prices, trip details, and enquiries had to sit together so the team could manage the trips.",
         },
       ],
     },
     solution: {
       ...WORK_CASE_STUDY_SECTIONS.solution,
+      title: "Our solution",
       lead: catalogProject("browse-my-vacation").solution,
       items: [
         {
           id: "city",
-          title: "City-first discovery.",
-          body: "City search, transparent pricing, and Customise & Quote keep the next step obvious on mobile and desktop.",
+          title: "Search by city.",
+          body: "People start with a destination. They can browse packages before they choose dates.",
+        },
+        {
+          id: "prices",
+          title: "Prices stay visible.",
+          body: "Each package shows photography, a starting price, and a clear path to the details.",
+        },
+        {
+          id: "quote",
+          title: "Customise & Quote.",
+          body: "A traveler can ask for a tailored trip without leaving the package they are viewing.",
         },
       ],
     },
     usp: {
       ...WORK_CASE_STUDY_SECTIONS.usp,
+      kicker: "04 / Experience",
+      title: "Customer experience",
       lead: BROWSE_MY_VACATION_CASE_STUDY_COPY.pipelines.subheading,
       items: [
-        { id: "live", title: "Production marketplace", body: "Live at browsemyvacations.com with curated package grids, city search, Customise & Quote, Vacation Meter, and MICE pages." },
-        { id: "search", title: "City-first search", body: "City-first search engines with transparent pricing calculators and clear View Details paths—no forced date pickers." },
-        { id: "quote", title: "Customise & Quote", body: "Travelers can request a tailored itinerary without leaving the package journey." },
+        { id: "live", title: "A live website", body: "browsemyvacations.com is the real site. It includes package listings, city search, Customise & Quote, Vacation Meter, and pages for group and business travel." },
+        { id: "search", title: "Clear prices", body: "People see starting prices and package details without being asked for dates first." },
+        { id: "quote", title: "Room to tailor the trip", body: "Customise & Quote lets someone describe the holiday they want and send that request to the business." },
       ],
     },
     journey: {
       ...WORK_CASE_STUDY_SECTIONS.journey,
-      lead: "Screens from the live BrowseMyVacation platform.",
+      kicker: "05 / Experience",
+      title: "What customers see",
+      lead: "Screens from the live BrowseMyVacation website.",
       items: [
         ...BMV_GALLERY.map((image, index) => ({
           ...image,
-          title: index === 0 ? "Discover" : "Stay informed",
+          title: index === 0 ? "Find a destination" : "See the trip clearly",
           body:
             index === 0
-              ? "City search and curated package grids help travelers see what is available."
-              : "Package photography and pricing keep the next enquiry step close at hand.",
+              ? "City search and package lists show what is available."
+              : "Photos and prices stay close to the next step, which is to ask about the trip.",
         })),
         {
           src: BROWSE_MY_VACATION_CASE_STUDY_COPY.visualBreak.image.src,
           srcSet: BROWSE_MY_VACATION_CASE_STUDY_COPY.visualBreak.image.srcSet,
           alt: BROWSE_MY_VACATION_CASE_STUDY_COPY.visualBreak.image.alt,
-          title: "Live destination photography",
-          body: "Founder-ready imagery from the production marketplace, not a placeholder collage.",
+          title: "Real destination photos",
+          body: "Photography from the live website, including Udaipur's Lake Palace.",
         },
       ],
     },
     details: {
       ...WORK_CASE_STUDY_SECTIONS.details,
+      kicker: "06 / Features",
+      title: "Key features",
       lead: BROWSE_MY_VACATION_CASE_STUDY_COPY.pipelines.heading,
       items: [
         ...BROWSE_MY_VACATION_CASE_STUDY_COPY.capabilities.items.map((item) => ({
@@ -227,16 +262,22 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
           title: item.label,
           body: item.body,
         })),
-        ...BROWSE_MY_VACATION_CASE_STUDY_COPY.scope.items.map((item, index) => ({
+        ...[
+          "People start with a destination and see the packages available there.",
+          "A traveler can describe the trip they want from the package they are viewing.",
+          "The site also includes Vacation Meter, pages for group and business travel, and an admin area for the founder.",
+        ].map((body, index) => ({
           id: `scope-${index}`,
-          title: item,
-          body: BROWSE_MY_VACATION_CASE_STUDY_COPY.pipelines.subheading,
+          title: BROWSE_MY_VACATION_CASE_STUDY_COPY.scope.items[index],
+          body,
         })),
       ],
     },
     flow: {
       ...WORK_CASE_STUDY_SECTIONS.flow,
-      lead: "The live enquiry path on browsemyvacations.com.",
+      kicker: "07 / Approach",
+      title: "Our approach",
+      lead: "We agreed how a customer would move from a city to a quote, then launched and refined that path with the founder.",
       items: BROWSE_MY_VACATION_CASE_STUDY_COPY.infrastructure.items.map((item) => ({
         id: item.id,
         title: item.title,
@@ -245,6 +286,8 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     stack: {
       ...WORK_CASE_STUDY_SECTIONS.stack,
+      kicker: "08 / Technology",
+      title: "Technology",
       lead: BROWSE_MY_VACATION_CASE_STUDY_COPY.techStack.description,
       items: BROWSE_MY_VACATION_CASE_STUDY_COPY.techStack.items.map((item) => ({
         id: item.id,
@@ -256,6 +299,8 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     },
     outcome: {
       ...WORK_CASE_STUDY_SECTIONS.outcome,
+      kicker: "09 / Outcomes",
+      title: "Project outcomes",
       lead: BROWSE_MY_VACATION_CASE_STUDY_COPY.outcomes.description,
       items: BROWSE_MY_VACATION_CASE_STUDY_COPY.outcomes.items.map((item) => ({
         id: item.id,

@@ -7,7 +7,7 @@ import { ROUTES } from "../lib/routes";
 import ProoflynCaseStudyPage from "./ProoflynCaseStudyPage";
 
 describe("Prooflyn case study", () => {
-  it("uses the shared theme and supports gallery and workflow navigation", async () => {
+  it("tells the product story separately from the product page", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={[ROUTES.prooflynCaseStudy]}>
@@ -16,23 +16,21 @@ describe("Prooflyn case study", () => {
     );
 
     const page = screen.getByTestId("prooflyn-case-study-page");
-    expect(page).toHaveClass("work-case-study", "site-cloud-theme");
-    expect(within(page).getByRole("heading", { level: 1 })).toHaveTextContent("Feedback that starts at the counter.");
-    expect(within(page).getByRole("link", { name: /^Explore the case study/ })).toHaveAttribute("href", "#wcs-overview");
-    expect(within(page).getByRole("link", { name: /^View the Prooflyn product/ })).toHaveAttribute("href", ROUTES.trustTap);
+    expect(page).toHaveClass("pf-study", "site-cloud-theme");
+    expect(within(page).getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Turning Customer Feedback Into Better Business Experiences.",
+    );
+    expect(within(page).getAllByRole("link", { name: "Start a Project With Commiters" })[0]).toHaveAttribute(
+      "href",
+      ROUTES.projectReadiness,
+    );
+    expect(within(page).getByRole("link", { name: "View the Prooflyn product" })).toHaveAttribute("href", ROUTES.trustTap);
+    expect(within(page).queryByRole("link", { name: /Get Started With Prooflyn/i })).not.toBeInTheDocument();
 
-    const dashboard = within(page).getByRole("button", { name: /^Live dashboard$/ });
-    await user.click(dashboard);
-    expect(dashboard).toHaveAttribute("aria-pressed", "true");
-    await user.click(within(page).getByRole("button", { name: "View full screen" }));
-    const dialog = screen.getByRole("dialog", { name: "Full screen project view" });
-    expect(within(dialog).getByRole("img", { name: "Prooflyn owner dashboard preview" })).toBeInTheDocument();
-    await user.click(within(dialog).getByRole("button", { name: "Close" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-
-    const followUp = within(page).getByRole("button", { name: /Review and follow up/ });
-    await user.click(followUp);
-    expect(followUp).toHaveAttribute("aria-pressed", "true");
+    await user.click(within(page).getByRole("tab", { name: "DinePro Restaurant Experience" }));
+    expect(within(page).getByText(/table QR codes, guest feedback, Live Floor Pulse/i)).toBeInTheDocument();
+    await user.click(within(page).getByRole("button", { name: "Google stays open" }));
+    expect(within(page).getByText(/same review option is on the page/i)).toBeInTheDocument();
   });
 
   it("replaces a CMS card link to the product with the dedicated portfolio route", () => {

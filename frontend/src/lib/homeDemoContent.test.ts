@@ -6,43 +6,48 @@ import { buildServiceDetailPath } from "./services";
 import { EMPTY_PLANNER_STATE, answerLabels, focusText, resetForType, stepValid } from "./homePlanner";
 
 describe("homeDemoContent", () => {
-  it("keeps demo hero CTAs on in-page sections and production service routes", () => {
-    expect(HOME_DEMO_COPY.hero.title).toBe("Software for the work you run.");
-    expect(HOME_DEMO_COPY.hero.primaryCta).toBe("Start a Project");
-    expect(HOME_DEMO_COPY.hero.primaryHref).toBe(ROUTES.projectReadiness);
-    expect(HOME_DEMO_COPY.hero.secondaryHref).toBe("#work");
-    expect(HOME_DEMO_COPY.servicesCarousel.items).toHaveLength(10);
-    expect(HOME_DEMO_COPY.servicesCarousel.items[0].to).toBe(buildServiceDetailPath("website-development"));
-    expect(HOME_DEMO_COPY.servicesCarousel.items.map((item) => item.title)).toEqual([
-      "Websites & E-commerce",
-      "Custom Software & SaaS",
-      "AI & Automation",
-      "Cloud & DevOps",
-      "Mobile Applications",
-      "Enterprise & Business Solutions",
-      "WordPress Development",
-      "Insurance",
-      "Digital Marketing",
-      "Data Engineering",
+  it("leads with a business conversation and six existing service routes", () => {
+    expect(HOME_DEMO_COPY.hero.title).toBe(
+      "Your Business Has Goals. We Build the Solutions to Move Them Forward.",
+    );
+    expect(HOME_DEMO_COPY.hero.primaryCta).toBe("Let's Discuss Your Business");
+    expect(HOME_DEMO_COPY.hero.primaryHref).toBe(ROUTES.contact);
+    expect(HOME_DEMO_COPY.hero.secondaryCta).toBe("Explore What We Do");
+    expect(HOME_DEMO_COPY.hero.secondaryHref).toBe("#solutions");
+    expect(HOME_DEMO_COPY.solutions.items).toHaveLength(6);
+    expect(HOME_DEMO_COPY.solutions.items.map((item) => item.to)).toEqual([
+      ROUTES.aiSolutions,
+      buildServiceDetailPath("web-application-development"),
+      ROUTES.webApplications,
+      ROUTES.workflowAutomation,
+      buildServiceDetailPath("data-engineering"),
+      buildServiceDetailPath("website-development"),
     ]);
     expect(HOME_DEMO_COPY.cta.to).toBe(ROUTES.contact);
-    expect(HOME_DEMO_COPY.finder.legacyId).toBe(HOME_LEAD_MAGNET_FORM_ID);
+    expect(HOME_DEMO_COPY.cta.secondaryTo).toBe(ROUTES.services);
+    expect(HOME_DEMO_COPY.cta.legacyId).toBe(HOME_LEAD_MAGNET_FORM_ID);
   });
 
-  it("shows BrowseMyVacation, OpsFlow AI, and Prooflyn from the Work portfolio", () => {
+  it("shows six real projects with their existing pages", () => {
     expect(HOME_DEMO_COPY.work.items.map((item) => item.title)).toEqual([
-      "BrowseMyVacation",
-      "OpsFlow AI",
+      "Browse My Vacations",
       "Prooflyn",
+      "Synapse",
+      "ProspectIQ AI",
+      "NEWSORA",
+      "NearDrop",
     ]);
     expect(HOME_DEMO_COPY.work.items.map((item) => item.to)).toEqual([
       ROUTES.browseMyVacationCaseStudy,
-      ROUTES.opsFlow,
       ROUTES.prooflynCaseStudy,
+      ROUTES.synapse,
+      ROUTES.prospectIqCaseStudy,
+      ROUTES.newsoraCaseStudy,
+      ROUTES.neardropCaseStudy,
     ]);
+    expect(HOME_DEMO_COPY.work.allWorkCta).toBe("Explore All Projects");
     expect(HOME_DEMO_COPY.work.allWorkTo).toBe(ROUTES.caseStudies);
-    expect(HOME_DEMO_COPY.products.items.map((item) => item.title)).toEqual(["Synapse", "Terminal"]);
-    expect(HOME_DEMO_COPY.products.items.map((item) => item.to)).toEqual([ROUTES.synapse, ROUTES.terminal]);
+    expect(HOME_DEMO_COPY.work.items.every((item) => item.cta === "View Case Study")).toBe(true);
   });
 });
 

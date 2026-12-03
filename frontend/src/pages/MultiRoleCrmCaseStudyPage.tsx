@@ -1,9 +1,9 @@
-import WorkCaseStudyLayout from "../components/work-case-study/WorkCaseStudyLayout";
+import CrmShowcase from "../components/crm/CrmShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { multiRoleCrmCaseStudyPageSeo } from "../lib/sitePageSeo";
-import { getWorkCaseStudy } from "../lib/workCaseStudyProjects";
 
 export default function MultiRoleCrmCaseStudyPage() {
   usePageSeo(multiRoleCrmCaseStudyPageSeo());
-  return <WorkCaseStudyLayout study={getWorkCaseStudy("multi-role-crm")} />;
+  return <CrmShowcase className={withSiteCloudTheme()} />;
 }

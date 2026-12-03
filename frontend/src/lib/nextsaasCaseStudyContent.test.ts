@@ -14,11 +14,11 @@ describe("nextsaasCaseStudyContent (BrowseMyVacation)", () => {
   });
 
   it("matches the BrowseMyVacation travel platform case study copy", () => {
-    expect(NEXTSAAS_CASE_STUDY_COPY.title).toBe("BrowseMyVacation: Curated B2C/B2B Travel Platform");
+    expect(NEXTSAAS_CASE_STUDY_COPY.title).toBe("BrowseMyVacation: easier holiday planning");
     expect(NEXTSAAS_CASE_STUDY_COPY.scope.items).toEqual([
-      "City-based package discovery",
-      "Customise & Quote journeys",
-      "Vacation Meter, MICE & admin",
+      "Find trips by city",
+      "Customise and request a quote",
+      "Vacation Meter, group travel, and admin",
     ]);
   });
 

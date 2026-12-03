@@ -1,9 +1,9 @@
-import StudioProductPage from "../components/StudioProductPage";
+import TerminalShowcase from "../components/terminal/TerminalShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
-import { TERMINAL_PRODUCT } from "../lib/studioProducts";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { terminalPageSeo } from "../lib/sitePageSeo";
 
 export default function TerminalPage() {
   usePageSeo(terminalPageSeo());
-  return <StudioProductPage product={TERMINAL_PRODUCT} />;
+  return <TerminalShowcase className={withSiteCloudTheme()} />;
 }

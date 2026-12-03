@@ -19,9 +19,9 @@ export const SERVICES_OVERVIEW_HERO = {
   title: "Websites, software, and AI for your business",
   subtitle:
     "We build the website, the software, and the AI your team uses. The plan is agreed first. People only see what they are allowed to see.",
-  productsCtaLabel: "Explore AI Products",
+  productsCtaLabel: "Find the Right Solution",
   productsCtaTo: `${ROUTES.services}#${SERVICES_OVERVIEW_OFFERINGS_ANCHOR}`,
-  auditCtaLabel: "Book Operational Audit",
+  auditCtaLabel: "Book an Operational Audit",
   auditCtaTo: ROUTES.audit,
 } as const;
 
@@ -35,7 +35,7 @@ export type ServicesOverviewOffering = {
   featured?: boolean;
 };
 
-export const SERVICES_OVERVIEW_OFFERINGS_TITLE = "Flagship Operational Solutions" as const;
+export const SERVICES_OVERVIEW_OFFERINGS_TITLE = "Where most teams start" as const;
 
 export const SERVICES_OVERVIEW_OFFERINGS: readonly ServicesOverviewOffering[] = [
   {
@@ -61,7 +61,7 @@ export const SERVICES_OVERVIEW_OFFERINGS: readonly ServicesOverviewOffering[] = 
     id: "spec-driven-full-stack-platforms",
     title: "Custom Business Platforms",
     description:
-      "Portals, online products, and web apps your team uses every day, built with Vite, React, and a database your records can live in.",
+      "Portals and everyday software for the team and for customers, agreed in a written plan. The tools behind it stay in a short list for anyone who wants them.",
     tag: "ENGINEERING PILLAR",
     ctaLabel: "View Platform Services",
     to: ROUTES.webApplicationsShort,
@@ -128,8 +128,8 @@ export const SERVICES_OVERVIEW_CAPABILITIES: readonly ServicesOverviewCapability
     title: "Business websites and portals",
     badge: "Websites",
     subtext:
-      "Websites, portals, and dashboards your team and your customers use, built with Vite, React, Node, and Tailwind CSS.",
-    bullets: ["Modern web portals", "Custom dashboards", "High-converting marketing sites on Vite, React, Node, and Tailwind CSS"],
+      "Websites, portals, and dashboards your team and your customers use. The build uses Vite, React, Node, and Tailwind CSS.",
+    bullets: ["Company websites", "Portals and dashboards", "Pages that stay clear on a phone"],
     icon: "web",
     to: buildServiceDetailPath("website-development"),
     aliasIds: ["high-performance-web-platforms"],

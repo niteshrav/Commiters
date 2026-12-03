@@ -1,10 +1,10 @@
 export const WEB_APPLICATIONS_DISPLAY = {
-  headlineLead: "Custom Business",
-  headlineAccent: "Platforms",
-  deliverKicker: "What we deliver",
-  deliverHeading: "From Idea to Impact",
+  headlineLead: "Software That Matches",
+  headlineAccent: "How You Already Work.",
+  deliverKicker: "What you can do with it",
+  deliverHeading: "From the way you work to software the team can run",
   deliverLead: "We turn what the business needs into software the team can run.",
-  stackHeading: "Modern. Proven. Flexible.",
+  stackHeading: "The tools, after the plan",
   stackNote: "The tools we use, after the plan is agreed.",
   formKicker: "Start a brief",
   formLead: "Share a few details and we'll suggest the right approach, timeline, and cost.",
@@ -15,7 +15,7 @@ export const WEB_APPLICATIONS_DISPLAY = {
   chips: [
     { id: "spec", title: "Plan, then build", body: "Faster delivery" },
     { id: "debt", title: "Built to last", body: "Room to grow" },
-    { id: "stack", title: "Modern Stack", body: "Future ready" },
+    { id: "stack", title: "Tools that fit", body: "Named below" },
   ] as const,
   checks: [
     "Scalable",
@@ -26,7 +26,7 @@ export const WEB_APPLICATIONS_DISPLAY = {
   tower: ["React", "Vite", "Node.js", "MongoDB"] as const,
   floats: [
     { id: "spec", title: "From a written plan to daily use" },
-    { id: "deploy", title: "Deploy with Confidence" },
+    { id: "deploy", title: "Ready for daily use" },
   ] as const,
   formChecks: [
     "Review Requirements",

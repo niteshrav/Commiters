@@ -2,11 +2,11 @@ import type { ServicePricingModel, ServiceTimelineEntry } from "./types";
 
 /** Lean delivery steps shown on every service detail page. */
 export const SERVICE_PROCESS_STEPS = [
-  "Discovery & scope",
-  "UI/UX design",
-  "Development",
-  "Testing & QA",
-  "Launch & handoff",
+  "Understand the work",
+  "Design the screens",
+  "Build it",
+  "Test it with you",
+  "Hand it over",
 ] as const;
 
 export const SERVICE_DEFAULT_TIMELINE: ServiceTimelineEntry[] = [
@@ -19,17 +19,17 @@ export const SERVICE_DEFAULT_TIMELINE: ServiceTimelineEntry[] = [
 export const SERVICE_DEFAULT_PRICING: ServicePricingModel[] = [
   {
     title: "Fixed cost",
-    description: "Defined scope and milestone-based delivery for well-scoped projects.",
-    bestFor: "MVPs, marketing sites, and feature-complete releases",
+    description: "An agreed price for an agreed piece of work, paid as each stage is finished.",
+    bestFor: "A first product version, a company website, or a defined release",
   },
   {
     title: "Hourly",
-    description: "Flexible engagement for audits, enhancements, and advisory work.",
-    bestFor: "Consulting, integrations, and iterative improvements",
+    description: "Time-based help for a review, a small improvement, or advice.",
+    bestFor: "Advice, connecting two tools, and changes that are still being shaped",
   },
   {
     title: "Dedicated team",
-    description: "Embedded engineers aligned to your roadmap with shared ownership.",
-    bestFor: "Long-term product development and scale-up phases",
+    description: "People who stay with the product and share the work with your team.",
+    bestFor: "A product that will keep growing after the first release",
   },
 ];

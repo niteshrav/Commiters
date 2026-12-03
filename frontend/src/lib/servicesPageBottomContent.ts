@@ -14,7 +14,7 @@ export const SERVICES_HOW_WE_WORK = {
   kicker: "OUR PROCESS",
   titleLead: "How We ",
   titleAccent: "Work",
-  subtext: "A simple, structured process from audit to deployment, built for real-world impact.",
+  subtext: "A short path from a look at the work, to a plan, to something the team can run.",
   steps: [
     {
       index: "01",
@@ -45,12 +45,12 @@ export const SERVICES_HOW_WE_WORK = {
 } as const;
 
 export const SERVICES_BOTTOM_CTA = {
-  title: "Ready to start building?",
+  title: "Ready to look at the work?",
   subtext:
-    "Book a 48-hour AI Operational Audit to map spreadsheet bottlenecks and leave with a working automation prototype.",
+    "Book a 48-hour look at the repeated work and the spreadsheets, and leave with a written plan.",
   primaryLabel: "Book Operational Audit",
   primaryHref: AI_OPERATIONAL_AUDIT_BOOKING_HREF,
-  secondaryLabel: "View Our Stack",
+  secondaryLabel: "See How We Work",
   secondaryHref: ROUTES.about,
 } as const;
 

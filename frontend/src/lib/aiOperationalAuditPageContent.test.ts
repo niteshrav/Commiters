@@ -24,16 +24,16 @@ describe("aiOperationalAuditPageContent", () => {
   });
 
   it("uses the low-risk discovery hero and 48-hour diagnostic value proposition", () => {
-    expect(AI_OPERATIONAL_AUDIT_HERO.eyebrow).toBe("ENTERPRISE AI & CLOUD SYSTEMS");
-    expect(AI_OPERATIONAL_AUDIT_HERO.headline).toBe("AI Operational Audits & Cloud Diagnostics");
+    expect(AI_OPERATIONAL_AUDIT_HERO.eyebrow).toBe("A SHORT LOOK AT THE WORK");
+    expect(AI_OPERATIONAL_AUDIT_HERO.headline).toBe("See Where the Team Loses Time.");
     expect(AI_OPERATIONAL_AUDIT_HERO.subheadline).toBe(
-      "We audit your manual workflows, spreadsheet bottlenecks, and software stack to deliver a complete technical blueprint and AI implementation map within 48 hours. 100% of your diagnostic fee is credited directly toward your software build.",
+      "In 48 hours we look at the repeated work, the spreadsheets, and the tools you already use, and leave a written plan. The fee is credited toward the build if you continue with us.",
     );
-    expect(AI_OPERATIONAL_AUDIT_CTA_LABEL).toBe("Book Your AI Diagnostic");
+    expect(AI_OPERATIONAL_AUDIT_CTA_LABEL).toBe("Book an Operational Audit");
   });
 
   it("publishes a dual-market deductible pricing card", () => {
-    expect(AI_OPERATIONAL_AUDIT_PRICING.title).toBe("Fixed-Scope AI & Technical Diagnostic");
+    expect(AI_OPERATIONAL_AUDIT_PRICING.title).toBe("A fixed-price look at the work");
     expect(AI_OPERATIONAL_AUDIT_PRICING.indiaLabel).toBe("India");
     expect(AI_OPERATIONAL_AUDIT_PRICING.indiaPrice).toBe("₹4,999");
     expect(AI_OPERATIONAL_AUDIT_PRICING.internationalLabel).toBe("International");
@@ -42,35 +42,35 @@ describe("aiOperationalAuditPageContent", () => {
       "100% DEDUCTIBLE — Credited directly toward your full build",
     );
     expect(AI_OPERATIONAL_AUDIT_PRICING.features).toEqual([
-      "48-Hour Operational & Data Bottleneck Audit",
+      "48-hour look at where time and data get stuck",
       "A written plan of how the software should work",
-      "Tool selection, security gap assessment, and ROI roadmap",
+      "Which tools fit, where access is too open, and what is worth doing first",
       "100% Credit Guarantee: ₹4,999 / $499 credited toward implementation when you build with us.",
     ]);
   });
 
   it("lists three diagnose cards and a 48-hour deliverable timeline", () => {
-    expect(AI_OPERATIONAL_AUDIT_DIAGNOSE_TITLE).toBe("What We Diagnose");
+    expect(AI_OPERATIONAL_AUDIT_DIAGNOSE_TITLE).toBe("What we look at");
     expect(AI_OPERATIONAL_AUDIT_DIAGNOSE.map((card) => ({ title: card.title, body: card.body }))).toEqual([
       {
-        title: "Spreadsheet & Manual Bottlenecks",
-        body: "Identify re-typing, manual invoice parsing, and slow data entry.",
+        title: "Spreadsheets and re-typing",
+        body: "Where the same invoice or record is typed again.",
       },
       {
-        title: "Workflow Security & Policy Gaps",
-        body: "Audit where sensitive company data is exposed to unmonitored AI tools.",
+        title: "Where company data is too open",
+        body: "Where sensitive records can reach an AI tool nobody is watching.",
       },
       {
-        title: "Automation ROI Roadmap",
-        body: "Deliver a clear cost-benefit breakdown before you write a single line of production code.",
+        title: "What is worth doing first",
+        body: "A plain comparison of cost and benefit before any build starts.",
       },
     ]);
-    expect(AI_OPERATIONAL_AUDIT_PROCESS_TITLE).toBe("The Deliverables");
+    expect(AI_OPERATIONAL_AUDIT_PROCESS_TITLE).toBe("What you leave with");
     expect(AI_OPERATIONAL_AUDIT_PROCESS.map((step) => ({ week: step.week, title: step.title, body: step.body }))).toEqual([
       {
         week: "Days 1–2",
-        title: "48-Hour Technical Diagnostic",
-        body: "Deep dive into operational bottlenecks, tech stack, and data flow gaps.",
+        title: "48 hours with the current work",
+        body: "We look at where time is lost, which tools are in use, and where information stops.",
       },
       {
         week: "Days 3–5",
@@ -79,8 +79,8 @@ describe("aiOperationalAuditPageContent", () => {
       },
       {
         week: "Days 6+",
-        title: "Full Build Rollout & Fee Credit",
-        body: "100% of your diagnostic fee is applied directly toward production code implementation.",
+        title: "The build, with the fee credited",
+        body: "If you continue with us, the full diagnostic fee is applied to the build.",
       },
     ]);
   });
@@ -93,14 +93,14 @@ describe("aiOperationalAuditPageContent", () => {
   });
 
   it("hardcodes the deductible diagnostic scope on the booking form", () => {
-    expect(AI_OPERATIONAL_AUDIT_FORM.title).toBe("Book your diagnostic");
+    expect(AI_OPERATIONAL_AUDIT_FORM.title).toBe("Book the 48-hour look");
     expect(AI_OPERATIONAL_AUDIT_BOOKING_HREF).toBe(
       `${ROUTES.aiOperationalAudit}#${AI_OPERATIONAL_AUDIT_BOOKING_ANCHOR}`,
     );
     expect(AI_OPERATIONAL_AUDIT_FORM.nameLabel).toBe("Name");
     expect(AI_OPERATIONAL_AUDIT_FORM.emailLabel).toBe("Work Email");
     expect(AI_OPERATIONAL_AUDIT_FORM.companyLabel).toBe("Company Name");
-    expect(AI_OPERATIONAL_AUDIT_FORM.bottleneckLabel).toBe("Current Manual Bottleneck Description");
+    expect(AI_OPERATIONAL_AUDIT_FORM.bottleneckLabel).toBe("Where does time go today?");
     expect(AI_OPERATIONAL_AUDIT_FORM.scopeLabel).toBe("What should we scope?");
     expect(AI_OPERATIONAL_AUDIT_FORM.scopeOptions).toEqual(["AI & Workflow Diagnostic (₹4,999 / $499)"]);
     expect(AI_OPERATIONAL_AUDIT_FORM.serviceNeeded).toBe("AI & Workflow Diagnostic (₹4,999 / $499)");

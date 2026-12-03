@@ -14,14 +14,14 @@ export default function ServiceDetailHero({ service }: Props) {
   const primaryTo = service.primaryCtaTo ?? NAV_CTA_TO;
   const primaryLabel = service.primaryCtaLabel ?? NAV_CTA_LABEL;
   const secondaryTo = service.quoteCtaTo ?? ROUTES.contact;
-  const secondaryLabel = service.quoteCtaLabel ?? "Request Quote";
+  const secondaryLabel = service.quoteCtaLabel ?? "Discuss Your Business Needs";
 
   return (
     <section className="svc-detail-hero" data-testid="service-detail-hero" aria-labelledby="service-detail-hero-title">
       <BrandWatermark />
       <Reveal className="svc-detail-hero-grid">
         <div className="svc-detail-hero-copy">
-          <p className="svc-detail-kicker typography-kicker">{service.heroKicker ?? "Enterprise service"}</p>
+          <p className="svc-detail-kicker typography-kicker">{service.heroKicker ?? "A Commiters service"}</p>
           <h1 id="service-detail-hero-title" className="svc-detail-hero-title typography-display">
             {service.heroHeadline ?? service.title}
           </h1>

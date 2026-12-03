@@ -673,3 +673,96 @@
     justify-content: center;
   }
 }
+
+.trusttap-extra-grid,
+.trusttap-shots,
+.trusttap-plans,
+.trusttap-dinepro-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.trusttap-extra-grid,
+.trusttap-plans {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.trusttap-shots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trusttap-extra-grid article,
+.trusttap-plans article,
+.trusttap-journey-panel,
+.trusttap-dinepro article {
+  padding: 16px;
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+}
+
+.trusttap-extra-grid h3,
+.trusttap-plans h3,
+.trusttap-dinepro h3,
+.trusttap-shots h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.trusttap-extra-grid p,
+.trusttap-plans p,
+.trusttap-dinepro p,
+.trusttap-shots p,
+.trusttap-journey-panel p {
+  margin: 0;
+  color: var(--muted, #5c6b80);
+  line-height: 1.5;
+}
+
+.trusttap-journey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.trusttap-journey button,
+.trusttap-plans a {
+  border: 1px solid var(--border, #d7e0ea);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.trusttap-journey button[aria-pressed="true"] {
+  background: #0c1c33;
+  color: #fff;
+  border-color: #0c1c33;
+}
+
+.trusttap-journey-panel { margin-top: 14px; }
+.trusttap-price { margin-top: 8px !important; color: #0c1c33 !important; font-size: 1.35rem; font-weight: 700; }
+.trusttap-plans ul { margin: 12px 0; padding-left: 18px; }
+.trusttap-shots img,
+.trusttap-dinepro img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: top;
+  aspect-ratio: 16 / 10;
+}
+.trusttap-dinepro { background: #f3f7f4; }
+.trusttap-dinepro-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.trusttap-plans a { display: inline-flex; margin-top: 8px; }
+
+@media (max-width: 980px) {
+  .trusttap-extra-grid,
+  .trusttap-plans,
+  .trusttap-shots,
+  .trusttap-dinepro-grid { grid-template-columns: 1fr; }
+}

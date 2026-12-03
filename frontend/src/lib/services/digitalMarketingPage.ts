@@ -6,13 +6,13 @@ const v13 = (slug: string) => `https://cdn.jsdelivr.net/npm/simple-icons@13/icon
 export const DIGITAL_MARKETING_FEATURES: ServiceFeature[] = [
   {
     title: "Search Engine Optimization (SEO)",
-    description: "Search work for high-intent queries.",
+    description: "Help the right people find you when they search.",
     icon: "seo",
-    points: ["Technical SEO", "On-page SEO", "Keywords", "Local SEO", "Audits", "Growth plan"],
+    points: ["How the site is built", "The words on the page", "The searches you want", "Nearby searches", "A review of the current site", "A plan for what to publish"],
   },
   {
     title: "Performance Marketing & Paid Ads",
-    description: "Google and Meta ads for qualified leads.",
+    description: "Google and Meta ads aimed at people who are ready to enquire.",
     icon: "mvp",
     points: ["Google Ads", "Meta Ads", "Campaigns", "Targeting", "Retargeting", "Ad optimization"],
   },
@@ -29,8 +29,8 @@ export const DIGITAL_MARKETING_FEATURES: ServiceFeature[] = [
     points: ["Strategy", "Website copy", "Articles", "Campaigns", "Distribution", "Brand story"],
   },
   {
-    title: "Conversion Rate Optimization (CRO)",
-    description: "Pages and forms tested for completed leads.",
+    title: "Pages and forms that earn the enquiry",
+    description: "We test the page and the form so more of the right visitors finish an enquiry.",
     icon: "performance",
     points: ["Landing pages", "Audits", "CTAs", "A/B tests", "Journeys", "Lead forms"],
   },

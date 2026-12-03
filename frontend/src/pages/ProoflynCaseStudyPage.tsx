@@ -1,9 +1,9 @@
-import WorkCaseStudyLayout from "../components/work-case-study/WorkCaseStudyLayout";
+import ProoflynShowcase from "../components/prooflyn/ProoflynShowcase";
 import { usePageSeo } from "../hooks/usePageSeo";
-import { PROOFLYN_WORK_CASE_STUDY } from "../lib/prooflynCaseStudyContent";
+import { withSiteCloudTheme } from "../lib/homeCloudTheme";
 import { prooflynCaseStudyPageSeo } from "../lib/sitePageSeo";
 
 export default function ProoflynCaseStudyPage() {
   usePageSeo(prooflynCaseStudyPageSeo());
-  return <WorkCaseStudyLayout study={PROOFLYN_WORK_CASE_STUDY} />;
+  return <ProoflynShowcase className={withSiteCloudTheme()} />;
 }

@@ -1,0 +1,248 @@
+.site-shell > main.container:has(.sum-study) {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.route-shell[data-route="/work/ai-summarizer"] {
+  background: #ffffff;
+  box-shadow: 0 0 0 100vmax #ffffff;
+  clip-path: inset(0 -100vmax);
+}
+
+.sum-study {
+  --sum-blue: #0066ff;
+  --sum-violet: #6d5bd0;
+  --sum-ink: #0f172a;
+  --sum-muted: #4b5563;
+  --sum-line: #e5e7eb;
+  --sum-paper: #f6f7fb;
+  color: var(--sum-ink);
+  background: #fff;
+  font-family: var(--font-body), "Plus Jakarta Sans", sans-serif;
+}
+
+.sum-wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.sum-kicker {
+  margin: 0 0 12px;
+  color: var(--sum-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sum-study h1,
+.sum-study h2,
+.sum-study h3 {
+  color: var(--sum-ink);
+  letter-spacing: -0.03em;
+}
+
+.sum-study h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  line-height: 1.06;
+  font-weight: 750;
+}
+
+.sum-study h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.12;
+}
+
+.sum-study h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.sum-lead,
+.sum-study p,
+.sum-note {
+  color: var(--sum-muted);
+  line-height: 1.7;
+}
+
+.sum-hero {
+  padding: 72px 0 56px;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(109, 91, 208, 0.12), transparent 36%),
+    linear-gradient(180deg, #f7f9ff, #fff);
+}
+
+.sum-hero-grid,
+.sum-panel {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.sum-stage {
+  margin: 0;
+}
+
+.sum-stage img {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid var(--sum-line);
+  background: #fff;
+}
+
+.sum-stage figcaption {
+  margin-top: 10px;
+  color: var(--sum-violet);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sum-section {
+  padding: 68px 0;
+}
+
+.sum-soft {
+  background: var(--sum-paper);
+}
+
+.sum-cards,
+.sum-chips,
+.sum-related,
+.sum-tabs,
+.sum-steps,
+.sum-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sum-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.sum-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sum-cards li,
+.sum-panel,
+.sum-doc,
+.sum-step-copy {
+  background: #fff;
+  border: 1px solid var(--sum-line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.sum-cards span,
+.sum-steps span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--sum-violet);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sum-tabs button,
+.sum-steps button,
+.sum-chips li,
+.sum-related a {
+  border: 1px solid var(--sum-line);
+  background: #fff;
+  color: var(--sum-ink);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  text-decoration: none;
+}
+
+.sum-tabs button[aria-selected="true"],
+.sum-steps button.is-active {
+  background: var(--sum-blue);
+  border-color: var(--sum-blue);
+  color: #fff;
+}
+
+.sum-tabs button[aria-selected="true"] span,
+.sum-steps button.is-active span {
+  color: #fff;
+}
+
+.sum-panel {
+  margin-top: 16px;
+}
+
+.sum-doc dl {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.sum-doc dt {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.sum-doc dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sum-fields li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f4f1ff;
+}
+
+.sum-cta {
+  padding: 72px 0 88px;
+  background: linear-gradient(135deg, #10213e, #1d4ed8 55%, #6d5bd0);
+}
+
+.sum-cta h2,
+.sum-cta p {
+  color: #fff;
+}
+
+.sum-button {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sum-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .sum-hero-grid,
+  .sum-panel,
+  .sum-cards,
+  .sum-three {
+    grid-template-columns: 1fr;
+  }
+
+  .sum-study h1 {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sum-panel,
+  .sum-cards li {
+    transition: none;
+  }
+}

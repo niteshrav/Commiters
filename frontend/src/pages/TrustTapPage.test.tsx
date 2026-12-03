@@ -45,14 +45,14 @@ describe("TrustTapPage", () => {
       expect(screen.getByText(feature.body)).toBeInTheDocument();
     }
 
-    const deployLinks = screen.getAllByRole("link", { name: /Deploy Prooflyn/i });
+    const deployLinks = screen.getAllByRole("link", { name: /Get Started With Prooflyn/i });
     expect(deployLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of deployLinks) {
       expect(link).toHaveAttribute("href", TRUSTTAP_HERO.primaryHref);
     }
 
-    const portalCta = screen.getByRole("link", { name: TRUSTTAP_HERO.secondaryLabel });
-    expect(portalCta).toHaveAttribute("href", TRUSTTAP_LIVE_URL);
+    const portalCta = within(screen.getByTestId("trusttap-hero")).getByRole("link", { name: TRUSTTAP_HERO.secondaryLabel });
+    expect(portalCta).toHaveAttribute("href", TRUSTTAP_HERO.secondaryHref);
     expect(portalCta).toHaveAttribute("target", "_blank");
     expect(portalCta).toHaveAttribute("rel", "noopener noreferrer");
 
@@ -76,8 +76,8 @@ describe("TrustTapPage", () => {
     expect(banner.compareDocumentPosition(bottomCta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
     expect(screen.getByRole("heading", { name: TRUSTTAP_BOTTOM_CTA.title })).toBeInTheDocument();
-    const bottomPortal = screen.getByRole("link", { name: TRUSTTAP_BOTTOM_CTA.secondaryLabel });
-    expect(bottomPortal).toHaveAttribute("href", TRUSTTAP_LIVE_URL);
+    const bottomPortal = within(bottomCta).getByRole("link", { name: TRUSTTAP_BOTTOM_CTA.secondaryLabel });
+    expect(bottomPortal).toHaveAttribute("href", TRUSTTAP_BOTTOM_CTA.secondaryHref);
     expect(bottomPortal).toHaveAttribute("target", "_blank");
 
     const features = screen.getByTestId("trusttap-features");

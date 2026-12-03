@@ -90,7 +90,7 @@ export default function InsuranceTechnologyExperience({ service }: { service: Se
       <section className="svc-detail-section" data-testid="service-detail-about">
         <div className="dm-overview">
           <div>
-            <h2 className="svc-detail-section-title">Modernizing insurance through technology</h2>
+            <h2 className="svc-detail-section-title">Software and desk work, in one offer</h2>
             <p className="dm-lead">
               Insurance businesses need connected platforms that simplify operations, improve engagement, and support clearer
               decisions.
@@ -173,7 +173,7 @@ export default function InsuranceTechnologyExperience({ service }: { service: Se
       <section className="svc-detail-section" data-testid="insurance-ai">
         <div className="dm-why">
           <div>
-            <h2 className="svc-detail-section-title">Making insurance operations smarter with AI</h2>
+            <h2 className="svc-detail-section-title">Where AI helps the desk</h2>
             <p className="dm-lead">
               Automation takes repetitive steps off the desk. A person still reviews exceptions, fraud signals, and claim
               decisions.
@@ -213,7 +213,7 @@ export default function InsuranceTechnologyExperience({ service }: { service: Se
       <section className="svc-detail-section" data-testid="insurance-why">
         <div className="dm-why">
           <div>
-            <h2 className="svc-detail-section-title">Engineering better insurance experiences</h2>
+            <h2 className="svc-detail-section-title">What the build is meant to do</h2>
             <div className="dm-card-grid">
               {INSURANCE_TECH_WHY.map((item) => (
                 <article key={item.title}>
@@ -242,9 +242,9 @@ export default function InsuranceTechnologyExperience({ service }: { service: Se
 
       <section className="svc-detail-section" data-testid="insurance-metrics" aria-labelledby="ins-metrics-title">
         <h2 id="ins-metrics-title" className="svc-detail-section-title">
-          Complete visibility into insurance operations
+          What the desk is measured on
         </h2>
-        <p className="dm-lead">Operational SLA and workflow KPIs we run the agency desk against.</p>
+        <p className="dm-lead">The turnaround and checks the desk is run against.</p>
         <ul className="dm-metrics">
           {INSURANCE_TECH_METRICS.map((metric) => {
             const Icon = METRIC_ICONS[metric.icon];
@@ -265,17 +265,16 @@ export default function InsuranceTechnologyExperience({ service }: { service: Se
 
       <section className="svc-detail-final-cta" data-testid="service-detail-final-cta">
         <Reveal className="svc-detail-final-cta-inner">
-          <h2>Ready to clear the servicing backlog?</h2>
+          <h2>Ready to give producers their day back?</h2>
           <p>
-            Book a discovery call to map COI, endorsement, renewal, and portal workflows for your US P&C agency—Commit.
-            Code. Connect.
+            Tell us how certificates, endorsements, renewals, and carrier portal entry are handled today.
           </p>
           <div className="svc-detail-hero-actions">
             <Link className="btn btn-primary svc-detail-btn" to={ROUTES.contact}>
-              Book a Discovery Call
+              Discuss Your Business Needs
             </Link>
             <a className="btn btn-secondary svc-detail-btn" href="#ins-desk">
-              Explore Our Capabilities
+              See the Desk Work
             </a>
           </div>
         </Reveal>

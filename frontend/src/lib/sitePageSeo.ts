@@ -182,7 +182,8 @@ export function notFoundPageSeo(): PageSeoInput {
 export function commitersCaseStudyPageSeo(): PageSeoInput {
   return page({
     title: pageTitle(COMMITERS_CASE_STUDY_COPY.documentTitle),
-    description: COMMITERS_CASE_STUDY_COPY.subtitle,
+    description:
+      "Discover how Commiters brings services, solutions, projects and business enquiries together through one connected digital experience.",
     path: ROUTES.commitersCaseStudy,
   });
 }

@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import HomePage from "./HomePage";
 import Layout from "../components/Layout";
@@ -7,7 +6,7 @@ import { HOME_DEMO_COPY } from "../lib/homeDemoContent";
 import { NAV_CTA_LABEL } from "../lib/navSections";
 
 describe("HomePage", () => {
-  it("renders the demo home sections without the previous OpsFlow magnet", () => {
+  it("renders the business homepage sections", () => {
     render(
       <MemoryRouter>
         <HomePage />
@@ -17,16 +16,20 @@ describe("HomePage", () => {
     const page = screen.getByTestId("home-page");
     expect(within(page).getByTestId("home-demo-page")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: HOME_DEMO_COPY.hero.title })).toBeInTheDocument();
-    expect(screen.getByText(HOME_DEMO_COPY.problems.title)).toBeInTheDocument();
-    expect(screen.getByText(HOME_DEMO_COPY.finder.title)).toBeInTheDocument();
-    expect(screen.getByTestId("home-demo-finder")).toHaveAttribute("id", HOME_DEMO_COPY.finder.id);
-    expect(document.getElementById(HOME_DEMO_COPY.finder.legacyId)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.solutions.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.whyFit.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.process.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.work.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.audiences.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.partner.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: HOME_DEMO_COPY.cta.title })).toBeInTheDocument();
+    expect(document.getElementById(HOME_DEMO_COPY.cta.legacyId)).toBeTruthy();
     expect(screen.queryByTestId("stitch-home-hero")).not.toBeInTheDocument();
     expect(screen.queryByTestId("home-lead-magnet")).not.toBeInTheDocument();
     expect(screen.queryByText("Code Your Success")).not.toBeInTheDocument();
   });
 
-  it("links hero actions to solutions and the work section", () => {
+  it("links hero and closing actions to contact, solutions, services, and work", () => {
     render(
       <MemoryRouter>
         <HomePage />
@@ -34,7 +37,7 @@ describe("HomePage", () => {
     );
 
     const actions = screen.getByTestId("home-demo-hero-actions");
-    expect(within(actions).getByRole("link", { name: /Start a Project/i })).toHaveAttribute(
+    expect(within(actions).getByRole("link", { name: HOME_DEMO_COPY.hero.primaryCta })).toHaveAttribute(
       "href",
       HOME_DEMO_COPY.hero.primaryHref,
     );
@@ -42,60 +45,29 @@ describe("HomePage", () => {
       "href",
       HOME_DEMO_COPY.hero.secondaryHref,
     );
-  });
 
-  it("advances the project planner after a type is selected", async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>,
-    );
-
-    await user.click(screen.getByRole("button", { name: /Custom software/i }));
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    expect(screen.getByRole("heading", { name: "Confirm the project details" })).toBeInTheDocument();
-  });
-
-  it("shows one homepage service at a time in the full-width carousel", async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>,
-    );
-
-    const carousel = screen.getByTestId("home-service-carousel");
-    const serviceCount = HOME_DEMO_COPY.servicesCarousel.items.length;
-    expect(serviceCount).toBe(10);
-    expect(within(carousel).getByTestId("home-service-counter")).toHaveTextContent(
-      `1 of ${serviceCount} Services`,
-    );
-    expect(within(carousel).getByTestId("home-service-slide-websites")).toHaveAttribute("data-active", "true");
-    expect(within(carousel).getByTestId("home-service-slide-software")).toHaveAttribute("data-active", "false");
-    expect(within(carousel).getAllByTestId(/home-service-slide-/)).toHaveLength(serviceCount);
-    expect(within(carousel).getByTestId("home-service-slide-insurance")).toBeInTheDocument();
-    expect(within(carousel).getByTestId("home-service-slide-digital-marketing")).toBeInTheDocument();
-    expect(within(carousel).getByTestId("home-service-slide-data-engineering")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: HOME_DEMO_COPY.servicesCarousel.nextLabel }));
-    expect(within(carousel).getByTestId("home-service-counter")).toHaveTextContent(
-      `2 of ${serviceCount} Services`,
-    );
-    expect(within(carousel).getByTestId("home-service-slide-software")).toHaveAttribute("data-active", "true");
-    expect(within(carousel).getByTestId("home-service-slide-websites")).toHaveAttribute("data-active", "false");
-    expect(within(carousel).getByTestId("home-service-slide-software").parentElement).toHaveStyle({
-      transform: `translateX(-${100 / serviceCount}%)`,
+    const solutions = screen.getByTestId("home-demo-solutions");
+    expect(within(solutions).getAllByRole("link")).toHaveLength(HOME_DEMO_COPY.solutions.items.length);
+    HOME_DEMO_COPY.solutions.items.forEach((item) => {
+      expect(within(solutions).getByRole("link", { name: new RegExp(item.title) })).toHaveAttribute("href", item.to);
     });
 
-    await user.click(screen.getByRole("tab", { name: "Show Mobile Applications" }));
-    expect(within(carousel).getByTestId("home-service-counter")).toHaveTextContent(
-      `5 of ${serviceCount} Services`,
+    const work = screen.getByTestId("home-demo-work");
+    expect(within(work).getAllByRole("link", { name: "View Case Study" })).toHaveLength(6);
+    expect(within(work).getByRole("link", { name: HOME_DEMO_COPY.work.allWorkCta })).toHaveAttribute(
+      "href",
+      HOME_DEMO_COPY.work.allWorkTo,
     );
-    expect(within(carousel).getByTestId("home-service-slide-mobile")).toHaveAttribute("data-active", "true");
+
+    const close = screen.getByTestId("home-demo-cta");
+    expect(within(close).getByRole("link", { name: HOME_DEMO_COPY.cta.button })).toHaveAttribute("href", HOME_DEMO_COPY.cta.to);
+    expect(within(close).getByRole("link", { name: HOME_DEMO_COPY.cta.secondary })).toHaveAttribute(
+      "href",
+      HOME_DEMO_COPY.cta.secondaryTo,
+    );
   });
 
-  it("keeps the production header and footer when the demo home is shown", () => {
+  it("keeps the production header and footer when the homepage is shown", () => {
     render(
       <MemoryRouter>
         <Layout>

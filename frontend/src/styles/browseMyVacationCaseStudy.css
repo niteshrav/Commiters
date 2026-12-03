@@ -1,0 +1,517 @@
+.site-shell > main.container:has(.bmv-study) {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.route-shell[data-route="/work/browse-my-vacation"] {
+  background: #f6f1e8;
+  box-shadow: 0 0 0 100vmax #f6f1e8;
+  clip-path: inset(0 -100vmax);
+}
+
+.bmv-study {
+  --bmv-ivory: #f6f1e8;
+  --bmv-navy: #14233c;
+  --bmv-sand: #e7d7c3;
+  --bmv-terra: #9c5b45;
+  --bmv-gold: #b08958;
+  --bmv-ink: #243044;
+  color: var(--bmv-ink);
+  background: var(--bmv-ivory);
+  font-family: "Source Sans 3", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.bmv-study h1,
+.bmv-study h2,
+.bmv-study h3 {
+  font-family: Fraunces, "Iowan Old Style", Georgia, serif;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  color: var(--bmv-navy);
+}
+
+.bmv-wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.bmv-hero {
+  position: relative;
+  min-height: 88vh;
+  display: grid;
+  align-items: end;
+  color: #f7f3ec;
+  overflow: hidden;
+}
+
+.bmv-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bmv-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(20 35 60 / 62%) 0%, rgb(20 35 60 / 28%) 46%, rgb(20 35 60 / 8%) 100%);
+}
+
+.bmv-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: 48px;
+  align-items: end;
+  padding: 72px 0 56px;
+}
+
+.bmv-kicker {
+  margin: 0 0 14px;
+  color: #e6c99a;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bmv-hero h1 {
+  margin: 0;
+  max-width: 12ch;
+  color: #f8f4ee;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  line-height: 1.02;
+}
+
+.bmv-hero p {
+  max-width: 38rem;
+  margin: 18px 0 0;
+  color: rgb(247 243 236 / 90%);
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.bmv-browser {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(12 20 36 / 28%);
+  transform: translateY(18px);
+  animation: bmv-rise 700ms ease both;
+}
+
+.bmv-browser-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 14px;
+  background: #efe6da;
+}
+
+.bmv-browser-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c4b09a;
+}
+
+.bmv-browser img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.bmv-section {
+  padding: 88px 0;
+}
+
+.bmv-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.08;
+}
+
+.bmv-lead {
+  max-width: 40rem;
+  margin: 0 0 32px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.bmv-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.bmv-split img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-radius: 28px 8px 28px 8px;
+}
+
+.bmv-challenge-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bmv-challenge-list li {
+  padding: 16px 0;
+  border-top: 1px solid #ddcfbf;
+}
+
+.bmv-challenge-list h3 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.bmv-challenge-list p,
+.bmv-card p,
+.bmv-benefit p,
+.bmv-arch p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.bmv-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bmv-card {
+  background: #fffdf8;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgb(20 35 60 / 6%);
+}
+
+.bmv-card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.bmv-card div {
+  padding: 18px 18px 22px;
+}
+
+.bmv-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+}
+
+.bmv-map-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.bmv-map {
+  position: relative;
+  min-height: 520px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(176 137 88 / 18%), transparent 28%),
+    #efe4d4;
+  overflow: hidden;
+}
+
+.bmv-map svg {
+  position: absolute;
+  inset: 8% 10%;
+  width: 80%;
+  height: 84%;
+}
+
+.bmv-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--bmv-navy);
+  color: #f6f1e8;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.bmv-pin[aria-pressed="true"] {
+  background: var(--bmv-terra);
+}
+
+.bmv-destination {
+  background: #fffdf8;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.bmv-destination img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.bmv-destination div {
+  padding: 20px;
+}
+
+.bmv-destination h3 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.bmv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.bmv-tabs button {
+  border: 1px solid #ddcfbf;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--bmv-navy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bmv-tabs button[aria-selected="true"] {
+  background: var(--bmv-navy);
+  color: #f6f1e8;
+  border-color: var(--bmv-navy);
+}
+
+.bmv-laptop,
+.bmv-phone {
+  margin-inline: auto;
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(20 35 60 / 10%);
+}
+
+.bmv-laptop {
+  width: min(860px, 100%);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.bmv-phone {
+  width: min(280px, 70%);
+  border: 10px solid var(--bmv-navy);
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.bmv-laptop img,
+.bmv-phone img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.bmv-laptop img {
+  aspect-ratio: 16 / 10;
+}
+
+.bmv-phone img {
+  aspect-ratio: 9 / 16;
+}
+
+.bmv-arch {
+  display: grid;
+  gap: 12px;
+}
+
+.bmv-arch article {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  background: #fffdf8;
+  border-radius: 18px;
+}
+
+.bmv-arch span {
+  color: var(--bmv-gold);
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.4rem;
+}
+
+.bmv-arch h3 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+}
+
+.bmv-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.bmv-stack li {
+  list-style: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--bmv-sand);
+  color: var(--bmv-navy);
+}
+
+.bmv-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bmv-benefit {
+  min-height: 160px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #fffdf8;
+}
+
+.bmv-benefit:nth-child(2),
+.bmv-benefit:nth-child(4) {
+  background: var(--bmv-navy);
+}
+
+.bmv-benefit:nth-child(2) h3,
+.bmv-benefit:nth-child(2) p,
+.bmv-benefit:nth-child(4) h3,
+.bmv-benefit:nth-child(4) p {
+  color: #f6f1e8;
+}
+
+.bmv-benefit h3 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+}
+
+.bmv-cta {
+  padding: 28px 0 96px;
+}
+
+.bmv-cta-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  padding: 42px;
+  border-radius: 28px;
+  background: var(--bmv-navy);
+  color: #f6f1e8;
+}
+
+.bmv-cta h2 {
+  margin: 0;
+  max-width: 14ch;
+  color: #f6f1e8;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+
+.bmv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bmv-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.bmv-btn.primary {
+  background: #f6f1e8;
+  color: var(--bmv-navy);
+}
+
+.bmv-btn.secondary {
+  border: 1px solid rgb(246 241 232 / 45%);
+  color: #f6f1e8;
+}
+
+.bmv-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 860px) {
+  .bmv-hero {
+    min-height: auto;
+  }
+
+  .bmv-hero-grid,
+  .bmv-split,
+  .bmv-cards,
+  .bmv-map-layout,
+  .bmv-benefits,
+  .bmv-cta-panel {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .bmv-hero h1 {
+    max-width: none;
+  }
+
+  .bmv-browser {
+    transform: none;
+  }
+
+  .bmv-split img {
+    min-height: 240px;
+  }
+
+  .bmv-map {
+    min-height: 430px;
+  }
+
+  .bmv-cta-panel {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmv-browser {
+    animation: none;
+  }
+
+  .bmv-btn:hover {
+    transform: none;
+  }
+}
+
+@keyframes bmv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(18px);
+  }
+}
